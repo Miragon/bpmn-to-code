@@ -31,7 +31,7 @@ tasks.jar {
 
 val cliPlatform = platformOf(System.getProperty("os.name"), System.getProperty("os.arch"))
 
-val jlinkExecutable = javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) }.map { launcher ->
+val jlinkExecutable = javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) }.map { launcher ->
     val fileName = if (cliPlatform.startsWith("win32")) "jlink.exe" else "jlink"
     launcher.metadata.installationPath.file("bin/$fileName").asFile.path
 }
