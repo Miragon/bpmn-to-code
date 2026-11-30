@@ -11,7 +11,7 @@ brew install lefthook   # macOS; other platforms: see the Lefthook installation 
 lefthook install
 ```
 
-Optional: a .NET 8 SDK (or a container that provides `dotnet` and Java 21) for the C# tests in `packages/nuget`, and Node 22 for the docs site, the BPMN linter and the TypeScript tests in `packages/npm`.
+Optional: a JDK 25 for `./gradlew :bpmn-to-code-cli:cliArchive`, which links the Java runtime of the archive from it; a .NET 8 SDK (or a container that provides `dotnet` and Java 21) for the C# tests in `packages/nuget`, and Node 22 for the docs site, the BPMN linter and the TypeScript tests in `packages/npm`.
 
 ## Everyday commands
 

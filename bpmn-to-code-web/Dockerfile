@@ -1,5 +1,6 @@
-# Use distroless Java 21 image for smaller size and better security
-FROM gcr.io/distroless/java21-debian13:nonroot@sha256:128bd878463537eef7771b50fecf68faace9089f654a2d233f1c4f344e6817d9
+# Use distroless Java 25 image for smaller size and better security.
+# Dependabot bumps the digest, never the Debian or Java version in the name: see docs/contributing/releasing.md
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:4618e7a1a1f5177222985347e1ffd503076f6be5837b89c8fd02800bd8551bde
 
 WORKDIR /app
 
@@ -27,4 +28,5 @@ ENV PRIVACY_URL=""
 
 # Run the application
 # Distroless doesn't have sh, so use direct java invocation
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Native access for jansi (logback), which Java 25 otherwise warns about on every start
+ENTRYPOINT ["java", "--enable-native-access=ALL-UNNAMED", "-jar", "app.jar"]
