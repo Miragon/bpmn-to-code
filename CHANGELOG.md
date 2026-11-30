@@ -3,6 +3,24 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.1.0](https://github.com/Miragon/bpmn-to-code/compare/v7.0.1...v7.1.0) (2026-11-30)
+
+
+### Features
+
+* **codegen:** expose multi-instance characteristics in the Process API ([#281](https://github.com/Miragon/bpmn-to-code/issues/281)) ([39b0d27](https://github.com/Miragon/bpmn-to-code/commit/39b0d27fabf0438625824c6f6fc6f3f8d5add14b))
+
+
+### Bug Fixes
+
+* **deps:** bump io.mockk:mockk ([e0a4f7d](https://github.com/Miragon/bpmn-to-code/commit/e0a4f7d381084bcd57b9f5a4862affb043ce883e))
+* **deps:** bump io.mockk:mockk from 1.14.11 to 1.14.12 in the gradle-minor-patch group ([#295](https://github.com/Miragon/bpmn-to-code/issues/295)) ([e0a4f7d](https://github.com/Miragon/bpmn-to-code/commit/e0a4f7d381084bcd57b9f5a4862affb043ce883e))
+* **deps:** bump the gradle-minor-patch group with 4 updates ([#297](https://github.com/Miragon/bpmn-to-code/issues/297)) ([e2771a8](https://github.com/Miragon/bpmn-to-code/commit/e2771a8cbce71358f0fbce78b0e17f8edf1365dd))
+* **deps:** bump the gradle-minor-patch group with 4 updates ([#299](https://github.com/Miragon/bpmn-to-code/issues/299)) ([d82da0b](https://github.com/Miragon/bpmn-to-code/commit/d82da0b72a30dfdaf8cd5d17693aedf767729808))
+* **skills:** adapt bpmn-cli calls to 0.10 ([#271](https://github.com/Miragon/bpmn-to-code/issues/271)) ([6190f02](https://github.com/Miragon/bpmn-to-code/commit/6190f02655c252c19783d5a372c8e3d3be24bc1a))
+* **web:** drop the unused ktor-server-openapi and its vulnerable dependencies ([#301](https://github.com/Miragon/bpmn-to-code/issues/301)) ([7b99c7b](https://github.com/Miragon/bpmn-to-code/commit/7b99c7b76edbe10c30d9fcb79ae9676c719b3416))
+* **web:** move the base image to distroless java21-debian13 for Java4Shell ([#300](https://github.com/Miragon/bpmn-to-code/issues/300)) ([b46a9da](https://github.com/Miragon/bpmn-to-code/commit/b46a9da55df6264766239a4181ff2ce4c5428c43))
+
 ## [7.0.1](https://github.com/Miragon/bpmn-to-code/compare/v7.0.0...v7.0.1) (2026-10-26)
 
 
