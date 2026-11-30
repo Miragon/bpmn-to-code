@@ -26,7 +26,7 @@ Everything runs in one workflow, `release-please.yml`, on every push to `main`:
 2. Merging the Release PR creates the tag (`v<version>`) and the GitHub release.
 3. The run then waits at the `release` environment until a maintainer approves it. One approval unblocks all publish jobs.
 4. Maven Central is published first, then the Gradle Plugin Portal. The order matters: the Gradle plugin adds `bpmn-to-code-runtime` in its own version to consuming projects, so the runtime has to be resolvable before the plugin is.
-5. In parallel, the Docker image is built for `linux/amd64` and pushed as `<version>` and `latest`, and `bpmn-to-code-web/README.md` is uploaded as the Docker Hub description. Afterwards a pull request in `Miragon/ops` bumps the deployment to the new version; it is merged by hand.
+5. In parallel, the Docker image is built for `linux/amd64`, scanned (see [Keeping the image current](#keeping-the-image-current)) and pushed as `<version>` and `latest`, and `bpmn-to-code-web/README.md` is uploaded as the Docker Hub description. Afterwards a pull request in `Miragon/ops` bumps the deployment to the new version; it is merged by hand.
 6. In parallel, one runner per platform builds the CLI archive, starts it once without a JDK and the archives are attached to the GitHub release. For a stable release the Homebrew formula is then written from `SHA256SUMS`, installed, tested and audited on macOS (arm64, Intel) and Linux, and merged into `Miragon/homebrew-tap`; `gh workflow run publish-homebrew.yml -f version=<version> -f dry-run=true` checks an existing release without publishing. `publish-to-nuget.yml` takes the jars of the Linux archive from the same run, packs them into the .NET tool and packs the runtime and MSBuild packages, runs the tool from the local folder with Java 21, builds a new project on the MSBuild package from that folder, and pushes the packages to nuget.org. It logs in through trusted publishing: the repository variable `NUGET_USER` names the nuget.org account, and no API key is stored. The workflow can only be called from `release-please.yml`, because it needs the archives of the same run. `publish-to-npm.yml` does the same for npm: it builds the runtime package, puts the jars of the Linux archive into the main package, installs both with Java 21 on Linux, macOS and Windows, generates TypeScript and type-checks it, and publishes the runtime before the main package. It also uses trusted publishing, which needs npm 11.5.1 or later, with provenance and without an `NPM_TOKEN`. Trusted publishing can only be configured for a package that exists, so both packages are published once by hand and then linked to this repository's release workflow in its npm settings. A version that is already on npm is skipped, so a failed run can be repeated, and a prerelease is published under the `next` tag.
 7. The documentation is built and deployed.
 
@@ -67,7 +67,7 @@ The version must end in `-SNAPSHOT`; use the upcoming version rather than the on
 1. builds and tests the branch,
 2. uploads `bpmn-to-code-runtime`, `bpmn-to-code-maven` and `bpmn-to-code-testing` to the [Central Snapshots repository](https://central.sonatype.com/repository/maven-snapshots/),
 3. uploads the Gradle plugin and its plugin marker to the same repository, because the Plugin Portal does not host snapshots (release versions never take this path),
-4. builds the Docker image and pushes it as `miragon/bpmn-to-code-web:6.3.0-SNAPSHOT` only, without touching `latest` or the Docker Hub description,
+4. builds and scans the Docker image and pushes it as `miragon/bpmn-to-code-web:6.3.0-SNAPSHOT` only, without touching `latest` or the Docker Hub description,
 5. reads the digest of the pushed image and opens a pull request in `Miragon/ops` that pins the separate snapshot deployment to that digest. This pull request is merged automatically, so the snapshot instance of the web app rolls out without further action.
 
 ### Using a snapshot
@@ -117,6 +117,17 @@ The `repositories` entry is needed for the runtime dependency the plugin adds. M
 ```
 
 Then use `6.3.0-SNAPSHOT` as the version of the plugin and of `bpmn-to-code-runtime`, configured as in the [Gradle](/getting-started/gradle) and [Maven](/getting-started/maven) guides.
+
+## Keeping the image current
+
+The web image runs on a distroless Java base, pinned by digest. Dependabot bumps the digest and tag, but only within one image name, and that name carries the Debian and Java version (`java21-debian13`). When distroless moves on to the next Debian or Java release, the old name stops getting builds, Dependabot has nothing to bump, and the JDK in the image ages unnoticed. Switching to the new name is done by hand.
+
+The image is scanned with [Grype](https://github.com/anchore/grype), which also sees the Temurin JDK of the base; Trivy only sees the Debian packages and the jars. Every scan fails on a high or critical vulnerability that has a fix:
+
+- `publish-to-docker.yml` and `publish-snapshot.yml` scan the image before they push it, so no release or snapshot ships a known fixable vulnerability.
+- `scan-docker-image.yml` scans the published `latest` every Monday and reports the findings in the Security tab. A failed run is the signal to update the base image or a dependency of the web app. To scan another tag: `gh workflow run scan-docker-image.yml -f image=miragon/bpmn-to-code-web:<tag>`.
+
+To check an image locally: `docker run --rm anchore/grype miragon/bpmn-to-code-web:<tag> --only-fixed`.
 
 ## Building the image locally
 

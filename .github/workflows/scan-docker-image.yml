@@ -1,0 +1,44 @@
+name: Scan Docker Image
+
+# Scans the published web image weekly. Dependabot only bumps the base image within one
+# image name (java21-debian12 stays java21-debian12), so a base that is no longer rebuilt
+# goes stale without a pull request. This scan reports what is actually in the image:
+# findings go to the Security tab, and the run fails on a fixable high or critical one.
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Image to scan'
+        type: string
+        default: 'miragon/bpmn-to-code-web:latest'
+  schedule:
+    # Mondays at 05:00 UTC
+    - cron: '0 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Scan published image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      # Grype, not Trivy: Trivy does not see the Temurin JDK of the distroless base
+      - name: Scan image
+        id: scan
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: ${{ inputs.image || 'miragon/bpmn-to-code-web:latest' }}
+          only-fixed: true
+          severity-cutoff: high
+
+      - name: Upload findings to the Security tab
+        if: ${{ !cancelled() && steps.scan.outputs.sarif != '' }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: ${{ steps.scan.outputs.sarif }}
+          category: docker-image
