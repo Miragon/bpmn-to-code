@@ -45,6 +45,15 @@ jobs:
       - name: Build Docker Image
         run: ./gradlew :bpmn-to-code-web:dockerBuild
 
+      # Grype, not Trivy: Trivy does not see the Temurin JDK of the distroless base
+      - name: Scan Docker Image
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: miragon/bpmn-to-code-web:latest
+          only-fixed: true
+          severity-cutoff: high
+          output-format: table
+
       - name: Push Docker Image
         if: inputs.dry_run != true
         run: ./gradlew :bpmn-to-code-web:dockerPush
