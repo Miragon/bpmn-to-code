@@ -52,7 +52,7 @@ jobs:
 
       # JDK 21 builds; JDK 25 is the toolchain jlink takes the runtime of the CLI archive from
       - name: Set up JDK 25 and 21
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v5
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5
         with:
           java-version: |
             25
