@@ -11,12 +11,12 @@
   },
   "devDependencies": {
     "@braintree/sanitize-url": "7.1.2",
-    "@miragon/docs-starter": "1.0.0",
-    "cytoscape": "3.34.4",
+    "@miragon/docs-starter": "1.1.0",
+    "cytoscape": "3.35.0",
     "cytoscape-cose-bilkent": "4.1.0",
     "dayjs": "1.11.23",
     "debug": "4.4.3",
-    "mermaid": "12.3.0",
+    "mermaid": "12.4.0",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17"
   },
