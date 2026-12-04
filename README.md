@@ -77,6 +77,7 @@ For Kotlin and Java, the Claude Code plugin sets up the generator and writes wor
 - **Documentation:** every feature, option and limit at [miragon.github.io/bpmn-to-code](https://miragon.github.io/bpmn-to-code/).
 - **Upgrading:** release notes and migration guides in the [changelog](https://miragon.github.io/bpmn-to-code/changelog/).
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues).
+- **Learning BPMN:** our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German), and more [tools](https://miragon.io/tools/) from Miragon.
 
 ## Contributing
 
