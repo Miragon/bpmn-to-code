@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.1.1](https://github.com/Miragon/bpmn-to-code/compare/v7.1.0...v7.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** bump the gradle-minor-patch group with 11 updates ([#304](https://github.com/Miragon/bpmn-to-code/issues/304)) ([d57ac73](https://github.com/Miragon/bpmn-to-code/commit/d57ac737d0c1bbc64da09f53e71c055c2be5eeca))
+
 ## [7.1.0](https://github.com/Miragon/bpmn-to-code/compare/v7.0.1...v7.1.0) (2026-11-30)
 
 
