@@ -5,6 +5,7 @@ import { miragonDocs } from '@miragon/docs-starter'
 
 export default miragonDocs({
   repo: 'Miragon/bpmn-to-code',
+  siteUrl: 'https://miragon.github.io',
   title: 'Miragon bpmn-to-code',
   description: 'Generates a typed API from BPMN models and validates them, for Camunda 8, Camunda 7 and Operaton.',
   productPage: 'https://miragon.ai/tools/bpmn-to-code/',
