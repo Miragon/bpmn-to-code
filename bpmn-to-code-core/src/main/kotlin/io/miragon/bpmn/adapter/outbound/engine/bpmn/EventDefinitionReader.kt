@@ -3,6 +3,7 @@ package io.miragon.bpmn.adapter.outbound.engine.bpmn
 import io.miragon.bpmn.domain.shared.EventDefinitionInstance
 import io.miragon.bpmn.domain.shared.MessageReference
 import io.miragon.bpmn.domain.shared.TimerType
+import org.camunda.bpm.model.bpmn.impl.BpmnModelConstants.BPMN_ATTRIBUTE_LANGUAGE
 import org.camunda.bpm.model.bpmn.instance.CompensateEventDefinition
 import org.camunda.bpm.model.bpmn.instance.ConditionalEventDefinition
 import org.camunda.bpm.model.bpmn.instance.ErrorEventDefinition
@@ -67,6 +68,7 @@ internal object EventDefinitionReader {
 
         is ConditionalEventDefinition -> EventDefinitionInstance.Conditional(
             expression = condition?.textContent?.takeIf { it.isNotBlank() },
+            language = condition?.getAttributeValue(BPMN_ATTRIBUTE_LANGUAGE)?.takeIf { it.isNotBlank() },
         )
 
         is LinkEventDefinition -> EventDefinitionInstance.Link(linkName = name)

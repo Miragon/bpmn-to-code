@@ -13,4 +13,14 @@ data class EngineExtension(
     val attributes: Map<String, String> = emptyMap(),
     val children: List<EngineExtension> = emptyList(),
     val body: String? = null,
-)
+) {
+
+    /**
+     * Whether this element or one nested in it is named [localName], whatever its namespace prefix: `script` matches
+     * the `camunda:script` inside a `camunda:executionListener`.
+     */
+    fun containsElement(localName: String): Boolean {
+        val isNamed = type.substringAfter(':') == localName
+        return isNamed || children.any { it.containsElement(localName) }
+    }
+}

@@ -1,7 +1,10 @@
 package io.miragon.bpmn.testing
 
+import io.miragon.bpmn.domain.shared.ProcessEngine
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 
 class BpmnRulesTest {
 
@@ -54,7 +57,11 @@ class BpmnRulesTest {
 
     @Test
     fun `optional rules are not part of all()`() {
-        assertThat(BpmnRules.all()).doesNotContain(BpmnRules.TIMER_CRON_SYNTAX, BpmnRules.TIMER_ISO8601_SYNTAX)
+        assertThat(BpmnRules.all()).doesNotContain(
+            BpmnRules.TIMER_CRON_SYNTAX,
+            BpmnRules.TIMER_ISO8601_SYNTAX,
+            BpmnRules.NO_SCRIPT,
+        )
         assertThat(BpmnRules.all().map { it.id }).doesNotContain(
             BpmnRules.CALL_ACTIVITY_TARGET_EXISTS.id,
             BpmnRules.UNCAUGHT_MESSAGE_THROW.id,
@@ -71,5 +78,17 @@ class BpmnRulesTest {
         assertThat(BpmnRules.UNCAUGHT_MESSAGE_THROW.id).isEqualTo("uncaught-message-throw")
         assertThat(BpmnRules.UNCAUGHT_SIGNAL_THROW.id).isEqualTo("uncaught-signal-throw")
         assertThat(BpmnRules.UNPUBLISHED_SIGNAL_CATCH.id).isEqualTo("unpublished-signal-catch")
+        assertThat(BpmnRules.NO_SCRIPT.id).isEqualTo("no-script")
+    }
+
+    @ParameterizedTest
+    @CsvSource("bpmn/c7, CAMUNDA_7", "bpmn/operaton, OPERATON", "bpmn/zeebe, ZEEBE")
+    fun `the MiraVelo models carry no scripts`(directory: String, engine: ProcessEngine) {
+        BpmnValidator
+            .fromClasspath(directory)
+            .engine(engine)
+            .withRules(BpmnRules.NO_SCRIPT)
+            .validate()
+            .assertNoViolations(BpmnRules.NO_SCRIPT.id)
     }
 }

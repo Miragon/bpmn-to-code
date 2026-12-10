@@ -1,6 +1,7 @@
 package io.miragon.bpmn.domain
 
 import io.miragon.bpmn.domain.shared.CallActivityDefinition
+import io.miragon.bpmn.domain.shared.EngineExtension
 import io.miragon.bpmn.domain.shared.EventDefinitionInstance
 import io.miragon.bpmn.domain.shared.EventDirection
 import io.miragon.bpmn.domain.shared.FlowNodeDefinition
@@ -25,6 +26,8 @@ import io.miragon.bpmn.domain.shared.VariableDefinition
  * else — timers, service-task implementations, call activities and variables — is *derived*
  * from the node tree, so it can never drift from it.
  *
+ * [extensions] are the `bpmn:extensionElements` of the `bpmn:Process` itself, such as its execution listeners.
+ *
  * [variantName] is what lets several files declare the same process id and still each get an API of their own.
  * See [ADR 004](../../../../../../../docs/contributing/adr/004-bpmn-aligned-domain-model.md).
  */
@@ -38,6 +41,7 @@ data class ProcessModel(
     val isExecutable: Boolean = true,
     val detectedEngine: ProcessEngine? = null,
     val variantName: String? = null,
+    val extensions: List<EngineExtension> = emptyList(),
 ) {
 
     val graph: ProcessGraph by lazy { ProcessGraph(flowNodes, sequenceFlows) }

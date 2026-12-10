@@ -4,6 +4,7 @@ import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.findPr
 import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.normalizeWhitespace
 import io.miragon.bpmn.adapter.outbound.engine.dialect.EngineDialect
 import io.miragon.bpmn.adapter.outbound.engine.xml.ForeignXmlReader
+import io.miragon.bpmn.domain.shared.EngineExtension
 import io.miragon.bpmn.domain.shared.EventShape
 import io.miragon.bpmn.domain.shared.FlowNodeDefinition
 import io.miragon.bpmn.domain.shared.FlowScope
@@ -78,6 +79,11 @@ internal class BpmnStructureReader(private val model: ModelInstance, private val
      * that own them.
      */
     fun read(): FlowScope = readScope(process.flowElements)
+
+    /**
+     * The `bpmn:extensionElements` of the `bpmn:Process` itself, such as its execution listeners.
+     */
+    fun readProcessExtensions(): List<EngineExtension> = extensionReader.extensionsOf(process.id)
 
     private fun boundaryEventsIn(elements: Collection<FlowElement>): List<BoundaryEvent> = elements.flatMap { element ->
         when (element) {
@@ -232,7 +238,9 @@ internal class BpmnStructureReader(private val model: ModelInstance, private val
             targetRef = targetRef,
             flowName = displayName(),
             conditionExpression = conditionExpression?.textContent?.takeIf { it.isNotBlank() },
+            conditionLanguage = conditionExpression?.language?.takeIf { it.isNotBlank() },
             isDefault = id != null && sourceNode.defaultFlowId() == id,
+            extensions = extensionReader.extensionsOf(id),
         )
     }
 
