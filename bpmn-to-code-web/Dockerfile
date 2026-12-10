@@ -1,6 +1,6 @@
 # Use distroless Java 25 image for smaller size and better security.
 # Dependabot bumps the digest, never the Debian or Java version in the name: see docs/contributing/releasing.md
-FROM gcr.io/distroless/java25-debian13:nonroot@sha256:4618e7a1a1f5177222985347e1ffd503076f6be5837b89c8fd02800bd8551bde
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca
 
 WORKDIR /app
 
