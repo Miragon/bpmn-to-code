@@ -3,11 +3,13 @@
 
 package de.emaarco.example
 
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import io.miragon.bpmn.runtime.MessageName
 
 /**
  * BPMN message names used to correlate messages to running process instances.
  */
+@GeneratedByBpmnToCode
 object Messages {
   val MIRAVELO_ADDRESS_CHANGED: MessageName = MessageName("miravelo.addressChanged")
 

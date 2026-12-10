@@ -4,10 +4,12 @@
 package de.emaarco.example
 
 import io.miragon.bpmn.runtime.BpmnErrorDefinition
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 
 /**
  * BPMN error definitions with name and code, as thrown and caught by the processes.
  */
+@GeneratedByBpmnToCode
 object Errors {
   val MIRAVELO_APPLICATION_INVALID: BpmnErrorDefinition = BpmnErrorDefinition(
     name = "miravelo.applicationInvalid",

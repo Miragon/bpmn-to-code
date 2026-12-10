@@ -3,11 +3,13 @@
 
 package de.emaarco.example
 
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import io.miragon.bpmn.runtime.SignalName
 
 /**
  * BPMN signal names broadcast and caught by signal events.
  */
+@GeneratedByBpmnToCode
 object Signals {
   val MIRAVELO_MEMBER_ACTIVATED: SignalName = SignalName("miravelo.memberActivated")
 

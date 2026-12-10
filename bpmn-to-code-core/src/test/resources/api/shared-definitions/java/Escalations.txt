@@ -2,11 +2,13 @@
 package de.emaarco.example;
 
 import io.miragon.bpmn.runtime.BpmnEscalationDefinition;
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode;
 import java.util.List;
 
 /**
  * BPMN escalation definitions with name and code, as thrown and caught by the processes.
  */
+@GeneratedByBpmnToCode
 public final class Escalations {
   public static final BpmnEscalationDefinition MIRAVELO_CONTRACT_NOT_SIGNED = new BpmnEscalationDefinition("miravelo.contractNotSigned", "contractNotSigned");
 

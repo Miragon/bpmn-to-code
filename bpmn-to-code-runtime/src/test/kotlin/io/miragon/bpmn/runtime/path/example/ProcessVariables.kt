@@ -3,6 +3,7 @@
 
 package io.miragon.bpmn.runtime.path.example
 
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
@@ -11,6 +12,7 @@ import kotlin.collections.List
  * Names of the process variables used in `@Variable(name = ProcessVariables.X)` annotations.
  * Kept as `const val String` because annotation arguments must be compile-time constants.
  */
+@GeneratedByBpmnToCode
 object ProcessVariables {
   const val AGE: String = "age"
 
