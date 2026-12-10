@@ -14,4 +14,6 @@ data class SequenceFlowDefinition(
     val conditionLanguage: String? = null,
     val isDefault: Boolean = false,
     val extensions: List<EngineExtension> = emptyList(),
-)
+) {
+    val hasCondition: Boolean get() = conditionExpression != null
+}

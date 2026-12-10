@@ -135,6 +135,7 @@ These rules are not part of `BpmnRules.all()`. Enable them via `withRules(...)`.
 | Timer cycle is not valid cron | `TIMER_CRON_SYNTAX` | ERROR | A `timeCycle` timer whose value is not a valid cron expression |
 | Timer value is not valid ISO-8601 | `TIMER_ISO8601_SYNTAX` | ERROR | A timer value that is not valid ISO-8601 for its type (Date → date/time, Duration → duration, Cycle → repeating interval) |
 | Model carries a script | `NO_SCRIPT` | ERROR | A script task that no job worker implements (any engine); on Camunda 7 and Operaton also a script in a listener or input/output parameter, on the process, an element or a sequence flow, or a condition written in a script language (`language="groovy"`, …) |
+| Gateway branch has no condition | `GATEWAY_BRANCH_WITHOUT_CONDITION` | ERROR | A sequence flow leaving an exclusive or inclusive gateway with more than one outgoing flow that has neither a condition nor is the gateway's default flow |
 | Call activity target is missing | `CALL_ACTIVITY_TARGET_EXISTS` | ERROR | A call activity references a process that is not among the loaded models (a dangling call activity) |
 | Thrown message has no catcher | `UNCAUGHT_MESSAGE_THROW` | WARN | A message is thrown (message end / intermediate throw event, send task) but no message start, intermediate catch or boundary event and no receive task catches it among the loaded models |
 | Thrown signal has no subscriber | `UNCAUGHT_SIGNAL_THROW` | WARN | A signal is thrown (signal end / intermediate throw event) but no catching event subscribes to it among the loaded models |
@@ -152,6 +153,8 @@ BpmnValidator
 ```
 
 `NO_SCRIPT` enforces an engine best practice rather than a modeling error: logic in a script runs untested inside the engine, so it belongs in tested code behind a service task, a listener or an expression on process variables. JUEL and FEEL expressions in conditions and mappings pass. A Zeebe script task counts as a script when it holds a FEEL expression (`zeebe:script`) and passes when a job worker implements it (`zeebe:taskDefinition`).
+
+`GATEWAY_BRANCH_WITHOUT_CONDITION` catches a forgotten condition before the engine does. Zeebe rejects such a model at deployment; Camunda 7 and Operaton take a branch without a condition as if it were `true`, so on an exclusive gateway it wins over every branch after it in the XML, and an inclusive gateway always takes it. It is opt-in because generation and the validate task run the default rules too, and an error there would fail builds that pass today.
 
 Cron and ISO-8601 are mutually exclusive for `timeCycle` timers, so enable **one** of the two depending on your scheduling convention. Dynamic timer expressions (Camunda `${...}`, Zeebe FEEL `=...`) are skipped, since their value is only known at runtime.
 
