@@ -3,6 +3,22 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.2.0](https://github.com/Miragon/bpmn-to-code/compare/v7.1.0...v7.2.0) (2026-12-10)
+
+
+### Features
+
+* mark generated Kotlin and Java types with @GeneratedByBpmnToCode ([#315](https://github.com/Miragon/bpmn-to-code/issues/315)) ([0f789d3](https://github.com/Miragon/bpmn-to-code/commit/0f789d3ab6f44240c7da5995d2021d46d0cf2430))
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify ([7579b64](https://github.com/Miragon/bpmn-to-code/commit/7579b64e4147a5232dc2f6b0ec613e982c593459))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 in /docs in the npm-security group across 1 directory ([#310](https://github.com/Miragon/bpmn-to-code/issues/310)) ([7579b64](https://github.com/Miragon/bpmn-to-code/commit/7579b64e4147a5232dc2f6b0ec613e982c593459))
+* **deps:** bump io.mockk:mockk ([920aded](https://github.com/Miragon/bpmn-to-code/commit/920aded68ea36e673417006e90b0ea5bb9c00039))
+* **deps:** bump io.mockk:mockk from 1.14.12 to 1.14.13 in the gradle-minor-patch group ([#312](https://github.com/Miragon/bpmn-to-code/issues/312)) ([920aded](https://github.com/Miragon/bpmn-to-code/commit/920aded68ea36e673417006e90b0ea5bb9c00039))
+* **deps:** bump the gradle-minor-patch group with 11 updates ([#304](https://github.com/Miragon/bpmn-to-code/issues/304)) ([d57ac73](https://github.com/Miragon/bpmn-to-code/commit/d57ac737d0c1bbc64da09f53e71c055c2be5eeca))
+
 ## [7.1.0](https://github.com/Miragon/bpmn-to-code/compare/v7.0.1...v7.1.0) (2026-11-30)
 
 
