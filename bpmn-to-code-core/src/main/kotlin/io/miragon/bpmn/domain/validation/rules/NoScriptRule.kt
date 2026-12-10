@@ -26,17 +26,30 @@ class NoScriptRule : SingleModelValidationRule {
 
     override fun validate(context: SingleModelValidationContext): List<ValidationViolation> {
         val model = context.model
-        val processViolation = scriptMessageOf(model)?.let { violation(processId = model.processId, message = it) }
-        val nodeViolations = model.allFlowNodes.mapNotNull { node ->
-            scriptMessageOf(node)?.let { violation(processId = model.processId, elementId = node.id, message = it) }
-        }
-        val flowViolations = model.graph.allSequenceFlows.mapNotNull { flow ->
-            scriptMessageOf(flow)?.let { violation(processId = model.processId, elementId = flow.id, message = it) }
-        }
-        return listOfNotNull(processViolation) + nodeViolations + flowViolations
+        val scriptsInProcess = scriptsInProcess(model)
+        val scriptsInFlowNodes = scriptsInFlowNodes(model)
+        val scriptsInSequenceFlows = scriptsInSequenceFlows(model)
+        return scriptsInProcess + scriptsInFlowNodes + scriptsInSequenceFlows
     }
 
-    private fun scriptMessageOf(model: ProcessModel): String? = PROCESS_LISTENER.takeIf { model.extensions.hasScript() }
+    private fun scriptsInProcess(model: ProcessModel): List<ValidationViolation> {
+        if (!model.extensions.hasScript()) return emptyList()
+        return listOf(violation(processId = model.processId, message = PROCESS_LISTENER))
+    }
+
+    private fun scriptsInFlowNodes(model: ProcessModel): List<ValidationViolation> {
+        val processId = model.processId
+        return model.allFlowNodes.mapNotNull { node ->
+            scriptMessageOf(node)?.let { violation(processId = processId, elementId = node.id, message = it) }
+        }
+    }
+
+    private fun scriptsInSequenceFlows(model: ProcessModel): List<ValidationViolation> {
+        val processId = model.processId
+        return model.graph.allSequenceFlows.mapNotNull { flow ->
+            scriptMessageOf(flow)?.let { violation(processId = processId, elementId = flow.id, message = it) }
+        }
+    }
 
     /**
      * A script task is reported as such and not again for the `zeebe:script` element it carries.
