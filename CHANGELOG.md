@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.2.1](https://github.com/Miragon/bpmn-to-code/compare/v7.2.0...v7.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* read bpmn:adHocSubProcess as a sub-process ([#321](https://github.com/Miragon/bpmn-to-code/issues/321)) ([084a942](https://github.com/Miragon/bpmn-to-code/commit/084a94213e2406f9072b334545f780ac6686cdc0)), closes [#320](https://github.com/Miragon/bpmn-to-code/issues/320)
+
 ## [7.2.0](https://github.com/Miragon/bpmn-to-code/compare/v7.1.0...v7.2.0) (2026-12-10)
 
 
