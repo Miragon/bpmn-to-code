@@ -25,6 +25,7 @@ The per-engine matrix is on the [Engines](/engines/) page, the modelling side in
 - The generated API states what the model declares, not what a heuristic found. A variable nobody declared is missing, and teams have to declare it; the two extension properties exist for elements without an I/O mapping.
 - A collection expression such as `${order.items}` yields a variable named `order.items`, because the wrapper is stripped but the expression is not understood.
 - The project depends on a Camunda 7 library, and `BpmnDocumentParser` on classes of its `impl` package. A library upgrade can break the parser, and the dependency has to be revisited when the library stops being maintained.
+- The library lacks types for some BPMN 2.0 elements, `bpmn:adHocSubProcess` among them, so `SupplementedBpmnModel` builds a second Camunda model that adds them. It subclasses more of the library's `impl` classes, and building it rebinds their static fields to the new model. An architecture test keeps every read on `BpmnDocumentParser`, so no code reads through Camunda's `Bpmn` directly.
 - Because the two Camunda-style engines share a dialect, a feature added for one works for the other without code. If Operaton's vocabulary diverges, it needs a dialect of its own.
 - A model with `camunda:` attributes that should run on Operaton has to be generated with `CAMUNDA_7`.
 - `engine-mismatch` is an ordinary rule: it can be disabled in the validation task, and it is not part of the testing library's default set ([record 10](010-validation.md)).

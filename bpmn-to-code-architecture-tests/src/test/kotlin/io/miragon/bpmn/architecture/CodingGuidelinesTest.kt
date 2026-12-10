@@ -39,6 +39,19 @@ class CodingGuidelinesTest {
     }
 
     /**
+     * Every BPMN file is read through `BpmnDocumentParser`: it rejects DOCTYPE declarations and knows the ad hoc
+     * sub-process, which Camunda's own `Bpmn` entry point does not.
+     */
+    @Test
+    fun `only the extended BPMN model uses Camunda's Bpmn entry point`() {
+        productionFiles()
+            .filterNot { it.name == "SupplementedBpmnModel" }
+            .assertTrue(testName = "read BPMN through BpmnDocumentParser, not through Camunda's Bpmn") { file ->
+                file.imports.none { it.name == "org.camunda.bpm.model.bpmn.Bpmn" }
+            }
+    }
+
+    /**
      * Project sources only — never the gitignored `bin/` output an IDE may leave behind.
      */
     private fun productionFiles() = Konsist.scopeFromProject().files.filter { it.path.contains("/src/") }
