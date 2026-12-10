@@ -30,6 +30,12 @@ The MSBuild integration of [bpmn-to-code](https://github.com/Miragon/bpmn-to-cod
 - **Documentation:** every setting is in the [.NET guide](https://miragon.github.io/bpmn-to-code/getting-started/dotnet)
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues)
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on the [Camunda BPMN Model API](https://github.com/camunda/camunda-bpm-platform/tree/master/model-api/bpmn-model) and [Apache FreeMarker](https://freemarker.apache.org/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
 [MIT](https://github.com/Miragon/bpmn-to-code/blob/main/LICENSE)

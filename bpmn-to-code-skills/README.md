@@ -44,6 +44,12 @@ The subagent `process-reviewer` reviews one process against its code and tests a
 - **Documentation:** [Agent Skills](https://miragon.github.io/bpmn-to-code/skills/)
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues)
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture.
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
 [MIT](../LICENSE)
