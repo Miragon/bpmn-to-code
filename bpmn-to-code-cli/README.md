@@ -76,6 +76,12 @@ Findings and errors go to standard error.
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues)
 - **Building the tool from source:** [CONTRIBUTING.md](../CONTRIBUTING.md#building-the-command-line-tool)
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on the [Camunda BPMN Model API](https://github.com/camunda/camunda-bpm-platform/tree/master/model-api/bpmn-model) and [Apache FreeMarker](https://freemarker.apache.org/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
 [MIT](../LICENSE)

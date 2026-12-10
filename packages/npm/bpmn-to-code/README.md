@@ -29,6 +29,12 @@ The files land in `src/process`. Every flag is listed in the [CLI reference](htt
 - **Documentation:** [TypeScript guide](https://miragon.github.io/bpmn-to-code/getting-started/typescript)
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues)
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on the [Camunda BPMN Model API](https://github.com/camunda/camunda-bpm-platform/tree/master/model-api/bpmn-model) and [Apache FreeMarker](https://freemarker.apache.org/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
 [MIT](https://github.com/Miragon/bpmn-to-code/blob/main/LICENSE)
