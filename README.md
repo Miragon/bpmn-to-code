@@ -90,4 +90,4 @@ Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPM
 
 ## License
 
-[MIT](LICENSE) © Marco Schäck
+[MIT](LICENSE) © Miragon GmbH
