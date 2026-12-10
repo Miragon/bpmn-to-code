@@ -9,6 +9,7 @@ import org.camunda.bpm.model.bpmn.instance.CallActivity
 import org.camunda.bpm.model.bpmn.instance.FlowNode
 import org.camunda.bpm.model.bpmn.instance.Message
 import org.camunda.bpm.model.bpmn.instance.MultiInstanceLoopCharacteristics
+import org.camunda.bpm.model.bpmn.instance.Process
 
 /**
  * The engine-specific half of BPMN extraction.
@@ -78,4 +79,9 @@ internal interface EngineDialect {
      * The correlation-key expression declared on [message], where the engine supports one.
      */
     fun correlationKeyOf(message: Message): String? = null
+
+    /**
+     * How long the engine keeps the history of a finished instance of [process], where the engine supports one.
+     */
+    fun historyTimeToLiveOf(process: Process): String? = null
 }

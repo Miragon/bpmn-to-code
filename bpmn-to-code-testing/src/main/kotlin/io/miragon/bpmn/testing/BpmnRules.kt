@@ -5,6 +5,7 @@ import io.miragon.bpmn.domain.validation.CrossModelValidationRule
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.ValidationRule
 import io.miragon.bpmn.domain.validation.rules.CallActivityTargetExistsRule
+import io.miragon.bpmn.domain.validation.rules.MissingHistoryTimeToLiveRule
 import io.miragon.bpmn.domain.validation.rules.NoScriptRule
 import io.miragon.bpmn.domain.validation.rules.TimerCronSyntaxRule
 import io.miragon.bpmn.domain.validation.rules.TimerIso8601SyntaxRule
@@ -177,6 +178,14 @@ object BpmnRules {
      */
     @JvmField
     val NO_SCRIPT: SingleModelValidationRule = NoScriptRule()
+
+    /**
+     * Opt-in: flags a Camunda 7 / Operaton process without `historyTimeToLive`, whose deployment the engine rejects
+     * since Camunda 7.20 by default. Not part of [all], since an engine with `enforceHistoryTimeToLive` switched off
+     * or a default time to live of its own accepts such a process.
+     */
+    @JvmField
+    val MISSING_HISTORY_TIME_TO_LIVE: SingleModelValidationRule = MissingHistoryTimeToLiveRule()
 
     /**
      * Returns all built-in BPMN validation rules that are enabled by default: the rules every generation runs, and

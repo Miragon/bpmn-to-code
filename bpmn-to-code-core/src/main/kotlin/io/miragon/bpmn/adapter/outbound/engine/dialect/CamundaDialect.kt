@@ -1,5 +1,6 @@
 package io.miragon.bpmn.adapter.outbound.engine.dialect
 
+import io.miragon.bpmn.adapter.outbound.engine.dialect.CamundaModelConstants.HISTORY_TIME_TO_LIVE_ATTRIBUTE
 import io.miragon.bpmn.adapter.outbound.engine.xml.CamundaXmlApi.extractAttribute
 import io.miragon.bpmn.adapter.outbound.engine.xml.CamundaXmlApi.filterByType
 import io.miragon.bpmn.adapter.outbound.engine.xml.CamundaXmlApi.findExtensionElements
@@ -17,6 +18,7 @@ import org.camunda.bpm.model.bpmn.instance.CallActivity
 import org.camunda.bpm.model.bpmn.instance.FlowNode
 import org.camunda.bpm.model.bpmn.instance.MessageEventDefinition
 import org.camunda.bpm.model.bpmn.instance.MultiInstanceLoopCharacteristics
+import org.camunda.bpm.model.bpmn.instance.Process
 import org.camunda.bpm.model.bpmn.instance.ServiceTask
 import org.camunda.bpm.model.xml.instance.DomElement
 import org.camunda.bpm.model.xml.instance.ModelElementInstance
@@ -87,6 +89,8 @@ internal class CamundaDialect(override val namespace: String) : EngineDialect {
             propagateAllOutputVariables = extensions.propagatesAll(BpmnModelConstants.CAMUNDA_ELEMENT_OUT),
         )
     }
+
+    override fun historyTimeToLiveOf(process: Process): String? = process.attribute(HISTORY_TIME_TO_LIVE_ATTRIBUTE)
 
     /**
      * The implementation attributes in precedence order. Declared once so the resolved value and the
