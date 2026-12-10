@@ -57,7 +57,11 @@ class BpmnRulesTest {
 
     @Test
     fun `optional rules are not part of all()`() {
-        assertThat(BpmnRules.all()).doesNotContain(BpmnRules.TIMER_CRON_SYNTAX, BpmnRules.TIMER_ISO8601_SYNTAX, BpmnRules.NO_SCRIPT)
+        assertThat(BpmnRules.all()).doesNotContain(
+            BpmnRules.TIMER_CRON_SYNTAX,
+            BpmnRules.TIMER_ISO8601_SYNTAX,
+            BpmnRules.NO_SCRIPT,
+        )
         assertThat(BpmnRules.all().map { it.id }).doesNotContain(
             BpmnRules.CALL_ACTIVITY_TARGET_EXISTS.id,
             BpmnRules.UNCAUGHT_MESSAGE_THROW.id,
@@ -80,6 +84,11 @@ class BpmnRulesTest {
     @ParameterizedTest
     @CsvSource("bpmn/c7, CAMUNDA_7", "bpmn/operaton, OPERATON", "bpmn/zeebe, ZEEBE")
     fun `the MiraVelo models carry no scripts`(directory: String, engine: ProcessEngine) {
-        BpmnValidator.fromClasspath(directory).engine(engine).withRules(BpmnRules.NO_SCRIPT).validate().assertNoViolations()
+        BpmnValidator
+            .fromClasspath(directory)
+            .engine(engine)
+            .withRules(BpmnRules.NO_SCRIPT)
+            .validate()
+            .assertNoViolations(BpmnRules.NO_SCRIPT.id)
     }
 }

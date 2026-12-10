@@ -23,7 +23,8 @@ internal class ProcessModelReader(private val dialect: EngineDialect) {
 
     fun read(bytes: ByteArray): ProcessModel {
         val modelInstance = SecureBpmnParser.readModelFromBytes(bytes)
-        val (flowNodes, sequenceFlows) = BpmnStructureReader(modelInstance, dialect).read()
+        val structureReader = BpmnStructureReader(modelInstance, dialect)
+        val (flowNodes, sequenceFlows) = structureReader.read()
         return ProcessModel(
             flowNodes = flowNodes,
             sequenceFlows = sequenceFlows,
@@ -33,6 +34,7 @@ internal class ProcessModelReader(private val dialect: EngineDialect) {
             isExecutable = modelInstance.isExecutable(),
             detectedEngine = EngineDialects.detect(bytes.decodeToString()),
             variantName = modelInstance.extractVariantName(),
+            extensions = structureReader.readProcessExtensions(),
         )
     }
 }

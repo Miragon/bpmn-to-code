@@ -383,8 +383,8 @@ class CamundaDialectExtractionTest {
     }
 
     @Test
-    fun `extract reads the language of script conditions and keeps inline scripts of listeners`() {
-        // given: a script condition, an expression condition, a scripted conditional event and a scripted listener
+    fun `extract reads the language of script conditions and keeps the scripts of listeners`() {
+        // given: script and expression conditions, and scripted listeners on the process, a task and a flow
         val xml = $$"""
             <?xml version="1.0" encoding="UTF-8"?>
             <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
@@ -392,6 +392,11 @@ class CamundaDialectExtractionTest {
                               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                               targetNamespace="http://bpmn.io/schema/bpmn">
               <bpmn:process id="bikeLeasing" isExecutable="true">
+                <bpmn:extensionElements>
+                  <camunda:executionListener event="start">
+                    <camunda:script scriptFormat="groovy">rate = 42</camunda:script>
+                  </camunda:executionListener>
+                </bpmn:extensionElements>
                 <bpmn:exclusiveGateway id="gateway_isSolvent" />
                 <bpmn:serviceTask id="serviceTask_orderBike" camunda:delegateExpression="${orderBike}">
                   <bpmn:extensionElements>
@@ -402,9 +407,14 @@ class CamundaDialectExtractionTest {
                 </bpmn:serviceTask>
                 <bpmn:endEvent id="endEvent_applicationRejected" />
                 <bpmn:sequenceFlow id="flow_isSolventToOrderBike" sourceRef="gateway_isSolvent" targetRef="serviceTask_orderBike">
-                  <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">solvent == true</bpmn:conditionExpression>
+                  <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">solvent</bpmn:conditionExpression>
                 </bpmn:sequenceFlow>
                 <bpmn:sequenceFlow id="flow_isSolventToRejected" sourceRef="gateway_isSolvent" targetRef="endEvent_applicationRejected">
+                  <bpmn:extensionElements>
+                    <camunda:executionListener event="take">
+                      <camunda:script scriptFormat="groovy">rate = 0</camunda:script>
+                    </camunda:executionListener>
+                  </bpmn:extensionElements>
                   <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!solvent}</bpmn:conditionExpression>
                 </bpmn:sequenceFlow>
                 <bpmn:intermediateCatchEvent id="event_stockLow">
@@ -419,14 +429,20 @@ class CamundaDialectExtractionTest {
         // when
         val bpmnModel = camunda7Reader.read(xml.toByteArray())
 
-        // then: only script conditions carry a language, and the listener's script stays in the raw extensions
+        // then: only script conditions carry a language, and every listener's script stays in the raw extensions
         val flowsById = bpmnModel.sequenceFlows.associateBy { it.id }
         assertThat(flowsById.getValue("flow_isSolventToOrderBike").conditionLanguage).isEqualTo("groovy")
         assertThat(flowsById.getValue("flow_isSolventToRejected").conditionLanguage).isNull()
         val stockLow = bpmnModel.allFlowNodes.single { it.id == "event_stockLow" } as FlowNodeDefinition.Event
-        assertThat(stockLow.eventDefinitions).containsExactly(EventDefinitionInstance.Conditional(expression = "stock < 5", language = "javascript"))
+        assertThat(stockLow.eventDefinitions).containsExactly(
+            EventDefinitionInstance.Conditional(expression = "stock < 5", language = "javascript"),
+        )
         val orderBike = bpmnModel.allFlowNodes.single { it.id == "serviceTask_orderBike" }
         assertThat(orderBike.extensions).anySatisfy { assertThat(it.containsElement("script")).isTrue() }
+        assertThat(flowsById.getValue("flow_isSolventToRejected").extensions).anySatisfy {
+            assertThat(it.containsElement("script")).isTrue()
+        }
+        assertThat(bpmnModel.extensions).anySatisfy { assertThat(it.containsElement("script")).isTrue() }
     }
 
     @Test
