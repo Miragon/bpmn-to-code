@@ -49,7 +49,10 @@ sealed interface EventDefinitionInstance {
         override val type = Type.COMPENSATION
     }
 
-    data class Conditional(val expression: String? = null) : EventDefinitionInstance {
+    /**
+     * [language] is set only for a script condition, like [SequenceFlowDefinition.conditionLanguage].
+     */
+    data class Conditional(val expression: String? = null, val language: String? = null) : EventDefinitionInstance {
         override val type = Type.CONDITIONAL
     }
 

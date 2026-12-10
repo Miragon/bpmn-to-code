@@ -383,6 +383,53 @@ class CamundaDialectExtractionTest {
     }
 
     @Test
+    fun `extract reads the language of script conditions and keeps inline scripts of listeners`() {
+        // given: a script condition, an expression condition, a scripted conditional event and a scripted listener
+        val xml = $$"""
+            <?xml version="1.0" encoding="UTF-8"?>
+            <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                              xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                              targetNamespace="http://bpmn.io/schema/bpmn">
+              <bpmn:process id="bikeLeasing" isExecutable="true">
+                <bpmn:exclusiveGateway id="gateway_isSolvent" />
+                <bpmn:serviceTask id="serviceTask_orderBike" camunda:delegateExpression="${orderBike}">
+                  <bpmn:extensionElements>
+                    <camunda:executionListener event="start">
+                      <camunda:script scriptFormat="groovy">rate = 42</camunda:script>
+                    </camunda:executionListener>
+                  </bpmn:extensionElements>
+                </bpmn:serviceTask>
+                <bpmn:endEvent id="endEvent_applicationRejected" />
+                <bpmn:sequenceFlow id="flow_isSolventToOrderBike" sourceRef="gateway_isSolvent" targetRef="serviceTask_orderBike">
+                  <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">solvent == true</bpmn:conditionExpression>
+                </bpmn:sequenceFlow>
+                <bpmn:sequenceFlow id="flow_isSolventToRejected" sourceRef="gateway_isSolvent" targetRef="endEvent_applicationRejected">
+                  <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!solvent}</bpmn:conditionExpression>
+                </bpmn:sequenceFlow>
+                <bpmn:intermediateCatchEvent id="event_stockLow">
+                  <bpmn:conditionalEventDefinition>
+                    <bpmn:condition xsi:type="bpmn:tFormalExpression" language="javascript">stock &lt; 5</bpmn:condition>
+                  </bpmn:conditionalEventDefinition>
+                </bpmn:intermediateCatchEvent>
+              </bpmn:process>
+            </bpmn:definitions>
+        """.trimIndent()
+
+        // when
+        val bpmnModel = camunda7Reader.read(xml.toByteArray())
+
+        // then: only script conditions carry a language, and the listener's script stays in the raw extensions
+        val flowsById = bpmnModel.sequenceFlows.associateBy { it.id }
+        assertThat(flowsById.getValue("flow_isSolventToOrderBike").conditionLanguage).isEqualTo("groovy")
+        assertThat(flowsById.getValue("flow_isSolventToRejected").conditionLanguage).isNull()
+        val stockLow = bpmnModel.allFlowNodes.single { it.id == "event_stockLow" } as FlowNodeDefinition.Event
+        assertThat(stockLow.eventDefinitions).containsExactly(EventDefinitionInstance.Conditional(expression = "stock < 5", language = "javascript"))
+        val orderBike = bpmnModel.allFlowNodes.single { it.id == "serviceTask_orderBike" }
+        assertThat(orderBike.extensions).anySatisfy { assertThat(it.containsElement("script")).isTrue() }
+    }
+
+    @Test
     fun `extract captures propagate-all and keeps named mappings alongside variables=all`() {
         val xml = """
             <?xml version="1.0" encoding="UTF-8"?>

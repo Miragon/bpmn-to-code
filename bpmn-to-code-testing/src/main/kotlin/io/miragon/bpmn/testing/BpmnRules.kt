@@ -5,6 +5,7 @@ import io.miragon.bpmn.domain.validation.CrossModelValidationRule
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.ValidationRule
 import io.miragon.bpmn.domain.validation.rules.CallActivityTargetExistsRule
+import io.miragon.bpmn.domain.validation.rules.NoScriptRule
 import io.miragon.bpmn.domain.validation.rules.TimerCronSyntaxRule
 import io.miragon.bpmn.domain.validation.rules.TimerIso8601SyntaxRule
 import io.miragon.bpmn.domain.validation.rules.UncaughtMessageThrowRule
@@ -168,6 +169,14 @@ object BpmnRules {
      */
     @JvmField
     val UNPUBLISHED_SIGNAL_CATCH: CrossModelValidationRule = UnpublishedSignalCatchRule()
+
+    /**
+     * Opt-in: flags scripts in the model — script tasks on every engine, and on Camunda 7 / Operaton the inline
+     * script of a listener or input/output parameter and conditions written in a script language. Logic in a script
+     * runs untested inside the engine; it belongs in tested code. Not part of [all], since scripts are valid BPMN.
+     */
+    @JvmField
+    val NO_SCRIPT: SingleModelValidationRule = NoScriptRule()
 
     /**
      * Returns all built-in BPMN validation rules that are enabled by default: the rules every generation runs, and

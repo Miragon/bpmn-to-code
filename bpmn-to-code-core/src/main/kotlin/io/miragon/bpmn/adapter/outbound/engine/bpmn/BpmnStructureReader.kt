@@ -232,6 +232,7 @@ internal class BpmnStructureReader(private val model: ModelInstance, private val
             targetRef = targetRef,
             flowName = displayName(),
             conditionExpression = conditionExpression?.textContent?.takeIf { it.isNotBlank() },
+            conditionLanguage = conditionExpression?.language?.takeIf { it.isNotBlank() },
             isDefault = id != null && sourceNode.defaultFlowId() == id,
         )
     }
