@@ -77,12 +77,17 @@ For Kotlin and Java, the Claude Code plugin sets up the generator and writes wor
 - **Documentation:** every feature, option and limit at [miragon.github.io/bpmn-to-code](https://miragon.github.io/bpmn-to-code/).
 - **Upgrading:** release notes and migration guides in the [changelog](https://miragon.github.io/bpmn-to-code/changelog/).
 - **Bugs and ideas:** [open an issue](https://github.com/Miragon/bpmn-to-code/issues).
-- **Learning BPMN:** our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German), and more [tools](https://miragon.io/tools/) from Miragon.
 
 ## Contributing
 
 How to build, test and change the project is in [CONTRIBUTING.md](CONTRIBUTING.md). We do not accept external pull requests.
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on the [Camunda BPMN Model API](https://github.com/camunda/camunda-bpm-platform/tree/master/model-api/bpmn-model) and [Apache FreeMarker](https://freemarker.apache.org/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
-[MIT](LICENSE) © Marco Schäck. Built and maintained by [Miragon](https://miragon.io).
+[MIT](LICENSE) © Marco Schäck
