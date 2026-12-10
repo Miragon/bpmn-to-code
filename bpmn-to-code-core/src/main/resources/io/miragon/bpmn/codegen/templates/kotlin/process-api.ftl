@@ -1,3 +1,4 @@
+@${types.GeneratedByBpmnToCode}
 object ${typeName} {
   val PROCESS_ID: ${types.ProcessId} = ${types.ProcessId}(${processId})
 

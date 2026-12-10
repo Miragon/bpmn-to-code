@@ -3,6 +3,7 @@
  * ${line}
 </#list>
  */
+@${types.GeneratedByBpmnToCode}
 public final class ${typeName} {
 <#list constants as constant>
 <#switch shape>

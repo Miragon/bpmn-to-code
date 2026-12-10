@@ -1,3 +1,4 @@
+@${types.GeneratedByBpmnToCode}
 public final class ${typeName} {
   public static final ${types.ProcessId} PROCESS_ID = new ${types.ProcessId}(${processId});
 

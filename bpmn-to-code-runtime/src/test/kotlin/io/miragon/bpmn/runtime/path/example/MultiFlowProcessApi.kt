@@ -8,6 +8,7 @@ import io.miragon.bpmn.runtime.BpmnElementType
 import io.miragon.bpmn.runtime.BpmnEngine
 import io.miragon.bpmn.runtime.ElementId
 import io.miragon.bpmn.runtime.FlowNode
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import io.miragon.bpmn.runtime.HasSuccessors
 import io.miragon.bpmn.runtime.ProcessId
 import io.miragon.bpmn.runtime.SequenceFlow
@@ -16,6 +17,7 @@ import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 
+@GeneratedByBpmnToCode
 object OrderProcessApi {
   val PROCESS_ID: ProcessId = ProcessId("order")
 

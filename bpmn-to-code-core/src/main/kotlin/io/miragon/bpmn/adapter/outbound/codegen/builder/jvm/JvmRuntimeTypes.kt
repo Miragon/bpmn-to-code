@@ -28,6 +28,7 @@ internal object JvmRuntimeTypes {
         "Event",
         "FlowNode",
         "FlowScope",
+        "GeneratedByBpmnToCode",
         "HasJobType",
         "HasMessage",
         "HasSuccessors",

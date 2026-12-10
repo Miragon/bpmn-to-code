@@ -4,12 +4,14 @@
 package io.miragon.bpmn.runtime.path.example
 
 import io.miragon.bpmn.runtime.BpmnErrorDefinition
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import kotlin.Suppress
 import kotlin.collections.List
 
 /**
  * BPMN error definitions with name and code, as thrown and caught by the processes.
  */
+@GeneratedByBpmnToCode
 object Errors {
   val MIRAVELO_APPLICATION_INVALID: BpmnErrorDefinition = BpmnErrorDefinition(
     name = "miravelo.applicationInvalid",

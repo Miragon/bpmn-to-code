@@ -3,6 +3,7 @@
 
 package io.miragon.bpmn.runtime.path.example
 
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode
 import io.miragon.bpmn.runtime.MessageName
 import kotlin.Suppress
 import kotlin.collections.List
@@ -10,6 +11,7 @@ import kotlin.collections.List
 /**
  * BPMN message names used to correlate messages to running process instances.
  */
+@GeneratedByBpmnToCode
 object Messages {
   val MIRAVELO_ADDRESS_CHANGED: MessageName = MessageName("miravelo.addressChanged")
 
