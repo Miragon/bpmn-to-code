@@ -1,5 +1,6 @@
 package io.miragon.bpmn.domain.validation.rules
 
+import io.miragon.bpmn.domain.ProcessModel
 import io.miragon.bpmn.domain.shared.EngineExtension
 import io.miragon.bpmn.domain.shared.EventDefinitionInstance
 import io.miragon.bpmn.domain.shared.FlowNodeDefinition
@@ -25,11 +26,7 @@ class NoScriptRule : SingleModelValidationRule {
 
     override fun validate(context: SingleModelValidationContext): List<ValidationViolation> {
         val model = context.model
-        val processViolation = if (model.extensions.carryScript()) {
-            violation(processId = model.processId, message = "Process listener runs a script: $MOVE_TO_DELEGATE")
-        } else {
-            null
-        }
+        val processViolation = scriptMessageOf(model)?.let { violation(processId = model.processId, message = it) }
         val nodeViolations = model.allFlowNodes.mapNotNull { node ->
             scriptMessageOf(node)?.let { violation(processId = model.processId, elementId = node.id, message = it) }
         }
@@ -38,6 +35,8 @@ class NoScriptRule : SingleModelValidationRule {
         }
         return listOfNotNull(processViolation) + nodeViolations + flowViolations
     }
+
+    private fun scriptMessageOf(model: ProcessModel): String? = PROCESS_LISTENER.takeIf { model.extensions.hasScript() }
 
     /**
      * A script task is reported as such and not again for the `zeebe:script` element it carries.
@@ -49,14 +48,14 @@ class NoScriptRule : SingleModelValidationRule {
         val conditionLanguage = (node as? FlowNodeDefinition.Event)?.scriptConditionLanguage()
         return when {
             conditionLanguage != null -> scriptConditionMessage(conditionLanguage)
-            node.extensions.carryScript() -> "Script in a listener or input/output mapping: $MOVE_TO_DELEGATE"
+            node.extensions.hasScript() -> "Script in a listener or input/output mapping: $MOVE_TO_DELEGATE"
             else -> null
         }
     }
 
     private fun scriptMessageOf(flow: SequenceFlowDefinition): String? = when {
         flow.conditionLanguage != null -> scriptConditionMessage(flow.conditionLanguage)
-        flow.extensions.carryScript() -> "Script in a listener: $MOVE_TO_DELEGATE"
+        flow.extensions.hasScript() -> "Script in a listener: $MOVE_TO_DELEGATE"
         else -> null
     }
 
@@ -65,7 +64,7 @@ class NoScriptRule : SingleModelValidationRule {
         return conditions.firstNotNullOfOrNull { it.language }
     }
 
-    private fun List<EngineExtension>.carryScript(): Boolean = any { it.containsElement(SCRIPT_ELEMENT) }
+    private fun List<EngineExtension>.hasScript(): Boolean = any { it.containsElement(SCRIPT_ELEMENT) }
 
     private fun scriptConditionMessage(language: String): String = "Condition is a $language script: $USE_EXPRESSION"
 
@@ -73,6 +72,7 @@ class NoScriptRule : SingleModelValidationRule {
         const val SCRIPT_ELEMENT = "script"
         const val MOVE_TO_DELEGATE = "move its logic into tested code, e.g. a delegate."
         const val USE_EXPRESSION = "use an expression on process variables that tested code sets."
+        const val PROCESS_LISTENER = "Process listener runs a script: $MOVE_TO_DELEGATE"
         const val SCRIPT_TASK = "Script task: move its logic into tested code behind a service task."
     }
 }
