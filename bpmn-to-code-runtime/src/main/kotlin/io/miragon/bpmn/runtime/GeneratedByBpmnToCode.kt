@@ -6,9 +6,8 @@ package io.miragon.bpmn.runtime
  * `annotatedWith(GeneratedByBpmnToCode::class.java)`. Nested types are matched through their outermost type.
  *
  * It is kept in the bytecode, so tools that read classes see it, and its name contains `Generated`, so JaCoCo leaves
- * the annotated types out of its coverage report.
+ * the annotated types out of its coverage report. JaCoCo still counts their nested types.
  */
-@MustBeDocumented
 @Retention(AnnotationRetention.RUNTIME)
 @Target(AnnotationTarget.CLASS)
 annotation class GeneratedByBpmnToCode
