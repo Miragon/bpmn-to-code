@@ -2,9 +2,11 @@ package io.miragon.bpmn.adapter.outbound.engine.xml
 
 import org.camunda.bpm.model.bpmn.BpmnModelInstance
 import org.camunda.bpm.model.bpmn.impl.BpmnModelConstants
+import org.camunda.bpm.model.bpmn.impl.BpmnModelInstanceImpl
 import org.camunda.bpm.model.bpmn.impl.BpmnParser
 import org.camunda.bpm.model.xml.ModelValidationException
 import org.camunda.bpm.model.xml.impl.util.DomUtil
+import org.camunda.bpm.model.xml.instance.DomDocument
 import org.xml.sax.SAXException
 import java.io.IOException
 import java.io.InputStream
@@ -21,6 +23,8 @@ import javax.xml.transform.dom.DOMSource
  *
  * The validation augments the DOM in place, so it ends up exactly as Camunda's validating parse leaves it: with the
  * schema's attribute defaults, normalised values, and `id` attributes that references resolve against.
+ *
+ * The model instance is built on [SupplementedBpmnModel], so it also knows the BPMN 2.0 elements Camunda lacks.
  */
 internal object BpmnDocumentParser : BpmnParser() {
 
@@ -50,4 +54,6 @@ internal object BpmnDocumentParser : BpmnParser() {
         }
         return createModelInstance(document)
     }
+
+    override fun createModelInstance(document: DomDocument): BpmnModelInstanceImpl = SupplementedBpmnModel.newModelInstance(document)
 }
