@@ -61,6 +61,7 @@ class BpmnRulesTest {
             BpmnRules.TIMER_CRON_SYNTAX,
             BpmnRules.TIMER_ISO8601_SYNTAX,
             BpmnRules.NO_SCRIPT,
+            BpmnRules.GATEWAY_BRANCH_WITHOUT_CONDITION,
         )
         assertThat(BpmnRules.all().map { it.id }).doesNotContain(
             BpmnRules.CALL_ACTIVITY_TARGET_EXISTS.id,
@@ -79,6 +80,7 @@ class BpmnRulesTest {
         assertThat(BpmnRules.UNCAUGHT_SIGNAL_THROW.id).isEqualTo("uncaught-signal-throw")
         assertThat(BpmnRules.UNPUBLISHED_SIGNAL_CATCH.id).isEqualTo("unpublished-signal-catch")
         assertThat(BpmnRules.NO_SCRIPT.id).isEqualTo("no-script")
+        assertThat(BpmnRules.GATEWAY_BRANCH_WITHOUT_CONDITION.id).isEqualTo("gateway-branch-without-condition")
     }
 
     @ParameterizedTest
@@ -90,5 +92,16 @@ class BpmnRulesTest {
             .withRules(BpmnRules.NO_SCRIPT)
             .validate()
             .assertNoViolations(BpmnRules.NO_SCRIPT.id)
+    }
+
+    @ParameterizedTest
+    @CsvSource("bpmn/c7, CAMUNDA_7", "bpmn/operaton, OPERATON", "bpmn/zeebe, ZEEBE")
+    fun `MiraVelo gateway branches have a condition or are the default`(directory: String, engine: ProcessEngine) {
+        BpmnValidator
+            .fromClasspath(directory)
+            .engine(engine)
+            .withRules(BpmnRules.GATEWAY_BRANCH_WITHOUT_CONDITION)
+            .validate()
+            .assertNoViolations(BpmnRules.GATEWAY_BRANCH_WITHOUT_CONDITION.id)
     }
 }

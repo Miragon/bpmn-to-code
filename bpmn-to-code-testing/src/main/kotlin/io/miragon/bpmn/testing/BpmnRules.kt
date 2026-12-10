@@ -5,6 +5,7 @@ import io.miragon.bpmn.domain.validation.CrossModelValidationRule
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.ValidationRule
 import io.miragon.bpmn.domain.validation.rules.CallActivityTargetExistsRule
+import io.miragon.bpmn.domain.validation.rules.GatewayBranchWithoutConditionRule
 import io.miragon.bpmn.domain.validation.rules.NoScriptRule
 import io.miragon.bpmn.domain.validation.rules.TimerCronSyntaxRule
 import io.miragon.bpmn.domain.validation.rules.TimerIso8601SyntaxRule
@@ -177,6 +178,14 @@ object BpmnRules {
      */
     @JvmField
     val NO_SCRIPT: SingleModelValidationRule = NoScriptRule()
+
+    /**
+     * Opt-in: flags a branch of an exclusive or inclusive gateway that has neither a condition nor is the default flow.
+     * Zeebe rejects such a model at deployment; Camunda 7 and Operaton take the branch as if its condition were `true`.
+     * Not part of [all], since the default rules also run on every generation and would fail builds that pass today.
+     */
+    @JvmField
+    val GATEWAY_BRANCH_WITHOUT_CONDITION: SingleModelValidationRule = GatewayBranchWithoutConditionRule()
 
     /**
      * Returns all built-in BPMN validation rules that are enabled by default: the rules every generation runs, and

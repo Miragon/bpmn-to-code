@@ -31,7 +31,16 @@ sealed interface FlowNodeDefinition {
         override val variables: List<VariableDefinition> = emptyList(),
         override val extensions: List<EngineExtension> = emptyList(),
         override val engineAttributes: Map<String, Any?> = emptyMap(),
-    ) : FlowNodeDefinition
+    ) : FlowNodeDefinition {
+        /**
+         * An exclusive or inclusive gateway with more than one outgoing flow: the engine picks the branches to take by
+         * evaluating the conditions on them.
+         */
+        fun choosesBranchesByCondition(): Boolean {
+            val evaluatesConditions = kind == GatewayKind.EXCLUSIVE || kind == GatewayKind.INCLUSIVE
+            return evaluatesConditions && outgoing.size > 1
+        }
+    }
 
     /**
      * A BPMN event. [shape] is the structural kind (start / end / intermediate / boundary),
