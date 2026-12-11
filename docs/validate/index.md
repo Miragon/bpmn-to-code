@@ -65,7 +65,7 @@ tasks.named("validateBpmnModels", ValidateBpmnModelsTask::class) {
 <plugin>
     <groupId>io.miragon</groupId>
     <artifactId>bpmn-to-code-maven</artifactId>
-    <version>7.2.1</version>
+    <version>7.3.0</version>
     <executions>
         <execution>
             <id>validate-bpmn</id>
