@@ -14,4 +14,6 @@ internal object CamundaModelConstants {
 
     const val COLLECTION_ATTRIBUTE = "collection"
     const val ELEMENT_VARIABLE_ATTRIBUTE = "elementVariable"
+
+    const val HISTORY_TIME_TO_LIVE_ATTRIBUTE = "historyTimeToLive"
 }

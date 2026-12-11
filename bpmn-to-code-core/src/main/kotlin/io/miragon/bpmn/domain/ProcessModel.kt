@@ -27,6 +27,8 @@ import io.miragon.bpmn.domain.shared.VariableDefinition
  * from the node tree, so it can never drift from it.
  *
  * [extensions] are the `bpmn:extensionElements` of the `bpmn:Process` itself, such as its execution listeners.
+ * [historyTimeToLive] is how long the engine keeps the history of a finished instance, as the model states it
+ * (`camunda:historyTimeToLive` / `operaton:historyTimeToLive`); `null` where the model or the engine has none.
  *
  * [variantName] is what lets several files declare the same process id and still each get an API of their own.
  * See [ADR 004](../../../../../../../docs/contributing/adr/004-bpmn-aligned-domain-model.md).
@@ -42,6 +44,7 @@ data class ProcessModel(
     val detectedEngine: ProcessEngine? = null,
     val variantName: String? = null,
     val extensions: List<EngineExtension> = emptyList(),
+    val historyTimeToLive: String? = null,
 ) {
 
     val graph: ProcessGraph by lazy { ProcessGraph(flowNodes, sequenceFlows) }

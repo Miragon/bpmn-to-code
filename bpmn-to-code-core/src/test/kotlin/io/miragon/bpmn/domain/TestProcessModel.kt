@@ -29,6 +29,8 @@ fun testProcessModel(
     errors: List<RootElementDefinition.Error> = listOf(RootElementDefinition.Error(id = "errorId", name = "errorName", code = "errorCode")),
     escalations: List<RootElementDefinition.Escalation> = emptyList(),
     detectedEngine: ProcessEngine? = null,
+    isExecutable: Boolean = true,
+    historyTimeToLive: String? = null,
 ) = ProcessModel(
     processId = processId,
     processName = processName,
@@ -37,6 +39,8 @@ fun testProcessModel(
     sequenceFlows = sequenceFlows,
     definitions = RootElements(messages, signals, errors, escalations),
     detectedEngine = detectedEngine,
+    isExecutable = isExecutable,
+    historyTimeToLive = historyTimeToLive,
 )
 
 fun testProcessApiRequest(

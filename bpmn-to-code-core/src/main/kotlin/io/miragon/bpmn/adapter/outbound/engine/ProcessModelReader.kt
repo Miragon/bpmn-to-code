@@ -1,6 +1,7 @@
 package io.miragon.bpmn.adapter.outbound.engine
 
 import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.extractVariantName
+import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.findProcess
 import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.getProcessId
 import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.getProcessName
 import io.miragon.bpmn.adapter.outbound.engine.bpmn.BpmnDefinitionsReader.isExecutable
@@ -35,6 +36,7 @@ internal class ProcessModelReader(private val dialect: EngineDialect) {
             detectedEngine = EngineDialects.detect(bytes.decodeToString()),
             variantName = modelInstance.extractVariantName(),
             extensions = structureReader.readProcessExtensions(),
+            historyTimeToLive = dialect.historyTimeToLiveOf(modelInstance.findProcess()),
         )
     }
 }

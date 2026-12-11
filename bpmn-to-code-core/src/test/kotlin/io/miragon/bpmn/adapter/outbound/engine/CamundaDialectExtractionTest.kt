@@ -273,6 +273,24 @@ class CamundaDialectExtractionTest {
 
     @ParameterizedTest
     @EnumSource(ProcessEngine::class, names = ["CAMUNDA_7", "OPERATON"])
+    fun `extract reads the history time to live of the process`(engine: ProcessEngine) {
+        assertThat(extract(engine, "bike-leasing").historyTimeToLive).isEqualTo("180")
+    }
+
+    @ParameterizedTest
+    @EnumSource(ProcessEngine::class, names = ["CAMUNDA_7", "OPERATON"])
+    fun `extract returns null history time to live when not specified`(engine: ProcessEngine) {
+        assertThat(extractWithHistoryTimeToLive(engine, value = null).historyTimeToLive).isNull()
+    }
+
+    @ParameterizedTest
+    @EnumSource(ProcessEngine::class, names = ["CAMUNDA_7", "OPERATON"])
+    fun `extract returns null history time to live for a blank value`(engine: ProcessEngine) {
+        assertThat(extractWithHistoryTimeToLive(engine, value = " ").historyTimeToLive).isNull()
+    }
+
+    @ParameterizedTest
+    @EnumSource(ProcessEngine::class, names = ["CAMUNDA_7", "OPERATON"])
     fun `extract returns additionalInputVariables from camunda properties`(engine: ProcessEngine) {
         val bpmnModel = extract(engine, "bike-leasing")
         val startEvent = bpmnModel.allFlowNodes.single { it.id == "startEvent_leasingRequestReceived" }
@@ -630,9 +648,26 @@ class CamundaDialectExtractionTest {
         return ProcessModelReader(CamundaDialect(namespace)).read(bpmn.encodeToByteArray())
     }
 
+    /**
+     * The engine's bike-leasing model with its `historyTimeToLive` set to [value], or removed for `null`.
+     */
+    private fun extractWithHistoryTimeToLive(engine: ProcessEngine, value: String?): ProcessModel {
+        val (folder, namespace) = when (engine) {
+            ProcessEngine.CAMUNDA_7 -> "c7" to CAMUNDA_7_NAMESPACE
+            ProcessEngine.OPERATON -> "operaton" to OPERATON_NAMESPACE
+            ProcessEngine.ZEEBE -> error("Zeebe is read by ZeebeDialect")
+        }
+        val resourceUrl = requireNotNull(javaClass.getResource("/bpmn/$folder/bike-leasing.bpmn"))
+        val bpmn = File(resourceUrl.toURI()).readText().replace(HISTORY_TIME_TO_LIVE_ATTRIBUTE) { attribute ->
+            value?.let { attribute.value.substringBefore('=') + "=\"$it\"" }.orEmpty()
+        }
+        return ProcessModelReader(CamundaDialect(namespace)).read(bpmn.encodeToByteArray())
+    }
+
     private companion object {
         const val CAMUNDA_7_NAMESPACE = "http://camunda.org/schema/1.0/bpmn"
         const val OPERATON_NAMESPACE = "http://operaton.org/schema/1.0/bpmn"
+        val HISTORY_TIME_TO_LIVE_ATTRIBUTE = Regex("""\s\w+:historyTimeToLive="[^"]*"""")
 
         val ROOT_NODE_IDS = listOf(
             "startEvent_leasingRequestReceived",

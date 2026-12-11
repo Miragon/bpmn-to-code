@@ -135,6 +135,7 @@ These rules are not part of `BpmnRules.all()`. Enable them via `withRules(...)`.
 | Timer cycle is not valid cron | `TIMER_CRON_SYNTAX` | ERROR | A `timeCycle` timer whose value is not a valid cron expression |
 | Timer value is not valid ISO-8601 | `TIMER_ISO8601_SYNTAX` | ERROR | A timer value that is not valid ISO-8601 for its type (Date → date/time, Duration → duration, Cycle → repeating interval) |
 | Model carries a script | `NO_SCRIPT` | ERROR | A script task that no job worker implements (any engine); on Camunda 7 and Operaton also a script in a listener or input/output parameter, on the process, an element or a sequence flow, or a condition written in a script language (`language="groovy"`, …) |
+| Process has no valid history time to live | `HISTORY_TIME_TO_LIVE`, `historyTimeToLive(maxDays)` | ERROR | An executable Camunda 7 or Operaton process without `historyTimeToLive`, with a value the engine cannot read (neither `180` nor `P180D`) or, with `maxDays`, above that maximum (Zeebe models are skipped) |
 | Call activity target is missing | `CALL_ACTIVITY_TARGET_EXISTS` | ERROR | A call activity references a process that is not among the loaded models (a dangling call activity) |
 | Thrown message has no catcher | `UNCAUGHT_MESSAGE_THROW` | WARN | A message is thrown (message end / intermediate throw event, send task) but no message start, intermediate catch or boundary event and no receive task catches it among the loaded models |
 | Thrown signal has no subscriber | `UNCAUGHT_SIGNAL_THROW` | WARN | A signal is thrown (signal end / intermediate throw event) but no catching event subscribes to it among the loaded models |
@@ -152,6 +153,8 @@ BpmnValidator
 ```
 
 `NO_SCRIPT` enforces an engine best practice rather than a modeling error: logic in a script runs untested inside the engine, so it belongs in tested code behind a service task, a listener or an expression on process variables. JUEL and FEEL expressions in conditions and mappings pass. A Zeebe script task counts as a script when it holds a FEEL expression (`zeebe:script`) and passes when a job worker implements it (`zeebe:taskDefinition`).
+
+`HISTORY_TIME_TO_LIVE` catches a deployment failure in the build: since Camunda 7.20 the engine rejects a process without `historyTimeToLive` by default (`enforceHistoryTimeToLive`), and Operaton does the same. The engine also rejects a value that is neither a number of days (`180`) nor an ISO-8601 duration in days (`P180D`). Turn it on when your engine keeps that default; leave it off when the engine sets `enforceHistoryTimeToLive=false` or a default time to live of its own. To enforce a retention policy, use `BpmnRules.historyTimeToLive(maxDays = 180)` instead: it also flags a process that keeps its history longer.
 
 Cron and ISO-8601 are mutually exclusive for `timeCycle` timers, so enable **one** of the two depending on your scheduling convention. Dynamic timer expressions (Camunda `${...}`, Zeebe FEEL `=...`) are skipped, since their value is only known at runtime.
 
