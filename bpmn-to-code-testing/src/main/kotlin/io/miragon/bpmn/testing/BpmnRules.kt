@@ -5,7 +5,7 @@ import io.miragon.bpmn.domain.validation.CrossModelValidationRule
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.ValidationRule
 import io.miragon.bpmn.domain.validation.rules.CallActivityTargetExistsRule
-import io.miragon.bpmn.domain.validation.rules.MissingHistoryTimeToLiveRule
+import io.miragon.bpmn.domain.validation.rules.HistoryTimeToLiveRule
 import io.miragon.bpmn.domain.validation.rules.NoScriptRule
 import io.miragon.bpmn.domain.validation.rules.TimerCronSyntaxRule
 import io.miragon.bpmn.domain.validation.rules.TimerIso8601SyntaxRule
@@ -181,11 +181,21 @@ object BpmnRules {
 
     /**
      * Opt-in: flags a Camunda 7 / Operaton process without `historyTimeToLive`, whose deployment the engine rejects
-     * since Camunda 7.20 by default. Not part of [all], since an engine with `enforceHistoryTimeToLive` switched off
-     * or a default time to live of its own accepts such a process.
+     * since Camunda 7.20 by default, and one whose value the engine cannot read (neither `180` nor `P180D`). Not part
+     * of [all], since an engine with `enforceHistoryTimeToLive` switched off or a default time to live of its own
+     * accepts a process without one. Use [historyTimeToLive] to also cap the value.
      */
     @JvmField
-    val MISSING_HISTORY_TIME_TO_LIVE: SingleModelValidationRule = MissingHistoryTimeToLiveRule()
+    val HISTORY_TIME_TO_LIVE: SingleModelValidationRule = HistoryTimeToLiveRule()
+
+    /**
+     * Opt-in: [HISTORY_TIME_TO_LIVE] that also flags a process keeping its history longer than [maxDays], e.g. to
+     * enforce a data retention policy.
+     *
+     * @throws IllegalArgumentException if [maxDays] is negative
+     */
+    @JvmStatic
+    fun historyTimeToLive(maxDays: Int): SingleModelValidationRule = HistoryTimeToLiveRule(maxDays)
 
     /**
      * Returns all built-in BPMN validation rules that are enabled by default: the rules every generation runs, and

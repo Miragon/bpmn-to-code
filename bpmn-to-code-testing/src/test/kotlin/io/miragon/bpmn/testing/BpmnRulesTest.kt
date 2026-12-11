@@ -61,7 +61,7 @@ class BpmnRulesTest {
             BpmnRules.TIMER_CRON_SYNTAX,
             BpmnRules.TIMER_ISO8601_SYNTAX,
             BpmnRules.NO_SCRIPT,
-            BpmnRules.MISSING_HISTORY_TIME_TO_LIVE,
+            BpmnRules.HISTORY_TIME_TO_LIVE,
         )
         assertThat(BpmnRules.all().map { it.id }).doesNotContain(
             BpmnRules.CALL_ACTIVITY_TARGET_EXISTS.id,
@@ -80,7 +80,8 @@ class BpmnRulesTest {
         assertThat(BpmnRules.UNCAUGHT_SIGNAL_THROW.id).isEqualTo("uncaught-signal-throw")
         assertThat(BpmnRules.UNPUBLISHED_SIGNAL_CATCH.id).isEqualTo("unpublished-signal-catch")
         assertThat(BpmnRules.NO_SCRIPT.id).isEqualTo("no-script")
-        assertThat(BpmnRules.MISSING_HISTORY_TIME_TO_LIVE.id).isEqualTo("missing-history-time-to-live")
+        assertThat(BpmnRules.HISTORY_TIME_TO_LIVE.id).isEqualTo("history-time-to-live")
+        assertThat(BpmnRules.historyTimeToLive(maxDays = 180).id).isEqualTo("history-time-to-live")
     }
 
     @ParameterizedTest
@@ -100,21 +101,39 @@ class BpmnRulesTest {
         BpmnValidator
             .fromClasspath(directory)
             .engine(engine)
-            .withRules(BpmnRules.MISSING_HISTORY_TIME_TO_LIVE)
+            .withRules(BpmnRules.HISTORY_TIME_TO_LIVE)
             .validate()
-            .assertNoViolations(BpmnRules.MISSING_HISTORY_TIME_TO_LIVE.id)
+            .assertNoViolations(BpmnRules.HISTORY_TIME_TO_LIVE.id)
     }
 
     @Test
     fun `of the Camunda 7 models only the one without an isExecutable attribute lacks a history time to live`() {
-        val ruleId = BpmnRules.MISSING_HISTORY_TIME_TO_LIVE.id
+        val ruleId = BpmnRules.HISTORY_TIME_TO_LIVE.id
         val result = BpmnValidator
             .fromClasspath("bpmn/c7")
             .engine(ProcessEngine.CAMUNDA_7)
-            .withRules(BpmnRules.MISSING_HISTORY_TIME_TO_LIVE)
+            .withRules(BpmnRules.HISTORY_TIME_TO_LIVE)
             .validate()
             .result()
         val reportedProcessIds = result.violations.filter { it.ruleId == ruleId }.map { it.processId }
         assertThat(reportedProcessIds).containsExactly("attributeAbsentProcess")
+    }
+
+    @Test
+    fun `the history time to live rule with a maximum flags the Operaton models that keep their history longer`() {
+        val rule = BpmnRules.historyTimeToLive(maxDays = 90)
+        val result = BpmnValidator
+            .fromClasspath("bpmn/operaton")
+            .engine(ProcessEngine.OPERATON)
+            .withRules(rule)
+            .validate()
+            .result()
+        val reportedProcessIds = result.violations.filter { it.ruleId == rule.id }.map { it.processId }
+        assertThat(reportedProcessIds).containsExactlyInAnyOrder(
+            "bikeLeasing",
+            "cancelBikeOrder",
+            "membership",
+            "welcomePackage",
+        )
     }
 }
