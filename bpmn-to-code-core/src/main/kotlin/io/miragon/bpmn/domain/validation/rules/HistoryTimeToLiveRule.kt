@@ -1,6 +1,5 @@
 package io.miragon.bpmn.domain.validation.rules
 
-import io.miragon.bpmn.domain.ProcessModel
 import io.miragon.bpmn.domain.shared.ProcessEngine
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.model.Severity
@@ -30,16 +29,18 @@ class HistoryTimeToLiveRule(private val maxDays: Int? = null) : SingleModelValid
         val engine = context.engine
         val engineEnforcesHistoryTimeToLive = engine in ENGINES_ENFORCING_HISTORY_TIME_TO_LIVE
         if (!engineEnforcesHistoryTimeToLive || !model.isExecutable) return emptyList()
-        val problem = problemOf(model, engine) ?: return emptyList()
-        return listOf(violation(processId = model.processId, message = problem))
+        val historyTimeToLive = model.historyTimeToLive
+        val days = historyTimeToLive?.let { daysOf(it) }
+        val message = when {
+            historyTimeToLive == null -> missingMessage(engine)
+            days == null -> unreadableMessage(historyTimeToLive, engine)
+            exceedsMaximum(days) -> tooLongMessage(days)
+            else -> return emptyList()
+        }
+        return listOf(violation(processId = model.processId, message = message))
     }
 
-    private fun problemOf(model: ProcessModel, engine: ProcessEngine): String? {
-        val historyTimeToLive = model.historyTimeToLive ?: return missingMessage(engine)
-        val days = daysOf(historyTimeToLive) ?: return invalidMessage(historyTimeToLive, engine)
-        if (maxDays != null && days > maxDays) return tooLongMessage(days, maxDays)
-        return null
-    }
+    private fun exceedsMaximum(days: Int): Boolean = maxDays != null && days > maxDays
 
     /**
      * The days [historyTimeToLive] stands for, or `null` where the engine cannot read it.
@@ -53,10 +54,10 @@ class HistoryTimeToLiveRule(private val maxDays: Int? = null) : SingleModelValid
     private fun missingMessage(engine: ProcessEngine): String = "${engine.displayName} rejects the deployment of a " +
         "process without historyTimeToLive: $STATE_DAYS"
 
-    private fun invalidMessage(historyTimeToLive: String, engine: ProcessEngine): String = "${engine.displayName} " +
+    private fun unreadableMessage(historyTimeToLive: String, engine: ProcessEngine): String = "${engine.displayName} " +
         "rejects historyTimeToLive '$historyTimeToLive': $STATE_DAYS"
 
-    private fun tooLongMessage(days: Int, maxDays: Int): String = "historyTimeToLive of $days days exceeds the " +
+    private fun tooLongMessage(days: Int): String = "historyTimeToLive of $days days exceeds the " +
         "maximum of $maxDays days."
 
     private companion object {
