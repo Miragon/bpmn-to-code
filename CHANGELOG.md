@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.3.0](https://github.com/Miragon/bpmn-to-code/compare/v7.2.1...v7.3.0) (2026-12-11)
+
+
+### Features
+
+* **testing:** add opt-in rule that checks the history time to live of a process ([#325](https://github.com/Miragon/bpmn-to-code/issues/325)) ([355e0c8](https://github.com/Miragon/bpmn-to-code/commit/355e0c802ad8362e75bda4120ac9bc15ca121bd6))
+* **testing:** add opt-in rule that flags scripts in the model ([#323](https://github.com/Miragon/bpmn-to-code/issues/323)) ([42297dd](https://github.com/Miragon/bpmn-to-code/commit/42297ddf7313a50bede81683247c2e81b51f35b8))
+
 ## [7.2.1](https://github.com/Miragon/bpmn-to-code/compare/v7.2.0...v7.2.1) (2026-12-10)
 
 
