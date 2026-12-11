@@ -82,6 +82,10 @@ For Kotlin and Java, the Claude Code plugin sets up the generator and writes wor
 
 How to build, test and change the project is in [CONTRIBUTING.md](CONTRIBUTING.md). We do not accept external pull requests.
 
+## Sponsor
+
+We keep bpmn-to-code open source and maintain it between client projects. If your build catches model drift with it, we'd appreciate it if you give it a star on GitHub or [sponsor it](https://github.com/sponsors/Miragon).
+
 ## Credits
 
 Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on the [Camunda BPMN Model API](https://github.com/camunda/camunda-bpm-platform/tree/master/model-api/bpmn-model) and [Apache FreeMarker](https://freemarker.apache.org/).
