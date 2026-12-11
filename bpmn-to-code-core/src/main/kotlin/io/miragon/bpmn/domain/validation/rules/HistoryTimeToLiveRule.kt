@@ -1,5 +1,6 @@
 package io.miragon.bpmn.domain.validation.rules
 
+import io.miragon.bpmn.domain.ProcessModel
 import io.miragon.bpmn.domain.shared.ProcessEngine
 import io.miragon.bpmn.domain.validation.SingleModelValidationRule
 import io.miragon.bpmn.domain.validation.model.Severity
@@ -29,16 +30,12 @@ class HistoryTimeToLiveRule(private val maxDays: Int? = null) : SingleModelValid
         val engine = context.engine
         val engineEnforcesHistoryTimeToLive = engine in ENGINES_ENFORCING_HISTORY_TIME_TO_LIVE
         if (!engineEnforcesHistoryTimeToLive || !model.isExecutable) return emptyList()
-        val historyTimeToLive = model.historyTimeToLive
-        val days = historyTimeToLive?.let { daysOf(it) }
-        val message = when {
-            historyTimeToLive == null -> missingMessage(engine)
-            days == null -> unreadableMessage(historyTimeToLive, engine)
-            exceedsMaximum(days) -> tooLongMessage(days)
-            else -> return emptyList()
-        }
-        return listOf(violation(processId = model.processId, message = message))
+        val historyTimeToLive = model.historyTimeToLive ?: return model.rejected(missingMessage(engine))
+        val days = daysOf(historyTimeToLive) ?: return model.rejected(unreadableMessage(historyTimeToLive, engine))
+        return if (exceedsMaximum(days)) model.rejected(tooLongMessage(days)) else emptyList()
     }
+
+    private fun ProcessModel.rejected(message: String) = listOf(violation(processId = processId, message = message))
 
     private fun exceedsMaximum(days: Int): Boolean = maxDays != null && days > maxDays
 
