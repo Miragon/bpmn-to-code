@@ -66,6 +66,7 @@ tasks.named<Test>("test") {
     dependsOn(":bpmn-to-code-runtime:publishToMavenLocal")
     systemProperty("pluginVersion", version.toString())
     systemProperty("kotlinVersion", libs.versions.kotlin.get())
+    systemProperty("oldestSupportedKotlinVersion", "2.3.21")
 }
 
 val isSnapshot = version.toString().endsWith("-SNAPSHOT")
