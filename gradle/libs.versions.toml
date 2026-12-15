@@ -2,7 +2,7 @@
 # https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
 
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 freemarker = "2.3.35"
 camunda = "7.24.0"
 jUnit = "6.1.3"
@@ -27,7 +27,7 @@ clikt = "5.2.1"
 
 [libraries]
 # Plugin dependencies
-mavenPluginApi = { module = "org.apache.maven:maven-plugin-api", version = "3.10.2" }
+mavenPluginApi = { module = "org.apache.maven:maven-plugin-api", version = "3.10.3" }
 mavenPluginAnnotations = { module = "org.apache.maven.plugin-tools:maven-plugin-annotations", version = "3.16.0" }
 # Production dependencies
 freemarker = { module = "org.freemarker:freemarker", version.ref = "freemarker" }
