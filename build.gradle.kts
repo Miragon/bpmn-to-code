@@ -3,6 +3,8 @@ import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
 import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -37,9 +39,20 @@ subprojects {
         dependsOn("detektMain", "detektTest")
     }
 
+    // Consumers on Kotlin 2.3 or newer must be able to read the published jars, whichever compiler builds them.
+    // A Kotlin compiler reads metadata up to one release ahead, so the jars carry Kotlin 2.4 metadata and depend on
+    // a 2.4 stdlib. MultiModuleRuntimeSharingSmokeTest compiles a consumer on Kotlin 2.3 to guard this.
     tasks.withType<KotlinCompile>().configureEach {
         compilerOptions {
             jvmTarget = JvmTarget.JVM_21
+            apiVersion = KotlinVersion.KOTLIN_2_4
+            languageVersion = KotlinVersion.KOTLIN_2_4
+        }
+    }
+
+    plugins.withId("org.jetbrains.kotlin.jvm") {
+        configure<KotlinJvmProjectExtension> {
+            coreLibrariesVersion = "2.4.21"
         }
     }
 

@@ -3,22 +3,28 @@ package io.miragon.bpmn.adapter
 import org.assertj.core.api.Assertions.assertThat
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
-import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.MethodSource
 import java.io.File
 
 /**
  * Verifies the multi-module promise: a `common` module can expose typed wrappers over the runtime's
  * `ProcessId` / `MessageName` / `SequenceFlow` and both service modules can hand it their own generated identifiers
  * without duplicate-class or type-mismatch errors. This is the regression guard for the shared runtime artifact.
+ * The consumer builds once with the Kotlin version this repo builds with and once with the oldest one it supports,
+ * so a compiler bump cannot raise the Kotlin version consumers need without notice.
  */
 class MultiModuleRuntimeSharingSmokeTest {
 
     private val pluginVersion: String = System.getProperty("pluginVersion")
-    private val kotlinVersion: String = System.getProperty("kotlinVersion")
 
-    @Test
-    fun `common module wrapper accepts ProcessId from two independently generated service APIs`(@TempDir projectDir: File) {
+    @ParameterizedTest(name = "consumer on Kotlin {0}")
+    @MethodSource("consumerKotlinVersions")
+    fun `common module wrapper accepts ProcessId from two independently generated service APIs`(
+        kotlinVersion: String,
+        @TempDir projectDir: File,
+    ) {
         val commonDir = File(projectDir, "common").also { it.mkdirs() }
         val serviceADir = File(projectDir, "service-a").also { it.mkdirs() }
         val serviceBDir = File(projectDir, "service-b").also { it.mkdirs() }
@@ -136,5 +142,13 @@ class MultiModuleRuntimeSharingSmokeTest {
         val stream = requireNotNull(javaClass.classLoader.getResourceAsStream("bpmn/$resourceName"))
         destination.parentFile.mkdirs()
         destination.writeBytes(stream.readBytes())
+    }
+
+    companion object {
+        @JvmStatic
+        fun consumerKotlinVersions(): List<String> = listOf(
+            System.getProperty("kotlinVersion"),
+            System.getProperty("oldestSupportedKotlinVersion"),
+        )
     }
 }
