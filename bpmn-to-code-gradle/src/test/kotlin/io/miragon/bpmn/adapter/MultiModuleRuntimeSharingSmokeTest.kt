@@ -46,10 +46,18 @@ class MultiModuleRuntimeSharingSmokeTest {
             """.trimIndent(),
         )
 
+        File(projectDir, "build.gradle.kts").writeText(
+            """
+            plugins {
+                kotlin("jvm") version "$kotlinVersion" apply false
+            }
+            """.trimIndent(),
+        )
+
         File(commonDir, "build.gradle.kts").writeText(
             """
             plugins {
-                kotlin("jvm") version "$kotlinVersion"
+                kotlin("jvm")
             }
             dependencies {
                 implementation("io.miragon:bpmn-to-code-runtime:$pluginVersion")
@@ -87,7 +95,7 @@ class MultiModuleRuntimeSharingSmokeTest {
         File(moduleDir, "build.gradle.kts").writeText(
             """
             plugins {
-                kotlin("jvm") version "$kotlinVersion"
+                kotlin("jvm")
                 id("io.miragon.bpmn-to-code-gradle") version "$pluginVersion"
             }
             dependencies {
