@@ -14,6 +14,9 @@ concurrency:
   group: publish-snapshot
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   publish:
 
