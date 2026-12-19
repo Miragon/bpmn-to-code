@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.3.1](https://github.com/Miragon/bpmn-to-code/compare/v7.3.0...v7.3.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **build:** keep published jars readable for Kotlin 2.3 consumers ([#330](https://github.com/Miragon/bpmn-to-code/issues/330)) ([0c537ee](https://github.com/Miragon/bpmn-to-code/commit/0c537ee704bff4d513e6aa244170a405101020fa))
+* **deps:** bump the gradle-minor-patch group with 3 updates ([#328](https://github.com/Miragon/bpmn-to-code/issues/328)) ([bf53433](https://github.com/Miragon/bpmn-to-code/commit/bf534335ba3594e62ace8d52f879f4bf80b013a8))
+* resolve open code-scanning alerts ([#331](https://github.com/Miragon/bpmn-to-code/issues/331)) ([d7240d0](https://github.com/Miragon/bpmn-to-code/commit/d7240d0345dda6e02bcc6abd0b4b1d1c9c8ba506))
+
 ## [7.3.0](https://github.com/Miragon/bpmn-to-code/compare/v7.2.1...v7.3.0) (2026-12-11)
 
 
