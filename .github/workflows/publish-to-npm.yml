@@ -115,10 +115,6 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
-      # Trusted publishing needs npm 11.5.1 or later, which not every Node 24 release bundles
-      - name: Upgrade npm for trusted publishing
-        run: npm install -g npm@11
-
       # Skips versions already on npm, so a failed run can be repeated; a prerelease is tagged next instead of latest.
       # A dry run checks every package with npm publish --dry-run.
       - name: Publish the runtime package, then the main package
