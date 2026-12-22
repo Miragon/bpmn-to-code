@@ -1,577 +1,115 @@
-const UNPUBLISHED_RUNTIME_PACKAGES = ['Miragon.BpmnToCode.Runtime', '@miragon/bpmn-to-code-runtime'];
+import { fetchConfiguration, fetchExample, generate } from './backend.js';
+import { BpmnFiles } from './model/bpmn-files.js';
+import { DependencyCard } from './view/dependency-card.js';
+import { DiagramPreview } from './view/diagram-preview.js';
+import { ErrorMessage } from './view/error-message.js';
+import { FileList } from './view/file-list.js';
+import { GeneratedFiles } from './view/generated-files.js';
+import { GeneratorForm } from './view/generator-form.js';
+import { LibrarySources } from './view/library-sources.js';
+import { Results } from './view/results.js';
+import { renderLegalLinks, renderVersion } from './view/site-links.js';
+import { UploadArea } from './view/upload-area.js';
 
-// Application State
-const state = {
-    files: [],
-    generatedFiles: [],
-    libraryFiles: [],
-    runtimeDependency: null,
-    depSnippetIndex: 0,
-    bpmnViewer: null,
-    currentBpmnXml: null,
-    selectedFileIndex: 0
-};
+const bpmnFiles = new BpmnFiles();
 
-// Initialize
-document.addEventListener('DOMContentLoaded', () => {
-    setupEventListeners();
-    loadConfiguration();
-
+const loading = document.getElementById('loading');
+const errorMessage = new ErrorMessage();
+const diagramPreview = new DiagramPreview();
+const fileList = new FileList({ onSelect: selectFile, onRemove: removeFile });
+const form = new GeneratorForm({ onSubmit: generateCode });
+const results = new Results({
+    parts: {
+        generatedFiles: new GeneratedFiles({ onError: failedTo('copy to clipboard') }),
+        dependencyCard: new DependencyCard({ onError: failedTo('copy to clipboard') }),
+        librarySources: new LibrarySources(),
+    },
+    onReset: reset,
+    onError: failedTo('build zip'),
 });
 
-/**
- * The library sources are the JVM `bpmn-to-code-runtime`; C# and TypeScript have runtime packages of their own,
- * so the toggle has nothing to offer there.
- */
-function updateIncludeSourcesVisibility() {
-    const jvmTarget = ['KOTLIN', 'JAVA'].includes(document.getElementById('output-language').value);
-    document.querySelector('.include-sources-toggle').style.display = jvmTarget ? '' : 'none';
-}
+new UploadArea({ onFiles: addFiles });
+document.querySelectorAll('.sample-btn').forEach(button => button.addEventListener('click', () => loadSample(button)));
+showConfiguration();
 
-function setupEventListeners() {
-    const fileInput = document.getElementById('file-input');
-    const uploadArea = document.getElementById('upload-area');
-    const configForm = document.getElementById('config-form');
-
-    fileInput.addEventListener('change', handleFileSelect);
-
-    uploadArea.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        uploadArea.classList.add('drag-over');
-    });
-
-    uploadArea.addEventListener('dragleave', () => {
-        uploadArea.classList.remove('drag-over');
-    });
-
-    uploadArea.addEventListener('drop', (e) => {
-        e.preventDefault();
-        uploadArea.classList.remove('drag-over');
-        const files = Array.from(e.dataTransfer.files).filter(f => f.name.endsWith('.bpmn'));
-        if (files.length > 0) {
-            addFiles(files);
-        }
-    });
-
-    configForm.addEventListener('submit', handleGenerate);
-    document.getElementById('output-language').addEventListener('change', updateIncludeSourcesVisibility);
-    document.querySelectorAll('.sample-btn').forEach(btn =>
-        btn.addEventListener('click', () => loadSample(btn)));
-
-    document.getElementById('download-all-btn').addEventListener('click', downloadAllAsZip);
-    document.getElementById('reset-btn').addEventListener('click', resetGeneration);
-}
-
-function handleFileSelect(e) {
-    const files = Array.from(e.target.files);
-    addFiles(files);
-    e.target.value = '';
-}
-
-function addFiles(newFiles) {
-    newFiles.forEach(file => {
-        if (!state.files.some(f => f.name === file.name)) {
-            state.files.push(file);
-        }
-    });
-
-    if (state.files.length > 0) {
-        document.getElementById('config-section').style.display = 'block';
-        selectFile(state.selectedFileIndex);
-    }
-}
-
-function selectFile(index) {
-    if (index < 0 || index >= state.files.length) return;
-    state.selectedFileIndex = index;
-    renderFileList();
-
-    const file = state.files[index];
-    const reader = new FileReader();
-    reader.onload = () => {
-        state.currentBpmnXml = reader.result;
-        renderBpmnDiagram(reader.result);
+function failedTo(action) {
+    return error => {
+        console.error(`Failed to ${action}:`, error);
+        errorMessage.show(`Failed to ${action}: ${error.message}`);
     };
-    reader.readAsText(file);
 }
 
-function removeFile(fileName) {
-    state.files = state.files.filter(f => f.name !== fileName);
-
-    if (state.files.length === 0) {
-        document.getElementById('config-section').style.display = 'none';
-        document.getElementById('results-section').style.display = 'none';
-        document.getElementById('bpmn-viewer-container').style.display = 'none';
-        state.currentBpmnXml = null;
-        state.selectedFileIndex = 0;
-        renderFileList();
-    } else {
-        if (state.selectedFileIndex >= state.files.length) {
-            state.selectedFileIndex = state.files.length - 1;
-        }
-        selectFile(state.selectedFileIndex);
-    }
+function addFiles(files) {
+    bpmnFiles.add(files);
+    showFiles();
 }
 
-function renderFileList() {
-    const fileList = document.getElementById('file-list');
-    if (state.files.length === 0) {
-        fileList.innerHTML = '';
+function selectFile(file) {
+    bpmnFiles.select(file);
+    showFiles();
+}
+
+function removeFile(file) {
+    bpmnFiles.remove(file);
+    showFiles();
+}
+
+function showFiles() {
+    fileList.render(bpmnFiles.all, bpmnFiles.selected);
+    if (bpmnFiles.isEmpty) {
+        form.hide();
+        results.hide();
+        diagramPreview.hide();
         return;
     }
-
-    fileList.innerHTML = state.files.map((file, index) => `
-        <div class="file-item ${index === state.selectedFileIndex ? 'file-item-active' : ''}" onclick="selectFile(${index})">
-            <div class="file-item-info">
-                <span class="file-item-name">${escapeHtml(file.name)}</span>
-                <span class="file-item-size">${formatFileSize(file.size)}</span>
-            </div>
-            <button type="button" class="file-item-remove" onclick="event.stopPropagation(); removeFile('${escapeHtml(file.name)}')">&times;</button>
-        </div>
-    `).join('');
-}
-
-async function renderBpmnDiagram(xml) {
-    const bpmnViewerContainer = document.getElementById('bpmn-viewer-container');
-    if (state.bpmnViewer) {
-        state.bpmnViewer.destroy();
-        state.bpmnViewer = null;
-    }
-
-    bpmnViewerContainer.style.display = 'block';
-    await new Promise(resolve => setTimeout(resolve, 0));
-
-    state.bpmnViewer = new BpmnJS({ container: '#bpmn-canvas' });
-    try {
-        await state.bpmnViewer.importXML(xml);
-    } catch (err) {
-        console.error('Failed to import BPMN diagram:', err);
-        bpmnViewerContainer.style.display = 'none';
-        return;
-    }
-
-    const canvas = state.bpmnViewer.get('canvas');
-    for (let attempt = 0; attempt < 5; attempt++) {
-        try {
-            canvas.zoom('fit-viewport');
-            const currentZoom = canvas.zoom();
-            canvas.zoom(currentZoom * 0.92);
-            return;
-        } catch (err) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-        }
-    }
-    console.warn('Could not fit viewport, diagram rendered at default zoom');
+    form.show();
+    diagramPreview.show(bpmnFiles.selected);
 }
 
 async function loadSample(button) {
-    const engine = button.dataset.sampleEngine;
-    const fileName = button.dataset.sampleFile;
     const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Loading...';
     try {
-        button.disabled = true;
-        button.textContent = 'Loading...';
-
-        const response = await fetch(`/examples/${fileName}`);
-        if (!response.ok) throw new Error('Failed to fetch sample');
-        const xml = await response.text();
-
-        const blob = new Blob([xml], { type: 'application/xml' });
-        const file = new File([blob], fileName, { type: 'application/xml' });
-
-        state.files = [];
-        addFiles([file]);
-
-        // Keep the engine in sync with the chosen sample so generation never mismatches.
-        document.getElementById('process-engine').value = engine;
-
-    } catch (err) {
-        showError('Failed to load sample: ' + err.message);
+        bpmnFiles.replaceWith(await fetchExample(button.dataset.sampleFile));
+        showFiles();
+        form.selectEngine(button.dataset.sampleEngine);
+    } catch (error) {
+        failedTo('load sample')(error);
     } finally {
         button.disabled = false;
         button.textContent = originalText;
     }
 }
 
-async function handleGenerate(e) {
-    e.preventDefault();
-
-    const resultsSection = document.getElementById('results-section');
-    const errorMessage = document.getElementById('error-message');
-    const loading = document.getElementById('loading');
-    const generateBtn = document.getElementById('generate-btn');
-
-    resultsSection.style.display = 'none';
-    errorMessage.style.display = 'none';
+async function generateCode() {
+    const { config } = form;
+    results.hide();
+    errorMessage.hide();
     loading.style.display = 'block';
-    generateBtn.disabled = true;
-
+    form.setBusy(true);
     try {
-        const filesData = await Promise.all(
-            state.files.map(async (file) => ({
-                fileName: file.name,
-                content: await readFileAsBase64(file)
-            }))
-        );
-
-        const config = {
-            processEngine: document.getElementById('process-engine').value,
-            outputLanguage: document.getElementById('output-language').value
-        };
-
-        const response = await fetch('/api/generate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ files: filesData, config })
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-            state.generatedFiles = result.files;
-            state.libraryFiles = result.libraryFiles || [];
-            state.runtimeDependency = result.runtimeDependency || null;
-            renderResults(result.files);
-            renderRuntimeDependency();
-            renderLibrarySources();
-            resultsSection.style.display = 'block';
-            resultsSection.scrollIntoView({ behavior: 'smooth' });
-        } else {
-            showError(result.error || 'Unknown error occurred');
-        }
-
+        results.show(await generate(bpmnFiles.all, config), config.outputLanguage);
     } catch (error) {
-        console.error('Generation error:', error);
-        showError(`Failed to generate: ${error.message}`);
+        failedTo('generate')(error);
     } finally {
         loading.style.display = 'none';
-        generateBtn.disabled = false;
+        form.setBusy(false);
     }
 }
 
-const HIGHLIGHT_CLASSES = { KOTLIN: 'kotlin', JAVA: 'java', CSHARP: 'csharp', TYPESCRIPT: 'typescript' };
-
-function renderResults(files) {
-    const languageClass = HIGHLIGHT_CLASSES[document.getElementById('output-language').value] || 'kotlin';
-
-    document.getElementById('results-content').innerHTML = files.map((file, index) => {
-        return `
-        <div class="code-file">
-            <div class="code-file-header">
-                <div class="code-file-title-group">
-                    <div class="code-file-title">${escapeHtml(file.fileName)}</div>
-                    <div class="code-file-meta">${file.processId ? `Process: ${escapeHtml(file.processId)}` : 'Shared across processes'}</div>
-                </div>
-                <div class="code-file-actions">
-                    <button type="button" class="btn-copy" onclick="copyToClipboard(${index})">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        Copy
-                    </button>
-                    <button type="button" class="btn-download" onclick="downloadFile('${escapeHtml(file.fileName)}', ${index})">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        Download
-                    </button>
-                </div>
-            </div>
-            <div class="code-preview">
-                <pre><code class="language-${languageClass}">${escapeHtml(file.content)}</code></pre>
-            </div>
-        </div>
-        `;
-    }).join('');
-
-    document.querySelectorAll('#results-content pre code').forEach((block) => {
-        hljs.highlightElement(block);
-    });
+function reset() {
+    results.hide();
+    errorMessage.hide();
+    form.scrollIntoView();
 }
 
-function copyToClipboard(index) {
-    const file = state.generatedFiles[index];
-
-    navigator.clipboard.writeText(file.content).then(() => {
-        const buttons = document.querySelectorAll('#results-content .btn-copy');
-        const button = buttons[index];
-        if (!button) return;
-        const originalHTML = button.innerHTML;
-
-        button.innerHTML = `
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            Copied!
-        `;
-
-        setTimeout(() => {
-            button.innerHTML = originalHTML;
-        }, 2000);
-    }).catch(err => {
-        console.error('Failed to copy:', err);
-        showError('Failed to copy to clipboard');
-    });
-}
-
-function downloadFile(fileName, index) {
-    const file = state.generatedFiles[index];
-    const blob = new Blob([file.content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-async function downloadAllAsZip() {
-    if (!state.generatedFiles.length) return;
-    if (typeof JSZip === 'undefined') {
-        showError('Zip download is unavailable (failed to load JSZip).');
-        return;
-    }
-
-    const btn = document.getElementById('download-all-btn');
-    const originalText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Packaging...';
-
+async function showConfiguration() {
     try {
-        const zip = new JSZip();
-        state.generatedFiles.forEach(file => {
-            zip.file(file.fileName, file.content);
-        });
-        if (state.runtimeDependency) {
-            zip.file('README.md', buildReadmeContents());
-        }
-        const includeSourcesCheckbox = document.getElementById('include-sources-checkbox');
-        if (includeSourcesCheckbox && includeSourcesCheckbox.checked && state.libraryFiles.length) {
-            state.libraryFiles.forEach(file => {
-                zip.file(`io/miragon/bpmn/runtime/${file.fileName}`, file.content);
-            });
-        }
-        const blob = await zip.generateAsync({ type: 'blob' });
-        const processId = state.generatedFiles[0].processId || 'bpmn-to-code';
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${processId}.zip`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    } catch (err) {
-        console.error('Failed to build zip:', err);
-        showError('Failed to build zip: ' + err.message);
-    } finally {
-        btn.disabled = false;
-        btn.textContent = originalText;
-    }
-}
-
-function buildReadmeContents() {
-    const dep = state.runtimeDependency;
-    if (!dep) return '';
-    const sections = dep.snippets.flatMap(snippet => [`## ${snippet.label}`, ``, '```', snippet.code, '```', ``]);
-    return [
-        `# Generated by bpmn-to-code`,
-        ``,
-        `The Process API files in this archive import from \`${dep.importedFrom}\`.`,
-        `Add \`${dep.name}\` ${dep.version} to your build to make them compile.`,
-        ...(isUnpublished(dep) ? [``, `\`${dep.name}\` is experimental and not published yet.`] : []),
-        ``,
-        ...sections,
-    ].join('\n');
-}
-
-function renderRuntimeDependency() {
-    const card = document.getElementById('runtime-dep-card');
-    if (!card) return;
-    const dep = state.runtimeDependency;
-    if (!dep) {
-        card.style.display = 'none';
-        return;
-    }
-    card.style.display = 'block';
-    state.depSnippetIndex = 0;
-    document.getElementById('runtime-dep-hint').innerHTML =
-        `Generated code imports from <code>${escapeHtml(dep.importedFrom)}</code>. Add <code>${escapeHtml(dep.name)}</code> to your build.`;
-    renderUnpublishedBanner(dep);
-    const tabs = document.getElementById('runtime-dep-tabs');
-    tabs.innerHTML = dep.snippets.map((snippet, index) =>
-        `<button type="button" class="runtime-dep-tab" data-dep-index="${index}">${escapeHtml(snippet.label)}</button>`).join('');
-    tabs.querySelectorAll('.runtime-dep-tab').forEach(btn => {
-        btn.onclick = () => {
-            state.depSnippetIndex = Number(btn.dataset.depIndex);
-            updateDepSnippet();
-        };
-    });
-    updateDepSnippet();
-    document.getElementById('runtime-dep-copy-btn').onclick = () => {
-        const button = document.getElementById('runtime-dep-copy-btn');
-        navigator.clipboard.writeText(currentDepSnippet())
-            .then(() => flashCopyButton(button))
-            .catch(err => {
-                console.error('Copy failed:', err);
-                showError('Failed to copy to clipboard');
-            });
-    };
-}
-
-function renderUnpublishedBanner(dep) {
-    const banner = document.getElementById('runtime-dep-unpublished');
-    banner.hidden = !isUnpublished(dep);
-    const registry = dep.name.startsWith('@') ? 'npm' : 'nuget.org';
-    banner.innerHTML = `<strong>Not published yet.</strong> <code>${escapeHtml(dep.name)}</code> is experimental`
-        + ` and not on ${registry} yet, so the command below does not work.`
-        + ' To compile without it, tick "Include library sources in the ZIP".';
-}
-
-function flashCopyButton(button) {
-    const originalHTML = button.innerHTML;
-    button.innerHTML = `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        Copied!
-    `;
-    setTimeout(() => { button.innerHTML = originalHTML; }, 2000);
-}
-
-function currentDepSnippet() {
-    const dep = state.runtimeDependency;
-    if (!dep) return '';
-    return dep.snippets[state.depSnippetIndex]?.code ?? '';
-}
-
-function updateDepSnippet() {
-    document.querySelectorAll('#runtime-dep-tabs .runtime-dep-tab').forEach(tab =>
-        tab.classList.toggle('runtime-dep-tab-active', Number(tab.dataset.depIndex) === state.depSnippetIndex));
-    const el = document.getElementById('runtime-dep-snippet');
-    if (el) el.textContent = currentDepSnippet();
-}
-
-function renderLibrarySources() {
-    const panel = document.getElementById('library-sources-panel');
-    const content = document.getElementById('library-sources-content');
-    if (!panel || !content) return;
-    if (!state.libraryFiles.length) {
-        panel.style.display = 'none';
-        content.innerHTML = '';
-        return;
-    }
-    panel.style.display = 'block';
-    content.innerHTML = state.libraryFiles.map(file => `
-        <div class="code-file">
-            <div class="code-file-header">
-                <div class="code-file-title-group">
-                    <div class="code-file-title">${escapeHtml(file.fileName)}</div>
-                    <div class="code-file-meta">io.miragon.bpmn.runtime</div>
-                </div>
-            </div>
-            <div class="code-preview">
-                <pre><code class="language-kotlin">${escapeHtml(file.content)}</code></pre>
-            </div>
-        </div>
-    `).join('');
-    content.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
-}
-
-function resetGeneration() {
-    state.generatedFiles = [];
-    state.libraryFiles = [];
-    state.runtimeDependency = null;
-    document.getElementById('results-content').innerHTML = '';
-    const depCard = document.getElementById('runtime-dep-card');
-    if (depCard) depCard.style.display = 'none';
-    const libPanel = document.getElementById('library-sources-panel');
-    if (libPanel) libPanel.style.display = 'none';
-    const libContent = document.getElementById('library-sources-content');
-    if (libContent) libContent.innerHTML = '';
-    document.getElementById('results-section').style.display = 'none';
-    document.getElementById('error-message').style.display = 'none';
-    const config = document.getElementById('config-section');
-    if (config.style.display !== 'none') {
-        config.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-}
-
-function showError(message) {
-    const errorMessage = document.getElementById('error-message');
-    errorMessage.innerHTML = escapeHtml(message).replace(/\n/g, '<br>');
-    errorMessage.style.display = 'block';
-    errorMessage.scrollIntoView({ behavior: 'smooth' });
-}
-
-function readFileAsBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const base64 = reader.result.split(',')[1];
-            resolve(base64);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-    });
-}
-
-function formatFileSize(bytes) {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-}
-
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-async function loadConfiguration() {
-    try {
-        const response = await fetch('/api/config');
-        const config = await response.json();
-
-        if (config.version) {
-            const badge = document.getElementById('version-badge');
-            badge.textContent = config.version;
-            badge.style.display = 'inline-flex';
-        }
-
-        if (config.legalLinks) {
-            setupLegalLinks(config.legalLinks);
-        }
+        const { version, legalLinks } = await fetchConfiguration();
+        renderVersion(version);
+        if (legalLinks) renderLegalLinks(legalLinks);
     } catch (error) {
         console.error('Failed to load configuration:', error);
     }
-}
-
-function setupLegalLinks(legalLinks) {
-    const imprintLink = document.getElementById('imprint-link');
-    const privacyLink = document.getElementById('privacy-link');
-
-    if (legalLinks.imprintUrl) {
-        imprintLink.href = legalLinks.imprintUrl;
-        imprintLink.style.display = 'inline';
-    } else {
-        imprintLink.style.display = 'none';
-    }
-
-    if (legalLinks.privacyUrl) {
-        privacyLink.href = legalLinks.privacyUrl;
-        privacyLink.style.display = 'inline';
-    } else {
-        privacyLink.style.display = 'none';
-    }
-}
-
-function isUnpublished(dep) {
-    return UNPUBLISHED_RUNTIME_PACKAGES.includes(dep.name);
 }

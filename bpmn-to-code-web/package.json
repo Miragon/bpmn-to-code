@@ -1,0 +1,9 @@
+{
+  "name": "bpmn-to-code-web",
+  "private": true,
+  "description": "The scripts of the web app, served as they are. Linters and their versions live in ../tools.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"src/test/js/**/*.test.js\""
+  }
+}

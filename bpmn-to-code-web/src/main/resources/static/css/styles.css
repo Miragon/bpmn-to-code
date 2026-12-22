@@ -370,6 +370,7 @@ main { display: flex; flex-direction: column; gap: var(--cd-space-4); padding-bo
     border-radius: var(--cd-radius-md);
     font-size: 14px;
     line-height: 1.5;
+    white-space: pre-line;
 }
 
 /* Next steps */
