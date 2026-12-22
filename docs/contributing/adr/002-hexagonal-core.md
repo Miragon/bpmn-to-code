@@ -1,4 +1,4 @@
-# 2. Hexagonal core with a plugin facade, enforced by ArchUnit
+# 2. Hexagonal core with a plugin facade
 
 ## Context
 

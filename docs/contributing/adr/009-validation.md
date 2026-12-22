@@ -1,4 +1,4 @@
-# 10. Validation: rule model, mandatory rules and the three places it runs
+# 9. Validation
 
 ## Context
 
@@ -17,7 +17,7 @@ Turning BPMN ids into identifiers of a programming language is lossy: `task-ship
 **Validation runs in three places.**
 
 - *Generation*: the built-in rule set, no settings, non-executable processes left out before validation.
-- *The build task* (`validateBpmnModels`, `validate-bpmn`): the same checks as the generation of the Process API, without generating: the same rule set on the executable processes, and the rejection of files generated under one name. Rules can be disabled by id and warnings can fail the build. It is experimental ([record 11](011-compatibility-policy.md)).
+- *The build task* (`validateBpmnModels`, `validate-bpmn`): the same checks as the generation of the Process API, without generating: the same rule set on the executable processes, and the rejection of files generated under one name. Rules can be disabled by id and warnings can fail the build. It is experimental ([record 10](010-compatibility-policy.md)).
 - *The testing library* (`bpmn-to-code-testing`): a fluent test API with AssertJ assertions. Its default rule set is the built-in one plus `unreferenced-root-element`, it has further opt-in rules, and is the only place where custom rules can be added. The mandatory rules run there too, whatever is selected or disabled.
 
 **One catalogue and one pipeline.** `BuiltInRules` in core lists the built-in rules once, and `BpmnValidationService` runs them for every entry point: generation, the build task and the testing library differ only in the models they hand over and in what they do with the result.
@@ -32,7 +32,7 @@ The rule table is in [Validate](/validate/), the test API in [Testing](/validate
 - The build plugins have no extension point for rules. A custom rule runs in tests only.
 - The testing library validates every model it loads, also a non-executable one, and does not reject files generated under one name: it generates nothing.
 - A test that selects only its own rule still sees the findings of the mandatory rules.
-- A custom rule is written against core's `domain` package, which makes that package public API ([record 11](011-compatibility-policy.md)).
+- A custom rule is written against core's `domain` package, which makes that package public API ([record 10](010-compatibility-policy.md)).
 
 ## Rejected alternatives
 

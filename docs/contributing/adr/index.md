@@ -4,7 +4,7 @@ These records describe the architecture of bpmn-to-code as it is today, as a set
 
 Change a record in the same pull request that changes what it describes. Write a new one when a change introduces a decision that a contributor would otherwise have to rediscover: a new product surface, a new public contract, a constraint that is not visible from the code, or an alternative that was seriously considered and rejected. Conventions, commands and thresholds belong in the [contributing guide](/contributing/) and in [Architecture](/contributing/architecture), not here.
 
-Every record has the same sections: Context, Decision, Consequences, Rejected alternatives.
+Every record has the same sections: Context, Decision, Consequences, Rejected alternatives. The records are numbered without gaps: a record that no longer applies is deleted and the ones after it move up, together with every reference to them. The title is the same here and in the record.
 
 1. [Product surfaces, distribution and uniform entry points](001-product-surfaces-and-distribution.md): what is published, why core is not, and why every entry point behaves the same.
 2. [Hexagonal core with a plugin facade](002-hexagonal-core.md): layers, wiring without a DI framework, and the rules ArchUnit enforces.
@@ -14,10 +14,8 @@ Every record has the same sections: Context, Decision, Consequences, Rejected al
 6. [Generated API shape](006-generated-api-shape.md): `FlowNodes`, `Next`, shared definition files and naming.
 7. [Output languages](007-output-languages.md): the language-neutral `FlowGraph`, rendered to every language from FreeMarker templates.
 8. [Runtime library and process paths](008-runtime-library-and-process-paths.md): the published support types and the compile-checked `ProcessPath`.
-9. [Process JSON contract](009-process-json-contract.md): a schema-versioned, BPMN-aligned public format. Superseded by record 13.
-10. [Validation](010-validation.md): the rule model, mandatory rules, and the three places validation runs.
-11. [Compatibility and stability policy](011-compatibility-policy.md): the public contracts, what may break when, and the JDK floor.
-12. [Web application](012-web-application.md): a stateless entry point with a static frontend, and its operating constraints.
-13. [Process JSON deprecation](013-process-json-deprecation.md): why the JSON output is deprecated in 6.x and removed in 7.0.
-14. [Command-line tool](014-command-line-tool.md): an entry point outside build tools, configured by flags only.
-15. [Agent skills](015-agent-skills.md): one skill per task, engine knowledge in resources per style and language, bpmn-cli as a plugin dependency.
+9. [Validation](009-validation.md): the rule model, mandatory rules, and the three places validation runs.
+10. [Compatibility and stability policy](010-compatibility-policy.md): the public contracts, what may break when, and the JDK floor.
+11. [Web application](011-web-application.md): a stateless entry point with a static frontend, and its operating constraints.
+12. [Command-line tool](012-command-line-tool.md): an entry point outside build tools, configured by flags only.
+13. [Agent skills](013-agent-skills.md): one skill per task, engine knowledge in resources per style and language, bpmn-cli as a plugin dependency.

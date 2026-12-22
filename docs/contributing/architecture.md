@@ -53,7 +53,7 @@ There is no dependency-injection framework, hence these further rules:
 - All ports are interfaces.
 - Packages do not depend on each other in a cycle. The one exception is `BuiltInRules`, which lists the validation rules next to the interfaces they implement; both packages are public API.
 
-The other modules see core only through `domain` and `adapter.inbound`. `ModuleRules` enforces that for the Gradle plugin, the Maven plugin, the web app, the command-line tool and the testing library. `domain` is also what users compile custom validation rules against, so changes there are public API changes ([ADR 011](./adr/011-compatibility-policy)).
+The other modules see core only through `domain` and `adapter.inbound`. `ModuleRules` enforces that for the Gradle plugin, the Maven plugin, the web app, the command-line tool and the testing library. `domain` is also what users compile custom validation rules against, so changes there are public API changes ([ADR 010](./adr/010-compatibility-policy)).
 
 Inside `adapter.outbound` each technology stays in one place (`TechnologyRules`):
 
