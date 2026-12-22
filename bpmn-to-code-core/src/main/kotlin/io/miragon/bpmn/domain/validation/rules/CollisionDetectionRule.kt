@@ -47,8 +47,8 @@ class CollisionDetectionRule : SingleModelValidationRule {
         processId = processId,
         items = mappings.filter { !it.target.isNullOrBlank() },
         variableType = "CallActivityMapping",
-        rawName = { it.target!! },
-        constantName = { it.target!!.toUpperSnakeCase() },
+        rawName = { it.target.orEmpty() },
+        constantName = { it.target.orEmpty().toUpperSnakeCase() },
     )
 
     /**

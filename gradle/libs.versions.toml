@@ -17,7 +17,7 @@ slf4j = "2.0.20"
 kotlinLogging = "8.0.7"
 archunit = "1.5.1"
 dokka = "2.3.0"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.8"
 ktlintPlugin = "0.14.0"
 pitest = "1.19.0"
 pitestCore = "1.19.4"
@@ -78,6 +78,6 @@ mavenPublish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 ktlint = { id = "io.github.usefulness.ktlint-gradle-plugin", version.ref = "ktlintPlugin" }
 pitest = { id = "info.solidsoft.pitest", version.ref = "pitest" }

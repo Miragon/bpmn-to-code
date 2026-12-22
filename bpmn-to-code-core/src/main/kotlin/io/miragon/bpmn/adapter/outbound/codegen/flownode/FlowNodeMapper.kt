@@ -38,9 +38,9 @@ internal class FlowNodeMapper(private val syntax: FlowNodeSyntax) {
             elementId = syntax.literal(node.id),
             elementType = syntax.enumMember(node.elementType),
             eventType = node.eventType?.let { syntax.enumMember(it) },
-            name = node.name?.let { syntax.literal(it) },
+            name = literalOrNull(node.name),
             jobType = facets.jobType?.let { constantOrLiteral(SERVICE_TASKS, it) },
-            calledProcess = facets.calledProcessId?.let { syntax.literal(it) },
+            calledProcess = literalOrNull(facets.calledProcessId),
             timer = facets.timer?.let { Timer(type = syntax.enumMember(it.type.name), expression = syntax.literal(it.expression)) },
             multiInstance = facets.multiInstance?.let { multiInstanceOf(it) },
             message = facets.message?.let { sharedName(MESSAGES, it) },
@@ -58,6 +58,8 @@ internal class FlowNodeMapper(private val syntax: FlowNodeSyntax) {
         )
     }
 
+    private fun literalOrNull(value: String?): String? = value?.let { syntax.literal(it) }
+
     private fun constantOrLiteral(type: SharedDefinitionType, sharedValue: SharedValue<String>): String {
         val constant = sharedValue.constant ?: return syntax.literal(sharedValue.value)
         return syntax.sharedReference(type, constant.name)
@@ -70,10 +72,10 @@ internal class FlowNodeMapper(private val syntax: FlowNodeSyntax) {
 
     private fun multiInstanceOf(multiInstance: MultiInstanceFacet): MultiInstance = MultiInstance(
         type = syntax.enumMember(if (multiInstance.sequential) "SEQUENTIAL" else "PARALLEL"),
-        inputCollection = multiInstance.inputCollection?.let { syntax.literal(it) },
-        inputElement = multiInstance.inputElement?.let { syntax.literal(it) },
-        outputCollection = multiInstance.outputCollection?.let { syntax.literal(it) },
-        outputElement = multiInstance.outputElement?.let { syntax.literal(it) },
+        inputCollection = literalOrNull(multiInstance.inputCollection),
+        inputElement = literalOrNull(multiInstance.inputElement),
+        outputCollection = literalOrNull(multiInstance.outputCollection),
+        outputElement = literalOrNull(multiInstance.outputElement),
     )
 
     private fun variableOf(variable: VariableFacet): Variable = Variable(
@@ -85,8 +87,8 @@ internal class FlowNodeMapper(private val syntax: FlowNodeSyntax) {
     private fun mappingOf(mapping: MappingFacet): Mapping = Mapping(
         name = syntax.mappingName(mapping),
         target = syntax.literal(mapping.target),
-        source = mapping.source?.let { syntax.literal(it) },
-        sourceExpression = mapping.sourceExpression?.let { syntax.literal(it) },
+        source = literalOrNull(mapping.source),
+        sourceExpression = literalOrNull(mapping.sourceExpression),
     )
 
     private fun successorOf(successor: SuccessorEdge): Successor = Successor(
@@ -109,8 +111,8 @@ internal class FlowNodeMapper(private val syntax: FlowNodeSyntax) {
 
     private fun flowOf(flow: SequenceFlowEdge): Flow = Flow(
         id = syntax.literal(flow.id),
-        name = flow.name?.let { syntax.literal(it) },
-        conditionExpression = flow.conditionExpression?.let { syntax.literal(it) },
+        name = literalOrNull(flow.name),
+        conditionExpression = literalOrNull(flow.conditionExpression),
         defaultFlow = flow.isDefault,
     )
 }

@@ -7,7 +7,6 @@ import io.miragon.bpmn.domain.BpmnResource
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.readBytes
-import kotlin.streams.toList
 
 internal class BpmnFileLoader :
     LoadBpmnFilesPort,

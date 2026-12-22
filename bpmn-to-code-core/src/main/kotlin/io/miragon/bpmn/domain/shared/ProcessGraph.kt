@@ -50,7 +50,7 @@ class ProcessGraph(
     /**
      * Boundary events attached to [node]; empty for anything that is not an activity.
      */
-    fun attachedElementsOf(node: FlowNodeDefinition): List<String> = (node as? FlowNodeDefinition.Activity)?.boundaryEventRefs ?: emptyList()
+    fun attachedElementsOf(node: FlowNodeDefinition): List<String> = (node as? FlowNodeDefinition.Activity)?.boundaryEventRefs.orEmpty()
 
     /**
      * The compensation handler associated with [node]; `null` for anything that is not a compensation boundary event.

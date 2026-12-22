@@ -1,10 +1,6 @@
 package io.miragon.bpmn.adapter
 
-import io.mockk.mockk
-import io.mockk.slot
-import io.mockk.verify
 import org.apache.maven.plugin.MojoFailureException
-import org.apache.maven.plugin.logging.Log
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test

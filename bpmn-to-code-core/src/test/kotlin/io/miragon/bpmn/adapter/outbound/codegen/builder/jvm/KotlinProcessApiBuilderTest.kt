@@ -8,8 +8,6 @@ import io.miragon.bpmn.domain.shared.MultiInstanceDefinition
 import io.miragon.bpmn.domain.shared.OutputLanguage
 import io.miragon.bpmn.domain.shared.SequenceFlowDefinition
 import io.miragon.bpmn.domain.shared.TaskKind
-import io.miragon.bpmn.domain.shared.VariableDefinition
-import io.miragon.bpmn.domain.shared.VariableDirection
 import io.miragon.bpmn.domain.testBikeLeasingModel
 import io.miragon.bpmn.domain.testCancelBikeOrderModel
 import io.miragon.bpmn.domain.testProcessApiRequest

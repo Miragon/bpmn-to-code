@@ -55,8 +55,7 @@ import org.camunda.bpm.model.xml.instance.ModelElementInstance
  * its sequence flows, so the resulting tree mirrors `bpmn:FlowElementsContainer.flowElements` and every
  * flow knows the scope it belongs to. Everything engine-specific is delegated to [EngineDialect].
  */
-@Suppress("TooManyFunctions")
-internal class BpmnStructureReader(private val model: ModelInstance, private val dialect: EngineDialect) {
+internal class BpmnStructureReader(model: ModelInstance, private val dialect: EngineDialect) {
 
     private val extensionReader = ForeignXmlReader(modelInstance = model, engineNamespace = dialect.namespace, fullyReadExtensions = dialect.fullyReadExtensions)
 

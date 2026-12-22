@@ -1,6 +1,5 @@
 package io.miragon.bpmn.domain.validation.rules
 
-import io.miragon.bpmn.domain.ProcessModel
 import io.miragon.bpmn.domain.shared.FlowNodeDefinition
 import io.miragon.bpmn.domain.shared.ProcessEngine
 import io.miragon.bpmn.domain.shared.SubProcessKind
