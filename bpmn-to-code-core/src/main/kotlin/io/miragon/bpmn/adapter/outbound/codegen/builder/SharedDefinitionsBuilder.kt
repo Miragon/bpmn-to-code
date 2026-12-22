@@ -1,4 +1,4 @@
-package io.miragon.bpmn.adapter.outbound.codegen
+package io.miragon.bpmn.adapter.outbound.codegen.builder
 
 import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionsGraph
 

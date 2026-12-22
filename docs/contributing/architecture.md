@@ -51,6 +51,7 @@ There is no dependency-injection framework, hence these further rules:
 - A service or plugin takes its collaborators as constructor parameters typed as ports; the concrete implementation appears only as default value.
 - A service implements exactly one inbound port and does not call another service. That is why the filesystem and the in-memory variant of a use case are two services; both hand the models to `BpmnValidationService` and the whole run to one port call, so they differ only in reading and writing.
 - All ports are interfaces.
+- Packages do not depend on each other in a cycle. The one exception is `BuiltInRules`, which lists the validation rules next to the interfaces they implement; both packages are public API.
 
 The other modules see core only through `domain` and `adapter.inbound`. `ModuleRules` enforces that for the Gradle plugin, the Maven plugin, the web app, the command-line tool and the testing library. `domain` is also what users compile custom validation rules against, so changes there are public API changes ([ADR 011](./adr/011-compatibility-policy)).
 

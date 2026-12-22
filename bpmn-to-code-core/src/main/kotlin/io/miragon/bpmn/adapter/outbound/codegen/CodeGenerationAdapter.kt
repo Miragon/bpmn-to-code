@@ -1,5 +1,7 @@
 package io.miragon.bpmn.adapter.outbound.codegen
 
+import io.miragon.bpmn.adapter.outbound.codegen.builder.PackagePath
+import io.miragon.bpmn.adapter.outbound.codegen.builder.ProcessApiGraph
 import io.miragon.bpmn.adapter.outbound.codegen.builder.csharp.CSharpProcessApiBuilder
 import io.miragon.bpmn.adapter.outbound.codegen.builder.csharp.CSharpSharedDefinitionsBuilder
 import io.miragon.bpmn.adapter.outbound.codegen.builder.jvm.JvmLanguage

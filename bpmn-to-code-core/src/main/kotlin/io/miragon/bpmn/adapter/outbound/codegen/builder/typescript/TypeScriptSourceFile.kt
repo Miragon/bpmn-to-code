@@ -1,8 +1,8 @@
 package io.miragon.bpmn.adapter.outbound.codegen.builder.typescript
 
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType
-import io.miragon.bpmn.adapter.outbound.codegen.SourceCode
+import io.miragon.bpmn.adapter.outbound.codegen.builder.SourceCode
 import io.miragon.bpmn.adapter.outbound.codegen.builder.typescript.TypeScriptSyntax.identifier
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
 import io.miragon.bpmn.adapter.outbound.codegen.rendering.TemplateNames
 import io.miragon.bpmn.adapter.outbound.codegen.rendering.TemplateRenderer
 

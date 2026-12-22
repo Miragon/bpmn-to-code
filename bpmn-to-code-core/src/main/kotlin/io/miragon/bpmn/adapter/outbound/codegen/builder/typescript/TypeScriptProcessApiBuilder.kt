@@ -1,10 +1,10 @@
 package io.miragon.bpmn.adapter.outbound.codegen.builder.typescript
 
-import io.miragon.bpmn.adapter.outbound.codegen.ProcessApiBuilder
-import io.miragon.bpmn.adapter.outbound.codegen.ProcessApiGraph
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType
-import io.miragon.bpmn.adapter.outbound.codegen.SourceCode
+import io.miragon.bpmn.adapter.outbound.codegen.builder.ProcessApiBuilder
+import io.miragon.bpmn.adapter.outbound.codegen.builder.ProcessApiGraph
+import io.miragon.bpmn.adapter.outbound.codegen.builder.SourceCode
 import io.miragon.bpmn.adapter.outbound.codegen.builder.typescript.TypeScriptSyntax.stringLiteral
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
 import io.miragon.bpmn.adapter.outbound.codegen.flownode.FlowNodeMapper
 import io.miragon.bpmn.domain.ProcessApiNamingException
 

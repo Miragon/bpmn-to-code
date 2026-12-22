@@ -1,4 +1,4 @@
-package io.miragon.bpmn.adapter.outbound.codegen
+package io.miragon.bpmn.adapter.outbound.codegen.builder
 
 /**
  * The source text of one generated file.
