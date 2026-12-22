@@ -6,7 +6,11 @@
       "Edit(/.editorconfig)",
       "Edit(/lefthook.yml)",
       "Edit(/bpmn-to-code-architecture-tests/**)",
+      "Edit(/.oxlintrc.json)",
+      "Edit(**/knip.json)",
       "Edit(/tools/.bpmnlintrc*)",
+      "Edit(/tools/oxlint-*)",
+      "Edit(/tools/oxlint-violations/**)",
       "Edit(/.github/workflows/**)",
       "Edit(/.claude/settings.json)"
     ]

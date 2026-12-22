@@ -34,6 +34,7 @@ jobs:
             'bpmn-to-code-cli/' \
             'bpmn-to-code-runtime/src/main/' \
             'packages/' \
+            'tools/package-lock.json' \
             'shared/bpmn/' \
             'build.gradle.kts' \
             'settings.gradle.kts' \
@@ -106,3 +107,8 @@ jobs:
         run: |
           npm ci --prefix packages/npm/bpmn-to-code-runtime
           npm test --prefix packages/npm/bpmn-to-code-runtime
+
+      - name: Check what the package publishes
+        run: |
+          npm ci --prefix tools
+          npm run --prefix tools lint:package

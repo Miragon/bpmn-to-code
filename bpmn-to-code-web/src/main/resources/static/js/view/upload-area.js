@@ -1,34 +1,29 @@
 const BPMN_EXTENSION = '.bpmn';
 
-export class UploadArea {
-    #area = document.getElementById('upload-area');
-    #onFiles;
+export function listenForUploads(onFiles) {
+    listenToFileInput(onFiles);
+    listenToDragAndDrop(onFiles);
+}
 
-    constructor({ onFiles }) {
-        this.#onFiles = onFiles;
-        this.#listenToFileInput();
-        this.#listenToDragAndDrop();
-    }
+function listenToFileInput(onFiles) {
+    const input = document.getElementById('file-input');
+    input.addEventListener('change', () => {
+        onFiles([...input.files]);
+        input.value = '';
+    });
+}
 
-    #listenToFileInput() {
-        const input = document.getElementById('file-input');
-        input.addEventListener('change', () => {
-            this.#onFiles([...input.files]);
-            input.value = '';
-        });
-    }
-
-    #listenToDragAndDrop() {
-        this.#area.addEventListener('dragover', event => {
-            event.preventDefault();
-            this.#area.classList.add('drag-over');
-        });
-        this.#area.addEventListener('dragleave', () => this.#area.classList.remove('drag-over'));
-        this.#area.addEventListener('drop', event => {
-            event.preventDefault();
-            this.#area.classList.remove('drag-over');
-            const bpmnFiles = [...event.dataTransfer.files].filter(({ name }) => name.endsWith(BPMN_EXTENSION));
-            if (bpmnFiles.length > 0) this.#onFiles(bpmnFiles);
-        });
-    }
+function listenToDragAndDrop(onFiles) {
+    const area = document.getElementById('upload-area');
+    area.addEventListener('dragover', event => {
+        event.preventDefault();
+        area.classList.add('drag-over');
+    });
+    area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+    area.addEventListener('drop', event => {
+        event.preventDefault();
+        area.classList.remove('drag-over');
+        const bpmnFiles = [...event.dataTransfer.files].filter(({ name }) => name.endsWith(BPMN_EXTENSION));
+        if (bpmnFiles.length > 0) onFiles(bpmnFiles);
+    });
 }

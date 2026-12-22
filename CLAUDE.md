@@ -15,7 +15,7 @@ bpmn-to-code generates type-safe APIs from BPMN process models and validates tho
 - `bpmn-to-code-benchmark`: hand-run generator benchmark
 - `bpmn-to-code-skills`: Claude Code plugin shipped to users (not a Gradle module)
 - `shared/bpmn`: MiraVelo BPMN models all modules test against
-- `tools`: bpmnlint for those models
+- `tools`: linters for those models, the scripts of the web app and the npm packages
 - `packages/nuget`: .NET tool that starts the CLI, the C# runtime package and the MSBuild integration (not a Gradle module)
 - `packages/npm`: npm package that starts the CLI and the TypeScript runtime package (not a Gradle module)
 - `docs`: VitePress site
@@ -32,6 +32,8 @@ Read before changing structure: [`docs/contributing/architecture.md`](docs/contr
 ./gradlew updateKotlinAbi                         # rewrite the public API dumps after an intended API change
 ./gradlew :bpmn-to-code-core:test -Dgolden.update=true   # rewrite golden files after an intended output change
 ```
+
+For JavaScript and TypeScript: `npm --prefix tools run lint:js`, `npm --prefix tools run lint:unused` and `npm --prefix bpmn-to-code-web test`.
 
 - Lines target 120 characters. ktlint wraps longer lines but never joins shorter ones, so collapse by hand whatever fits on one line.
 - No baseline and no suppressions: fix the finding, or add a scoped, commented exception to the config.

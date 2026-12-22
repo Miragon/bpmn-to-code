@@ -24,10 +24,10 @@ rmSync(distDirectory, { recursive: true, force: true });
 stageRuntimePackage();
 stageMainPackage(join(archivesDirectory, archive));
 
-function stageMainPackage(archive) {
+function stageMainPackage(cliArchive) {
   const target = join(distDirectory, "bpmn-to-code");
   cpSync(join(packagesDirectory, "bpmn-to-code"), target, { recursive: true });
-  copyJars(archive, join(target, "lib"));
+  copyJars(cliArchive, join(target, "lib"));
   const manifest = readJson(join(target, "package.json"));
   manifest.version = version;
   for (const dependency of Object.keys(manifest.peerDependencies)) {
@@ -56,9 +56,9 @@ function stageRuntimePackage() {
   cpSync(license, join(target, "LICENSE"));
 }
 
-function copyJars(archive, target) {
+function copyJars(cliArchive, target) {
   const unpacked = mkdtempSync(join(tmpdir(), "bpmn-to-code-"));
-  execFileSync("unzip", ["-q", archive, "-d", unpacked]);
+  execFileSync("unzip", ["-q", cliArchive, "-d", unpacked]);
   const [rootFolder] = readdirSync(unpacked);
   cpSync(join(unpacked, rootFolder, "lib"), target, { recursive: true });
   rmSync(unpacked, { recursive: true, force: true });

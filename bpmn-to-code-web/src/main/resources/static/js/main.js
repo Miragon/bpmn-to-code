@@ -9,7 +9,7 @@ import { GeneratorForm } from './view/generator-form.js';
 import { LibrarySources } from './view/library-sources.js';
 import { Results } from './view/results.js';
 import { renderLegalLinks, renderVersion } from './view/site-links.js';
-import { UploadArea } from './view/upload-area.js';
+import { listenForUploads } from './view/upload-area.js';
 
 const bpmnFiles = new BpmnFiles();
 
@@ -28,7 +28,7 @@ const results = new Results({
     onError: failedTo('build zip'),
 });
 
-new UploadArea({ onFiles: addFiles });
+listenForUploads(addFiles);
 document.querySelectorAll('.sample-btn').forEach(button => button.addEventListener('click', () => loadSample(button)));
 showConfiguration();
 

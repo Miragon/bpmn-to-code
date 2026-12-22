@@ -2,12 +2,19 @@
   "name": "bpmn-to-code-tooling",
   "version": "1.0.0",
   "private": true,
-  "description": "Dev tooling for bpmn-to-code: BPMN linting via bpmnlint.",
+  "description": "Dev tooling for bpmn-to-code: linters for the BPMN models, the scripts of the web app and the npm packages.",
   "scripts": {
+    "lint:js": "cd .. && oxlint bpmn-to-code-web packages/npm",
+    "lint:unused": "knip --directory ../bpmn-to-code-web && knip --directory ../packages/npm/bpmn-to-code-runtime",
+    "lint:package": "publint --strict ../packages/npm/bpmn-to-code-runtime",
+    "test": "node --test oxlint-rules.test.mjs",
     "lint:bpmn": "bpmnlint \"../shared/bpmn/**/*.bpmn\"",
     "lint:bpmn:di": "bpmnlint -c .bpmnlintrc-di \"../bpmn-to-code-testing/src/test/resources/bpmn/**/*.bpmn\" \"../bpmn-to-code-core/src/test/resources/bpmn/**/*.bpmn\""
   },
   "devDependencies": {
-    "bpmnlint": "12.2.0"
+    "bpmnlint": "12.2.0",
+    "knip": "6.50.0",
+    "oxlint": "1.97.0",
+    "publint": "0.3.25"
   }
 }
