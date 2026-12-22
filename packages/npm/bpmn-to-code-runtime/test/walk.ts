@@ -17,20 +17,27 @@ function walk(nodes: Record<string, FlowNode>, everyNode: Set<FlowNode>): number
   for (const [key, node] of Object.entries(nodes)) {
     if (key === "all") continue;
     if (node.constructor.name !== key || !everyNode.has(node)) throw new Error(`FlowNodes.${key} is not its node`);
-    const { next, startEvents, attachedTo } = node as Navigable;
-    for (const [name, successor] of Object.entries(next ?? {})) {
-      if (!everyNode.has(successor.target)) throw new Error(`${key}.next.${name} leads outside FlowNodes`);
-      if (successor.flows?.some((flow) => flow.kind !== "sequenceFlow" || flow.target !== successor.target)) {
-        throw new Error(`${key}.next.${name}: a flow leads elsewhere`);
-      }
-      checked++;
-    }
-    for (const [name, start] of Object.entries(startEvents ?? {})) {
-      if (!everyNode.has(start)) throw new Error(`${key}.startEvents.${name} is not in FlowNodes`);
-      checked++;
-    }
+    const { next = {}, startEvents = {}, attachedTo } = node as Navigable;
+    checkSuccessors(key, next, everyNode);
+    checkStartEvents(key, startEvents, everyNode);
     if (attachedTo !== undefined && !everyNode.has(attachedTo)) throw new Error(`${key}.attachedTo is not in FlowNodes`);
+    checked += Object.keys(next).length + Object.keys(startEvents).length;
   }
   if (everyNode.size !== Object.keys(nodes).length - 1) throw new Error("all lists other nodes than FlowNodes");
   return checked;
+}
+
+function checkSuccessors(key: string, next: Record<string, Reached>, everyNode: Set<FlowNode>): void {
+  for (const [name, successor] of Object.entries(next)) {
+    if (!everyNode.has(successor.target)) throw new Error(`${key}.next.${name} leads outside FlowNodes`);
+    if (successor.flows?.some((flow) => flow.kind !== "sequenceFlow" || flow.target !== successor.target)) {
+      throw new Error(`${key}.next.${name}: a flow leads elsewhere`);
+    }
+  }
+}
+
+function checkStartEvents(key: string, startEvents: Record<string, FlowNode>, everyNode: Set<FlowNode>): void {
+  for (const [name, start] of Object.entries(startEvents)) {
+    if (!everyNode.has(start)) throw new Error(`${key}.startEvents.${name} is not in FlowNodes`);
+  }
 }

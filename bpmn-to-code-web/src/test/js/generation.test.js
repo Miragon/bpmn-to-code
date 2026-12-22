@@ -9,6 +9,10 @@ function dependencyNamed(name) {
     return { name, version: '6.0.0', importedFrom: 'runtime', snippets: [{ label: 'Install', code: `add ${name}` }] };
 }
 
+function readmeFor(packageName) {
+    return new Generation({ files: [processApi], runtimeDependency: dependencyNamed(packageName) }).runtimeDependency.toReadme();
+}
+
 test('names the archive after the first process', () => {
     assert.equal(new Generation({ files: [processApi] }).archiveName, 'bike-leasing.zip');
     assert.equal(new Generation({ files: [{ ...processApi, processId: null }] }).archiveName, 'bpmn-to-code.zip');
@@ -27,8 +31,6 @@ test('packs the library sources only when asked to', () => {
 });
 
 test('the readme says when the runtime package is not published yet', () => {
-    const readmeFor = name => new Generation({ files: [processApi], runtimeDependency: dependencyNamed(name) }).runtimeDependency.toReadme();
-
     assert.match(readmeFor('@miragon/bpmn-to-code-runtime'), /experimental and not published yet/);
     assert.doesNotMatch(readmeFor('io.miragon:bpmn-to-code-runtime'), /not published yet/);
 });

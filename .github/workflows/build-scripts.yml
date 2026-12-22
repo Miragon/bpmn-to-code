@@ -1,0 +1,75 @@
+name: Scripts Build
+
+# Lints and tests the JavaScript of the web app and the TypeScript of the npm packages.
+on:
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      scripts: ${{ steps.filter.outputs.scripts }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          fetch-depth: 0
+
+      - name: Check for changed scripts and linters
+        id: filter
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- \
+            'bpmn-to-code-web/src/main/resources/static/' \
+            'bpmn-to-code-web/src/test/js/' \
+            'bpmn-to-code-web/*.json' \
+            'packages/npm/' \
+            'tools/' \
+            '.oxlintrc.json' \
+            '.github/workflows/build-scripts.yml')
+          if [ -n "$CHANGED" ]; then
+            echo "scripts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "scripts=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  scripts:
+    name: Oxlint, knip and script tests
+    needs: changes
+    if: needs.changes.outputs.scripts == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install
+        run: |
+          npm ci --prefix tools
+          npm ci --prefix packages/npm/bpmn-to-code-runtime
+
+      - name: Oxlint
+        run: npm run --prefix tools lint:js
+
+      - name: Every Oxlint rule reports its planted violation
+        run: npm test --prefix tools
+
+      - name: Unused files, exports and dependencies
+        run: npm run --prefix tools lint:unused
+
+      - name: Test the scripts of the web app
+        run: npm test --prefix bpmn-to-code-web

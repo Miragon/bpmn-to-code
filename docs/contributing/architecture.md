@@ -66,3 +66,17 @@ Inside `adapter.outbound` each technology stays in one place (`TechnologyRules`)
 A rule lives in one of these objects as a `GuardedRule`: the ArchUnit rule, the modules it holds for, and a class under `src/violations` that breaks it. `ArchitectureTest` checks both, so a rule that no longer matches anything, for example after a package was renamed, fails instead of passing silently. A new rule therefore comes with its violation.
 
 Why it looks like this: [ADR 002](./adr/002-hexagonal-core).
+
+## Scripts of the web app
+
+The page loads ES modules from `static/js` without a build step. `.oxlintrc.json` enforces their layers:
+
+| Folder | Holds | May import |
+|---|---|---|
+| `main.js` | The wiring: which event leads to which call | everything |
+| `backend.js` | The calls to the server | `model` |
+| `view` | One class or function per part of the page, which owns its elements | `dom` |
+| `model` | State and rules without access to the page or the server, tested in `src/test/js` | itself |
+| `dom` | Helpers that know nothing about the app | itself |
+
+Markup is built with the `html` tag of `dom/html.js`, which escapes every value, and written with its `render`. Oxlint rejects `innerHTML` anywhere else.

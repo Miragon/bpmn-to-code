@@ -34,6 +34,9 @@ Optional: a JDK 25 for `./gradlew :bpmn-to-code-cli:cliArchive`, which links the
 | Public API | `./gradlew checkKotlinAbi` | The public API of the runtime, the testing library, the Gradle plugin and core's `domain` matches the dump in `<module>/api`. After an intended change run `./gradlew updateKotlinAbi` and commit the dump; a removed or changed line breaks users. |
 | Coverage | `./gradlew :<module>:test :<module>:jacocoTestCoverageVerification` | At least 75 % line coverage **per class**. CI verifies core, web, testing and runtime; each module's build file lists the classes it leaves out. |
 | Mutation testing | `./gradlew :<module>:pitest --no-configuration-cache` | [PIT](https://pitest.org/) mutation score of at least 80 for core, 90 for web, 95 for runtime and testing. |
+| Oxlint | `npm --prefix tools run lint:js` | JavaScript and TypeScript in the web app and `packages/npm`, configured in `.oxlintrc.json`: size and complexity limits, no import cycles, and the layers of the web app's scripts. `npm --prefix tools test` checks that every rule reports its planted violation. |
+| knip | `npm --prefix tools run lint:unused` | No unused files, exports or dependencies in the web app's scripts and the TypeScript runtime package. |
+| publint | `npm --prefix tools run lint:package` | The TypeScript runtime package is importable as published. Needs `npm run build` in the package first. |
 | BPMN lint | `npm --prefix tools run lint:bpmn` | bpmnlint over the shared models, see [`tools/README.md`](https://github.com/Miragon/bpmn-to-code/blob/main/tools/README.md). |
 
 There is no baseline for ktlint or detekt, and detekt rejects a `@Suppress` for a size or complexity limit: fix the finding, or add a scoped exception to the config with a comment that says why. `DetektConfigTest` checks that every rule set in the config still reports its planted violation. Besides the exceptions listed there, ktlint allows wildcard imports for Ktor, and both tools skip the checked-in generated example inside `bpmn-to-code-runtime`.
@@ -49,7 +52,11 @@ There is no baseline for ktlint or detekt, and detekt rejects a `@Suppress` for 
 | C# and TypeScript tests in `packages/` | | yes, in `build-packages.yml` | |
 | Coverage rule | core only, see below | core, web, testing, runtime | |
 | PIT | | | core, runtime, web, testing |
+| Oxlint, knip, tests of the web app's scripts | | when the scripts or `tools/` changed, in `build-scripts.yml` | |
 | Docs build | | when `docs/` changed | |
+| Oxlint | `npm --prefix tools run lint:js` | JavaScript and TypeScript in the web app and `packages/npm`, configured in `.oxlintrc.json`: size and complexity limits, no import cycles, and the layers of the web app's scripts. `npm --prefix tools test` checks that every rule reports its planted violation. |
+| knip | `npm --prefix tools run lint:unused` | No unused files, exports or dependencies in the web app's scripts and the TypeScript runtime package. |
+| publint | `npm --prefix tools run lint:package` | The TypeScript runtime package is importable as published. Needs `npm run build` in the package first. |
 | BPMN lint | | when a `.bpmn` file or `tools/` changed | |
 
 The hook only runs when the push contains `.kt` or `.kts` files, and the Gradle jobs in CI only run when a module or the build setup changed. The hook does **not** run the tests: its coverage step checks whatever test results are already in `build/`, so run the tests yourself before pushing. `git push --no-verify` skips the hook; CI still enforces everything.

@@ -1,0 +1,73 @@
+{
+  "$schema": "./tools/node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "import", "node", "oxc", "typescript", "unicorn"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "env": { "es2024": true },
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/test/generated/**", "**/test/out/**"],
+  "rules": {
+    "complexity": ["error", 10],
+    "eqeqeq": "error",
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "max-depth": ["error", 3],
+    "max-lines": ["error", { "max": 250, "skipBlankLines": true, "skipComments": true }],
+    "max-lines-per-function": ["error", { "max": 40, "skipBlankLines": true, "skipComments": true }],
+    "max-params": ["error", 4],
+    "no-undef": "error",
+    "no-var": "error",
+    "prefer-const": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/static/js/**"],
+      "env": { "browser": true },
+      "globals": { "BpmnJS": "readonly", "JSZip": "readonly", "hljs": "readonly" },
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          { "property": "innerHTML", "message": "Call render() of dom/html.js, it only takes escaped markup." },
+          { "property": "outerHTML", "message": "Call render() of dom/html.js, it only takes escaped markup." },
+          { "property": "insertAdjacentHTML", "message": "Call render() of dom/html.js, it only takes escaped markup." }
+        ]
+      }
+    },
+    {
+      "files": ["**/static/js/dom/html.js"],
+      "rules": { "no-restricted-properties": "off" }
+    },
+    {
+      "files": ["**/static/js/model/**"],
+      "rules": {
+        "no-restricted-globals": ["error", "document", "window", "fetch", "navigator"],
+        "no-restricted-imports": ["error", { "patterns": [{ "group": ["../**"], "message": "The model knows neither the page nor the backend." }] }]
+      }
+    },
+    {
+      "files": ["**/static/js/dom/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [{ "group": ["../**"], "message": "dom/ holds helpers that know nothing about the app." }] }]
+      }
+    },
+    {
+      "files": ["**/static/js/view/**"],
+      "rules": {
+        "no-restricted-globals": ["error", "fetch"],
+        "no-restricted-imports": ["error", { "patterns": [{ "group": ["./*", "../main.js", "../backend.js"], "message": "Views know neither each other nor the backend; main.js wires them." }] }]
+      }
+    },
+    {
+      "files": ["packages/npm/**"],
+      "env": { "node": true }
+    },
+    {
+      // `then` is the name a step of a process path has in every output language; a path is never awaited.
+      "files": ["packages/npm/bpmn-to-code-runtime/src/process-path.ts"],
+      "rules": { "unicorn/no-thenable": "off" }
+    },
+    {
+      // Type tests: the compiler checks these expressions, nothing uses their values.
+      "files": ["packages/npm/bpmn-to-code-runtime/test/consumer.ts"],
+      "rules": { "eslint/no-unused-expressions": "off" }
+    }
+  ]
+}

@@ -31,7 +31,10 @@ jobs:
             'lefthook.yml' \
             'bpmn-to-code-architecture-tests/' \
             'bpmn-to-code-*/api/*' \
+            '.oxlintrc.json' \
+            '*knip.json' \
             'tools/.bpmnlintrc*' \
+            'tools/oxlint-*' \
             '.claude/settings.json' \
             '.github/workflows/build-*.yml' \
             '.github/workflows/changed-guardrails.yml' \
