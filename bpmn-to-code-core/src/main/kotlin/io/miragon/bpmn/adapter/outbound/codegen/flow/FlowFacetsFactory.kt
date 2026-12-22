@@ -70,9 +70,13 @@ internal class FlowFacetsFactory(
         }
 
     private fun List<CallActivityDefinition.Mapping>?.toMappingFacets(): List<MappingFacet> = orEmpty()
-        .filter { !it.target.isNullOrBlank() }
-        .sortedBy { it.target!!.toUpperSnakeCase() }
-        .map { MappingFacet(constantName = it.target!!.toUpperSnakeCase(), target = it.target, source = it.source, sourceExpression = it.sourceExpression) }
+        .mapNotNull { it.toFacet() }
+        .sortedBy { it.constantName }
+
+    private fun CallActivityDefinition.Mapping.toFacet(): MappingFacet? {
+        val name = target?.ifBlank { null } ?: return null
+        return MappingFacet(constantName = name.toUpperSnakeCase(), target = name, source = source, sourceExpression = sourceExpression)
+    }
 
     private inline fun <reified T : EventDefinitionInstance> FlowNodeDefinition.Event.firstDefinition(): T? = eventDefinitions.filterIsInstance<T>().firstOrNull()
 

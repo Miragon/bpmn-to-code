@@ -1,100 +1,82 @@
-build:
-  maxIssues: 0
-
-config:
-  validation: true
-  warningsAsErrors: false
+# Changes to detekt's default config (buildUponDefaultConfig). There is no baseline, and no @Suppress for a size or
+# complexity limit: fix the finding, or add a scoped exception here with a comment that says why. A rule that is
+# configured here has a class under bpmn-to-code-architecture-tests/src/violations that it must report.
 
 complexity:
   NamedArguments:
     active: true
-    threshold: 2
+    allowedArguments: 2
     ignoreArgumentsMatchingNames: true
-  active: true
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 10
   CyclomaticComplexMethod:
-    active: true
-    threshold: 15
+    allowedComplexity: 10
+    # a `when` that only maps a type to a call reads like a table
+    ignoreSimpleWhenEntries: true
+  NestedBlockDepth:
+    allowedDepth: 3
   LongMethod:
-    active: true
-    threshold: 60
+    allowedLines: 40
     excludes: ['**/test/**']
   LongParameterList:
-    active: true
-    functionThreshold: 8
-    constructorThreshold: 8
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 7
     ignoreDefaultParameters: true
-    ignoreDataClasses: true
-  LargeClass:
-    active: true
-    threshold: 600
   TooManyFunctions:
-    active: true
-    thresholdInFiles: 20
-    thresholdInClasses: 15
-    thresholdInInterfaces: 10
-    thresholdInObjects: 15
-    thresholdInEnums: 10
+    allowedFunctionsPerFile: 20
+    allowedFunctionsPerClass: 15
+    allowedFunctionsPerObject: 15
+    excludes:
+      - '**/test/**'
+      # one small conversion per BPMN element type
+      - '**/adapter/outbound/engine/bpmn/BpmnStructureReader.kt'
+      - '**/adapter/outbound/engine/dialect/CamundaDialect.kt'
+      # the queries the validation rules and generators ask of a process
+      - '**/domain/ProcessModel.kt'
 
 exceptions:
-  active: true
-  TooGenericExceptionCaught:
-    active: true
-    # the CLI turns every failure into a message and exit code 1 instead of a stack trace
-    excludes: ['**/test/**', '**/bpmn-to-code-cli/src/main/kotlin/io/miragon/bpmn/cli/BpmnToCodeCli.kt']
-    exceptionNames:
-      - Error
-      - Exception
-      - RuntimeException
-      - Throwable
-  SwallowedException:
-    active: true
   NotImplementedDeclaration:
     active: true
-
-potential-bugs:
-  active: true
-  UnsafeCallOnNullableType:
-    active: true
-  EqualsAlwaysReturnsTrueOrFalse:
-    active: true
-  ExplicitGarbageCollectionCall:
-    active: true
-  IteratorHasNextCallsNextMethod:
-    active: true
-  IteratorNotThrowingNoSuchElementException:
-    active: true
-  # false positives under type resolution: detekt 1.23 targets Kotlin 2.0, project uses 2.4; kotlinc warns instead
-  UnreachableCode:
-    active: false
-  UselessPostfixExpression:
-    active: true
+  TooGenericExceptionCaught:
+    # the CLI turns every failure into a message and exit code 1 instead of a stack trace
+    excludes: ['**/test/**', '**/bpmn-to-code-cli/src/main/kotlin/io/miragon/bpmn/cli/BpmnToCodeCli.kt']
 
 style:
-  active: true
   # abstract without abstract members is intentional: Gradle task types and the runtime AbstractFlowNode base
-  UnnecessaryAbstractClass:
-    active: false
-  MaxLineLength:
-    active: false
-  NewLineAtEndOfFile:
-    active: false
-  MagicNumber:
-    active: false
-  ReturnCount:
-    active: true
-    max: 4
-  UnusedImports:
-    active: false
-  # false positives under type resolution: detekt 1.23 targets Kotlin 2.0, project uses 2.4; kotlinc warns instead
-  UnusedPrivateMember:
-    active: false
-  WildcardImport:
+  AbstractClassCanBeConcreteClass:
     active: false
   ForbiddenComment:
-    active: true
     comments:
       - reason: 'Unresolved issue'
         value: 'FIXME:'
       - reason: 'Do not ship'
         value: 'STOPSHIP:'
-
+  ForbiddenSuppress:
+    active: true
+    rules:
+      - 'CognitiveComplexMethod'
+      - 'CyclomaticComplexMethod'
+      - 'LargeClass'
+      - 'LongMethod'
+      - 'LongParameterList'
+      - 'NestedBlockDepth'
+      - 'TooManyFunctions'
+  MagicNumber:
+    active: false
+  # ktlint formats
+  MaxLineLength:
+    active: false
+  NewLineAtEndOfFile:
+    active: false
+  ReturnCount:
+    max: 4
+  # escaping is what the syntax classes and their tests are about
+  StringShouldBeRawString:
+    active: false
+  ThrowsCount:
+    # one throw per exception type Camunda's parser signals a broken file with
+    excludes: ['**/test/**', '**/adapter/outbound/engine/ExtractBpmnAdapter.kt']
+  # allowed for Ktor, which ktlint checks
+  WildcardImport:
+    active: false

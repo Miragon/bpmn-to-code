@@ -13,7 +13,7 @@ import org.camunda.bpm.model.xml.instance.ModelElementInstance
  */
 internal object CamundaXmlApi {
 
-    fun BaseElement.findExtensionElements(): List<ModelElementInstance> = this.extensionElements?.elementsQuery?.list() ?: emptyList()
+    fun BaseElement.findExtensionElements(): List<ModelElementInstance> = this.extensionElements?.elementsQuery?.list().orEmpty()
 
     fun BaseElement.findExtensionElementsWithType(type: String): List<ModelElementInstance> = this.findExtensionElements().filterByType(type)
 

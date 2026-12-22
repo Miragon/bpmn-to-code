@@ -21,7 +21,6 @@ import io.miragon.bpmn.domain.shared.VariableDirection
 /**
  * In-memory mirror of `shared/bpmn/c7/bike-leasing.bpmn`, so codegen tests don't depend on the extractor.
  */
-@Suppress("LongParameterList")
 fun testBikeLeasingModel(
     processId: String = "bikeLeasing",
     processName: String? = null,
@@ -67,7 +66,6 @@ fun testBikeLeasingModel(
 /**
  * In-memory mirror of `shared/bpmn/c7/cancel-bike-order.bpmn`.
  */
-@Suppress("LongParameterList")
 fun testCancelBikeOrderModel(
     processId: String = "cancelBikeOrder",
     processName: String? = null,
@@ -91,7 +89,6 @@ fun testCancelBikeOrderModel(
     detectedEngine = detectedEngine,
 )
 
-@Suppress("LongMethod")
 fun bikeLeasingFlowNodes(): List<FlowNodeDefinition> = listOf(
     FlowNodeDefinition.Event(
         id = "startEvent_leasingRequestReceived",

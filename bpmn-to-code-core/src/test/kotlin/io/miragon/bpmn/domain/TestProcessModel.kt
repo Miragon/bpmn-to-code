@@ -1,22 +1,14 @@
 package io.miragon.bpmn.domain
 
-import io.miragon.bpmn.domain.shared.CallActivityDefinition
-import io.miragon.bpmn.domain.shared.EventDefinitionInstance
-import io.miragon.bpmn.domain.shared.EventShape
 import io.miragon.bpmn.domain.shared.FlowNodeDefinition
-import io.miragon.bpmn.domain.shared.GatewayKind
-import io.miragon.bpmn.domain.shared.MessageReference
 import io.miragon.bpmn.domain.shared.OutputLanguage
 import io.miragon.bpmn.domain.shared.ProcessEngine
 import io.miragon.bpmn.domain.shared.RootElementDefinition
 import io.miragon.bpmn.domain.shared.RootElements
 import io.miragon.bpmn.domain.shared.SequenceFlowDefinition
-import io.miragon.bpmn.domain.shared.SubProcessKind
 import io.miragon.bpmn.domain.shared.TaskImplementation
 import io.miragon.bpmn.domain.shared.TaskKind
-import io.miragon.bpmn.domain.shared.TimerType
 import io.miragon.bpmn.domain.shared.VariableDefinition
-import io.miragon.bpmn.domain.shared.VariableDirection
 
 fun testProcessModel(
     processId: String = "order",

@@ -9,7 +9,6 @@ import io.miragon.bpmn.runtime.MessageName
 import io.miragon.bpmn.runtime.ProcessId
 import io.miragon.bpmn.runtime.TimerType
 import io.miragon.bpmn.runtime.VariableName
-import io.miragon.bpmn.runtime.path.example.BikeLeasingProcessApi
 import io.miragon.bpmn.runtime.path.example.BikeLeasingProcessApi.FlowNodes.SubProcessConcludeContract
 import io.miragon.bpmn.runtime.path.example.ProcessVariables
 import org.assertj.core.api.Assertions.assertThat

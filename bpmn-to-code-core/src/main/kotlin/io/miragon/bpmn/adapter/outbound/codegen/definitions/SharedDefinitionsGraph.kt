@@ -1,6 +1,5 @@
 package io.miragon.bpmn.adapter.outbound.codegen.definitions
 
-import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
 import io.miragon.bpmn.domain.SharedDefinitions
 import io.miragon.bpmn.domain.shared.VariableMapping
 

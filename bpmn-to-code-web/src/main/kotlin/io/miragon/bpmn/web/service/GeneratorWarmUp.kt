@@ -33,7 +33,7 @@ class GeneratorWarmUp(
         val examples = bundledExamples.map { (fileName, engine) -> Example(file = bundled(fileName), engine = engine) }
         logger.info { "Warming up the generator with ${examples.size} example models" }
         val duration = measureTime {
-            repeat(rounds) { examples.forEach { generate(it) } }
+            repeat(rounds) { examples.forEach { example -> generate(example) } }
         }
         logger.info { "Warmed up the generator in $duration" }
     }

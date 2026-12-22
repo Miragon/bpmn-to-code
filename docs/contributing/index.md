@@ -29,13 +29,13 @@ Optional: a JDK 25 for `./gradlew :bpmn-to-code-cli:cliArchive`, which links the
 | Gate | Command | Rule |
 |---|---|---|
 | ktlint | `./gradlew lintKotlin` | Formatting and imports, configured in `.editorconfig`. Lines target 120 characters; the hard line-length rule is off. |
-| detekt | `./gradlew detektMain detektTest` | Configured in `config/detekt/detekt.yml` with `maxIssues: 0`. Plain `detekt` runs without type resolution and can pass where CI fails. |
+| detekt | `./gradlew detektMain detektTest` | detekt 2 (alpha, the first line that reads Kotlin 2.4 and newer) on its default rules, changed in `config/detekt/detekt.yml`. A method stays within complexity 10, 40 lines, 7 parameters and 3 nested blocks. Plain `detekt` runs without type resolution and can pass where CI fails. |
 | Architecture | `./gradlew :bpmn-to-code-architecture-tests:test` | ArchUnit tests for the layers and outbound adapters of core, what other modules may use of it, naming per layer, and coding rules such as one top-level type per file. See [Architecture](./architecture#layers-of-core). |
 | Coverage | `./gradlew :<module>:test :<module>:jacocoTestCoverageVerification` | At least 75 % line coverage **per class**. CI verifies core, web, testing and runtime; each module's build file lists the classes it leaves out. |
 | Mutation testing | `./gradlew :<module>:pitest --no-configuration-cache` | [PIT](https://pitest.org/) mutation score of at least 80 for core, 90 for web, 95 for runtime and testing. |
 | BPMN lint | `npm --prefix tools run lint:bpmn` | bpmnlint over the shared models, see [`tools/README.md`](https://github.com/Miragon/bpmn-to-code/blob/main/tools/README.md). |
 
-There is no baseline and no suppression list for ktlint or detekt: fix the finding, or add a scoped exception to the config with a comment that says why. The exceptions that exist today: ktlint allows wildcard imports for Ktor, and both tools skip the checked-in generated example inside `bpmn-to-code-runtime`.
+There is no baseline for ktlint or detekt, and detekt rejects a `@Suppress` for a size or complexity limit: fix the finding, or add a scoped exception to the config with a comment that says why. `DetektConfigTest` checks that every rule set in the config still reports its planted violation. Besides the exceptions listed there, ktlint allows wildcard imports for Ktor, and both tools skip the checked-in generated example inside `bpmn-to-code-runtime`.
 
 ### What runs where
 

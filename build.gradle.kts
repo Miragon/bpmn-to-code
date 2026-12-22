@@ -1,5 +1,5 @@
+import dev.detekt.gradle.extensions.DetektExtension
 import info.solidsoft.gradle.pitest.PitestPluginExtension
-import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
 import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -27,7 +27,7 @@ allprojects {
 
 subprojects {
 
-    apply(plugin = "io.gitlab.arturbosch.detekt")
+    apply(plugin = "dev.detekt")
     apply(plugin = "io.github.usefulness.ktlint-gradle-plugin")
 
     configure<DetektExtension> {

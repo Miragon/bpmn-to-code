@@ -36,40 +36,23 @@ internal object EventDefinitionReader {
         messageName = message.name,
     )
 
-    @Suppress("CyclomaticComplexMethod")
     private fun EventDefinition.toInstance(): EventDefinitionInstance? = when (this) {
         is TimerEventDefinition -> toTimer()
 
-        is MessageEventDefinition -> EventDefinitionInstance.Message(
-            reference = message?.let { referenceOf(it) } ?: MessageReference(),
-        )
+        is MessageEventDefinition -> toMessage()
 
-        is SignalEventDefinition -> EventDefinitionInstance.Signal(
-            signalRef = signal?.let { it.id ?: it.name },
-            signalName = signal?.name,
-        )
+        is SignalEventDefinition -> toSignal()
 
-        is ErrorEventDefinition -> EventDefinitionInstance.Error(
-            errorRef = error?.let { it.id ?: it.name },
-            errorName = error?.name,
-            errorCode = error?.errorCode,
-        )
+        is ErrorEventDefinition -> toError()
 
-        is EscalationEventDefinition -> EventDefinitionInstance.Escalation(
-            escalationRef = escalation?.let { it.id ?: it.name },
-            escalationName = escalation?.name,
-            escalationCode = escalation?.escalationCode,
-        )
+        is EscalationEventDefinition -> toEscalation()
 
         is CompensateEventDefinition -> EventDefinitionInstance.Compensation(
             activityRef = activity?.id,
             waitForCompletion = isWaitForCompletion,
         )
 
-        is ConditionalEventDefinition -> EventDefinitionInstance.Conditional(
-            expression = condition?.textContent?.takeIf { it.isNotBlank() },
-            language = condition?.getAttributeValue(BPMN_ATTRIBUTE_LANGUAGE)?.takeIf { it.isNotBlank() },
-        )
+        is ConditionalEventDefinition -> toConditional()
 
         is LinkEventDefinition -> EventDefinitionInstance.Link(linkName = name)
 
@@ -77,6 +60,32 @@ internal object EventDefinitionReader {
 
         else -> null
     }
+
+    private fun MessageEventDefinition.toMessage(): EventDefinitionInstance.Message = EventDefinitionInstance.Message(
+        reference = message?.let { referenceOf(it) } ?: MessageReference(),
+    )
+
+    private fun SignalEventDefinition.toSignal(): EventDefinitionInstance.Signal = EventDefinitionInstance.Signal(
+        signalRef = signal?.let { it.id ?: it.name },
+        signalName = signal?.name,
+    )
+
+    private fun ErrorEventDefinition.toError(): EventDefinitionInstance.Error = EventDefinitionInstance.Error(
+        errorRef = error?.let { it.id ?: it.name },
+        errorName = error?.name,
+        errorCode = error?.errorCode,
+    )
+
+    private fun EscalationEventDefinition.toEscalation(): EventDefinitionInstance.Escalation = EventDefinitionInstance.Escalation(
+        escalationRef = escalation?.let { it.id ?: it.name },
+        escalationName = escalation?.name,
+        escalationCode = escalation?.escalationCode,
+    )
+
+    private fun ConditionalEventDefinition.toConditional(): EventDefinitionInstance.Conditional = EventDefinitionInstance.Conditional(
+        expression = condition?.textContent?.takeIf { it.isNotBlank() },
+        language = condition?.getAttributeValue(BPMN_ATTRIBUTE_LANGUAGE)?.takeIf { it.isNotBlank() },
+    )
 
     private fun TimerEventDefinition.toTimer(): EventDefinitionInstance.Timer = when {
         timeDate != null -> EventDefinitionInstance.Timer(TimerType.DATE, timeDate.textContent)

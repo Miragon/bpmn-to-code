@@ -33,7 +33,6 @@ import io.miragon.bpmn.domain.shared.VariableDefinition
  * [variantName] is what lets several files declare the same process id and still each get an API of their own.
  * See [ADR 004](../../../../../../../docs/contributing/adr/004-bpmn-aligned-domain-model.md).
  */
-@Suppress("TooManyFunctions")
 data class ProcessModel(
     val processId: String,
     val processName: String? = null,

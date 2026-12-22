@@ -28,7 +28,6 @@ import org.camunda.bpm.model.xml.instance.ModelElementInstance
  * attribute vocabulary and differ only in their XML namespace, so both engines use this reader with their
  * own [namespace].
  */
-@Suppress("TooManyFunctions")
 internal class CamundaDialect(override val namespace: String) : EngineDialect {
 
     /**
