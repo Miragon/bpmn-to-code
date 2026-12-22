@@ -24,7 +24,7 @@ The types and their KDoc are in [`domain/shared`](https://github.com/Miragon/bpm
 - Code that reads a node matches on the subtype instead of reading nullable fields. That is more ceremony for a simple traversal, which the flat view softens.
 - Tree and flat view are two shapes of the same data, and a reader has to know which one a consumer needs: a generated sub-process node points into its scope, validation and most of code generation use the flat view.
 - A new engine feature that nobody normalises still reaches custom validation rules through the raw extensions, without a model change.
-- The domain is the model that custom validation rules are written against ([record 1](001-product-surfaces-and-distribution.md)), so its shape is a compatibility concern ([record 11](011-compatibility-policy.md)).
+- The domain is the model that custom validation rules are written against ([record 1](001-product-surfaces-and-distribution.md)), so its shape is a compatibility concern ([record 10](010-compatibility-policy.md)).
 - Two known impurities remain. The definition types implement `VariableMapping`, which answers with the constant name the generated code will use, so a code-generation concern sits in the domain. And an event definition carries a copy of the name of the root element it references, next to the reference.
 
 ## Rejected alternatives

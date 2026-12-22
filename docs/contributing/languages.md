@@ -1,6 +1,6 @@
 # Languages and Ecosystems
 
-How one Kotlin core writes four languages and reaches the JVM, .NET and Node. The reasons are recorded in [ADR 007](./adr/007-output-languages) and [ADR 014](./adr/014-command-line-tool); modules and layers are on [Architecture](./architecture).
+How one Kotlin core writes four languages and reaches the JVM, .NET and Node. The reasons are recorded in [ADR 007](./adr/007-output-languages) and [ADR 012](./adr/012-command-line-tool); modules and layers are on [Architecture](./architecture).
 
 ![Gradle, Maven and the web app call core directly; the .NET tool, the npm package and the archive start the CLI, which calls core; core renders every language from one graph onto the runtime package of its ecosystem](./images/architecture-languages.svg)
 
@@ -57,7 +57,7 @@ packages/npm/                               bpmn-to-code-runtime (+ test/), bpmn
 | `publish-to-nuget.yml` | Packs the three NuGet packages, smoke-tests tool and MSBuild, pushes them only once the repository variable `PUBLISH_NUGET` is `true` |
 | `publish-to-npm.yml` | Stages both npm packages, smoke-tests them on three operating systems, publishes them only once `PUBLISH_NPM` is `true` |
 
-`release-please.yml` calls all of them; every artifact carries the one version of `gradle.properties` ([ADR 011](./adr/011-compatibility-policy)). Details in [Releasing](./releasing).
+`release-please.yml` calls all of them; every artifact carries the one version of `gradle.properties` ([ADR 010](./adr/010-compatibility-policy)). Details in [Releasing](./releasing).
 
 ## Adding a language
 

@@ -41,7 +41,7 @@ Read the source, then compare every place in scope that states the fact. Search 
 | Fact | Source of truth | What to compare |
 |---|---|---|
 | Process engines | `ProcessEngine` in core's `domain/shared` | names and count; CIB seven is documented as `CAMUNDA_7` |
-| Output languages | `OutputLanguage` in core's `domain/shared` | names; experimental markers only where ADR 011 lists the surface, and the word is "experimental", never "beta" |
+| Output languages | `OutputLanguage` in core's `domain/shared` | names; experimental markers only where ADR 010 lists the surface, and the word is "experimental", never "beta" |
 | Gradle tasks | `bpmn-to-code-gradle/src/main/kotlin` | task names, parameters, conventions, experimental markers, no lifecycle wiring, automatic runtime dependency |
 | Maven goals | `bpmn-to-code-maven/src/main/java` | goal names, parameters, `defaultValue`s, `defaultPhase` (snippets must bind a phase when it is `NONE`), manual runtime dependency |
 | .NET packages | `packages/nuget/*/*.csproj` (`PackageId`), `Miragon.BpmnToCode.MSBuild.targets` | package ids, `BpmnToCode*` properties and their defaults, the `BpmnToCodeValidate` target in `docs/getting-started/dotnet.md`, the setup skill's `resources/dotnet.md`, the package READMEs, the README and ADR 001 |

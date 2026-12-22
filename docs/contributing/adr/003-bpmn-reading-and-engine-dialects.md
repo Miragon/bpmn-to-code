@@ -28,7 +28,7 @@ The per-engine matrix is on the [Engines](/engines/) page, the modelling side in
 - The library lacks types for some BPMN 2.0 elements, `bpmn:adHocSubProcess` among them, so `SupplementedBpmnModel` builds a second Camunda model that adds them. It subclasses more of the library's `impl` classes, and building it rebinds their static fields to the new model. An architecture test keeps every read on `BpmnDocumentParser`, so no code reads through Camunda's `Bpmn` directly.
 - Because the two Camunda-style engines share a dialect, a feature added for one works for the other without code. If Operaton's vocabulary diverges, it needs a dialect of its own.
 - A model with `camunda:` attributes that should run on Operaton has to be generated with `CAMUNDA_7`.
-- `engine-mismatch` is an ordinary rule: it can be disabled in the validation task, and it is not part of the testing library's default set ([record 10](010-validation.md)).
+- `engine-mismatch` is an ordinary rule: it can be disabled in the validation task, and it is not part of the testing library's default set ([record 9](009-validation.md)).
 
 ## Rejected alternatives
 
