@@ -1,5 +1,6 @@
 package io.miragon.bpmn.adapter.outbound.codegen
 
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
 import io.miragon.bpmn.domain.ProcessApiNames
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test

@@ -1,6 +1,6 @@
 package io.miragon.bpmn.adapter.outbound.codegen.builder.jvm
 
-import io.miragon.bpmn.adapter.outbound.codegen.PackagePath
+import io.miragon.bpmn.adapter.outbound.codegen.builder.PackagePath
 
 /**
  * What tells generated Kotlin and Java apart: the templates under `templates/<templateDirectory>`, how names and

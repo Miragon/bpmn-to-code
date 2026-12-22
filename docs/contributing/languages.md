@@ -36,6 +36,7 @@ bpmn-to-code-core/src/main/
 │  ├─ flow/, definitions/            language-neutral graphs
 │  ├─ flownode/                      flow node model and mapper
 │  ├─ rendering/                     FreeMarker setup, the only code that knows FreeMarker
+│  ├─ builder/                       what every language implements
 │  └─ builder/{jvm,csharp,typescript}/   graph → template model, syntax, imports
 └─ resources/io/miragon/bpmn/codegen/templates/<language>/   FreeMarker templates
 bpmn-to-code-core/src/test/resources/api/   golden files per language

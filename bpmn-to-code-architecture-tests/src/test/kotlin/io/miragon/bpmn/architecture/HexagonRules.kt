@@ -1,9 +1,12 @@
 package io.miragon.bpmn.architecture
 
+import com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage
+import com.tngtech.archunit.core.domain.JavaClass.Predicates.simpleNameStartingWith
 import com.tngtech.archunit.lang.ArchRule
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 import com.tngtech.archunit.library.Architectures.layeredArchitecture
+import com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices
 import io.miragon.bpmn.architecture.Conditions.haveNoConstructorParameterFrom
 import io.miragon.bpmn.architecture.Conditions.implementExactlyOneInterfaceFrom
 import io.miragon.bpmn.architecture.Conditions.useAtMostOneInterfaceFrom
@@ -15,7 +18,9 @@ import io.miragon.bpmn.architecture.Packages.INBOUND_PORT
 import io.miragon.bpmn.architecture.Packages.OUTBOUND_ADAPTER
 import io.miragon.bpmn.architecture.Packages.OUTBOUND_PORT
 import io.miragon.bpmn.architecture.Packages.PORT
+import io.miragon.bpmn.architecture.Packages.ROOT
 import io.miragon.bpmn.architecture.Packages.SERVICE
+import io.miragon.bpmn.architecture.Packages.VALIDATION_RULES
 
 /**
  * The hexagon of core: who may use whom, and how services and plugins are wired without a DI framework.
@@ -91,6 +96,15 @@ object HexagonRules {
         .should().resideInAnyPackage("$INBOUND_ADAPTER..", "$OUTBOUND_ADAPTER..")
         .because("an adapter drives core or is driven by it: move the class to one of the two packages")
 
+    private val packagesAreFreeOfCycles: ArchRule = slices()
+        .matching("$ROOT.(**)")
+        .should().beFreeOfCycles()
+        .ignoreDependency(simpleNameStartingWith("BuiltInRules"), resideInAPackage("$VALIDATION_RULES.."))
+        .because(
+            "packages in a cycle can only be read and changed together: move the shared type to the package both build on. " +
+                "BuiltInRules lists the rules next to the interfaces they implement, and both packages are public API",
+        )
+
     val all: List<GuardedRule> = listOf(
         GuardedRule(rule = layers, modules = Modules.CORE, plantedViolation = "DomainUsingAnAdapter"),
         GuardedRule(rule = domainIsTechnologyNeutral, modules = Modules.CORE, plantedViolation = "DomainUsingATechnology"),
@@ -102,5 +116,6 @@ object HexagonRules {
         GuardedRule(rule = pluginsOfferOneUseCase, modules = Modules.CORE, plantedViolation = "PluginOfTwoUseCasesPlugin"),
         GuardedRule(rule = applicationHoldsServicesAndPorts, modules = Modules.CORE, plantedViolation = "MisplacedApplicationClass"),
         GuardedRule(rule = adaptersAreInboundOrOutbound, modules = Modules.CORE, plantedViolation = "MisplacedAdapterClass"),
+        GuardedRule(rule = packagesAreFreeOfCycles, modules = Modules.CORE, plantedViolation = "CycleStart"),
     )
 }

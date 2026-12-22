@@ -1,4 +1,4 @@
-package io.miragon.bpmn.adapter.outbound.codegen
+package io.miragon.bpmn.adapter.outbound.codegen.builder
 
 /**
  * Renders the Process API of one process in one output language.

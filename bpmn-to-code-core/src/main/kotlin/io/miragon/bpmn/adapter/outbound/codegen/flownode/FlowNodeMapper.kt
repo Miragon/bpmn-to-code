@@ -1,12 +1,12 @@
 package io.miragon.bpmn.adapter.outbound.codegen.flownode
 
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.ERRORS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.ESCALATIONS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.MESSAGES
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.PROCESS_VARIABLES
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.SERVICE_TASKS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.SIGNALS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.ERRORS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.ESCALATIONS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.MESSAGES
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.PROCESS_VARIABLES
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.SERVICE_TASKS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.SIGNALS
 import io.miragon.bpmn.adapter.outbound.codegen.flow.FlowGraph.FlowEdge
 import io.miragon.bpmn.adapter.outbound.codegen.flow.FlowGraph.FlowGraphNode
 import io.miragon.bpmn.adapter.outbound.codegen.flow.FlowGraph.MappingFacet

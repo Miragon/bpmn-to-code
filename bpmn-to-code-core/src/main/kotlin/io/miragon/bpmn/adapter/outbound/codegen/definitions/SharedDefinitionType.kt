@@ -1,4 +1,4 @@
-package io.miragon.bpmn.adapter.outbound.codegen
+package io.miragon.bpmn.adapter.outbound.codegen.definitions
 
 /**
  * The types of the shared definition files, generated once per run next to the Process APIs. `FlowNodes` nodes

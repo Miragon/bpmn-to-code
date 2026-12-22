@@ -1,6 +1,6 @@
 package io.miragon.bpmn.adapter.outbound.codegen.builder.jvm
 
-import io.miragon.bpmn.adapter.outbound.codegen.SourceCode
+import io.miragon.bpmn.adapter.outbound.codegen.builder.SourceCode
 import io.miragon.bpmn.adapter.outbound.codegen.rendering.TemplateRenderer
 
 /**

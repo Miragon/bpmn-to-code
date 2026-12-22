@@ -1,19 +1,19 @@
 package io.miragon.bpmn.adapter.outbound.codegen.builder.typescript
 
-import io.miragon.bpmn.adapter.outbound.codegen.PackagePath
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.ERRORS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.ESCALATIONS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.MESSAGES
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.PROCESS_VARIABLES
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.SERVICE_TASKS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.SIGNALS
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionType.Shape
-import io.miragon.bpmn.adapter.outbound.codegen.SharedDefinitionsBuilder
-import io.miragon.bpmn.adapter.outbound.codegen.SourceCode
+import io.miragon.bpmn.adapter.outbound.codegen.builder.PackagePath
+import io.miragon.bpmn.adapter.outbound.codegen.builder.SharedDefinitionsBuilder
+import io.miragon.bpmn.adapter.outbound.codegen.builder.SourceCode
 import io.miragon.bpmn.adapter.outbound.codegen.builder.typescript.TypeScriptSharedDefinitionsModel.Constant
 import io.miragon.bpmn.adapter.outbound.codegen.builder.typescript.TypeScriptSyntax.identifier
 import io.miragon.bpmn.adapter.outbound.codegen.builder.typescript.TypeScriptSyntax.stringLiteral
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.ERRORS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.ESCALATIONS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.MESSAGES
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.PROCESS_VARIABLES
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.SERVICE_TASKS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.SIGNALS
+import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionType.Shape
 import io.miragon.bpmn.adapter.outbound.codegen.definitions.SharedDefinitionsGraph
 
 /**
