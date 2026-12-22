@@ -1,0 +1,44 @@
+name: Changed Guardrails
+
+# Points a reviewer to every changed file that decides what the build rejects. It never fails.
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  annotate:
+    name: Point out changed guardrails
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Annotate every changed guardrail file
+        run: |
+          CHANGED=$(git diff --name-only HEAD^1 HEAD -- \
+            'config/' \
+            '.editorconfig' \
+            'lefthook.yml' \
+            'bpmn-to-code-architecture-tests/' \
+            'tools/.bpmnlintrc*' \
+            '.claude/settings.json' \
+            '.github/workflows/build-*.yml' \
+            '.github/workflows/changed-guardrails.yml' \
+            '.github/workflows/lint-bpmn-models.yml' \
+            '.github/workflows/mutation-testing.yml')
+          if [ -z "$CHANGED" ]; then exit 0; fi
+          echo "### Changed guardrails" >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r file; do
+            echo "::warning file=${file},title=Guardrail changed::${file} is a guardrail. Say in the pull request why it changes."
+            echo "- \`${file}\`" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$CHANGED"

@@ -52,6 +52,8 @@ There is no baseline and no suppression list for ktlint or detekt: fix the findi
 
 The hook only runs when the push contains `.kt` or `.kts` files, and the Gradle jobs in CI only run when a module or the build setup changed. The hook does **not** run the tests: its coverage step checks whatever test results are already in `build/`, so run the tests yourself before pushing. `git push --no-verify` skips the hook; CI still enforces everything.
 
+`Changed Guardrails` marks every changed file that decides what the build rejects, such as the detekt config or an architecture test. It never fails; say in the pull request why the guardrail changes. Claude Code asks before it edits one of these files (`.claude/settings.json`).
+
 PIT is too slow for a pull request. It runs every night and on demand (`gh workflow run mutation-testing.yml`) and fails when a module drops below its threshold.
 
 ## Tests
