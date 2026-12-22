@@ -8,26 +8,32 @@ repositories {
     mavenCentral()
 }
 
-// Internal-only module: it holds the project-wide architecture guardrails (hexagonal layering,
-// module import boundaries) enforced with Konsist. It is not published and depends on no other
-// module — Konsist reads the project's source files directly from disk via scopeFromProject().
+val violations: SourceSet = sourceSets.create("violations")
+
+// Internal-only module: it holds the project-wide architecture guardrails, checked with ArchUnit on the compiled
+// classes of every other module. It is not published and has no module on its classpath: the plugin and testing jars
+// each carry a copy of core, so the classes are read from the build folders, one module at a time.
 dependencies {
     testImplementation(libs.bundles.testing)
-    testImplementation(libs.konsist)
-    testImplementation(kotlin("compiler-embeddable"))
+    testImplementation(libs.archunit)
+    testImplementation(libs.kotlinMetadata)
     testRuntimeOnly(libs.junitPlatformLauncher)
+
+    "violationsImplementation"(libs.bpmnmodel)
+    "violationsImplementation"(libs.freemarker)
+    "violationsImplementation"(libs.junit)
 }
+
+val analysedModules = rootProject.subprojects.filter { it != project }
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
 
-    // Konsist reads the other modules' sources from disk, which Gradle cannot see. Without declaring
-    // them the task stays UP-TO-DATE after any change outside this module, so a violation only surfaces
-    // on a clean CI checkout.
-    inputs.files(
-        fileTree(rootDir) {
-            include("bpmn-to-code-*/src/**/*.kt")
-            exclude("bpmn-to-code-architecture-tests/**")
-        },
-    ).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("projectSources")
+    dependsOn(violations.classesTaskName)
+    dependsOn(analysedModules.map { "${it.path}:testClasses" })
+    inputs.files(analysedModules.map { fileTree(it.projectDir.resolve("build/classes")) })
+        .withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("analysedClasses")
+    inputs.files(violations.output.classesDirs)
+        .withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("violations")
+    systemProperty("repository.root", rootDir.absolutePath)
 }

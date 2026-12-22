@@ -15,7 +15,7 @@ logback = "1.6.8"
 shadow = "9.6.1"
 slf4j = "2.0.20"
 kotlinLogging = "8.0.7"
-konsist = "0.18.1"
+archunit = "1.5.1"
 dokka = "2.3.0"
 detekt = "1.23.8"
 ktlintPlugin = "0.14.0"
@@ -53,7 +53,8 @@ cliktCore = { module = "com.github.ajalt.clikt:clikt-core", version.ref = "clikt
 slf4jSimple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 
 # Testing dependencies
-konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
+kotlinMetadata = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jUnit" }
 assertj = { module = "org.assertj:assertj-core", version.ref = "assertJ" }
 junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatformLauncher" }

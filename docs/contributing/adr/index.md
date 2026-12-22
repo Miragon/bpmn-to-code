@@ -7,7 +7,7 @@ Change a record in the same pull request that changes what it describes. Write a
 Every record has the same sections: Context, Decision, Consequences, Rejected alternatives.
 
 1. [Product surfaces, distribution and uniform entry points](001-product-surfaces-and-distribution.md): what is published, why core is not, and why every entry point behaves the same.
-2. [Hexagonal core with a plugin facade](002-hexagonal-core.md): layers, wiring without a DI framework, and the rules Konsist enforces.
+2. [Hexagonal core with a plugin facade](002-hexagonal-core.md): layers, wiring without a DI framework, and the rules ArchUnit enforces.
 3. [BPMN reading stack, engine dialects and variable extraction](003-bpmn-reading-and-engine-dialects.md): one parser for all engines, a dialect per namespace, explicit and directional variables.
 4. [BPMN-aligned domain model](004-bpmn-aligned-domain-model.md): a sealed flow-node hierarchy with structural containment.
 5. [One API per file, deterministic whole-run generation, generated-file ownership](005-one-api-per-file-deterministic-generation.md): naming by `variantName`, byte-identical output, and which files the generator may delete.

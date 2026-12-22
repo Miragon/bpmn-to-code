@@ -30,7 +30,7 @@ Optional: a JDK 25 for `./gradlew :bpmn-to-code-cli:cliArchive`, which links the
 |---|---|---|
 | ktlint | `./gradlew lintKotlin` | Formatting and imports, configured in `.editorconfig`. Lines target 120 characters; the hard line-length rule is off. |
 | detekt | `./gradlew detektMain detektTest` | Configured in `config/detekt/detekt.yml` with `maxIssues: 0`. Plain `detekt` runs without type resolution and can pass where CI fails. |
-| Architecture | `./gradlew :bpmn-to-code-architecture-tests:test` | Konsist tests for the layers of core, the imports allowed to the other modules, naming per layer, and one top-level type per file. See [Architecture](./architecture#layers-of-core). |
+| Architecture | `./gradlew :bpmn-to-code-architecture-tests:test` | ArchUnit tests for the layers and outbound adapters of core, what other modules may use of it, naming per layer, and coding rules such as one top-level type per file. See [Architecture](./architecture#layers-of-core). |
 | Coverage | `./gradlew :<module>:test :<module>:jacocoTestCoverageVerification` | At least 75 % line coverage **per class**. CI verifies core, web, testing and runtime; each module's build file lists the classes it leaves out. |
 | Mutation testing | `./gradlew :<module>:pitest --no-configuration-cache` | [PIT](https://pitest.org/) mutation score of at least 80 for core, 90 for web, 95 for runtime and testing. |
 | BPMN lint | `npm --prefix tools run lint:bpmn` | bpmnlint over the shared models, see [`tools/README.md`](https://github.com/Miragon/bpmn-to-code/blob/main/tools/README.md). |

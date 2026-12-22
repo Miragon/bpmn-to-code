@@ -15,7 +15,7 @@ Gradle modules (`settings.gradle.kts`):
 | `bpmn-to-code-testing` | `BpmnValidator`, the test library for validation rules | Maven Central |
 | `bpmn-to-code-web` | Ktor server with a static frontend | Docker Hub (`miragon/bpmn-to-code-web`) |
 | `bpmn-to-code-cli` | Command-line tool `bpmn-to-code` with the commands `generate-api` and `validate`; `./gradlew :bpmn-to-code-cli:cliArchive` packs it with a jlink runtime for the current platform | GitHub release assets, one zip per platform, and Homebrew `miragon/tap/bpmn-to-code` (experimental) |
-| `bpmn-to-code-architecture-tests` | Konsist tests that enforce the rules on this page | Not published |
+| `bpmn-to-code-architecture-tests` | ArchUnit tests that enforce the rules on this page | Not published |
 | `bpmn-to-code-benchmark` | Hand-run JMH comparison with a released version, see [Benchmarking](./benchmark) | Not published |
 
 Outside the Gradle build:
@@ -35,7 +35,7 @@ All published artifacts share one version, `projectVersion` in `gradle.propertie
 
 ## Layers of core
 
-Core is a hexagon under `io.miragon.bpmn`. `HexagonalArchitectureTest` allows exactly these dependencies:
+Core is a hexagon under `io.miragon.bpmn`. `HexagonRules` allows exactly these dependencies:
 
 | Package | Holds | May depend on |
 |---|---|---|
@@ -52,8 +52,16 @@ There is no dependency-injection framework, hence these further rules:
 - A service implements exactly one inbound port and does not call another service. That is why the filesystem and the in-memory variant of a use case are two services; both hand the models to `BpmnValidationService` and the whole run to one port call, so they differ only in reading and writing.
 - All ports are interfaces.
 
-The other modules see core only through `domain` and `adapter.inbound`. `ExternalModuleImportTest` enforces that for the Gradle plugin, the Maven plugin, the web app and the command-line tool. `domain` is also what users compile custom validation rules against, so changes there are public API changes ([ADR 011](./adr/011-compatibility-policy)).
+The other modules see core only through `domain` and `adapter.inbound`. `ModuleRules` enforces that for the Gradle plugin, the Maven plugin, the web app, the command-line tool and the testing library. `domain` is also what users compile custom validation rules against, so changes there are public API changes ([ADR 011](./adr/011-compatibility-policy)).
 
-`CodingGuidelinesTest` adds two rules for every module: a file declares at most one top-level type, and a file that declares a type declares nothing else at top level.
+Inside `adapter.outbound` each technology stays in one place (`TechnologyRules`):
+
+- BPMN reading, code generation and the file system do not know each other, and neither do the output languages.
+- Camunda's model types stay in `engine`, FreeMarker in `codegen.rendering`, `java.nio.file.Files` in `filesystem`.
+- Every top-level declaration is `internal`.
+
+`CodingRules` holds what applies to every module: a file declares one top-level type and nothing else beside it, tests are not disabled, only the command-line tool writes to the console, and every validation rule has a test of its name.
+
+A rule lives in one of these objects as a `GuardedRule`: the ArchUnit rule, the modules it holds for, and a class under `src/violations` that breaks it. `ArchitectureTest` checks both, so a rule that no longer matches anything, for example after a package was renamed, fails instead of passing silently. A new rule therefore comes with its violation.
 
 Why it looks like this: [ADR 002](./adr/002-hexagonal-core).
