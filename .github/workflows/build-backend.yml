@@ -36,9 +36,13 @@ jobs:
             'bpmn-to-code-web/' \
             'bpmn-to-code-cli/' \
             'bpmn-to-code-architecture-tests/' \
+            'bpmn-to-code-benchmark/' \
+            'shared/bpmn/' \
+            'config/' \
+            '.editorconfig' \
             'build.gradle.kts' \
             'settings.gradle.kts' \
-            'gradle/libs.versions.toml' \
+            'gradle/' \
             '.github/workflows/build-backend.yml')
           if [ -n "$CHANGED" ]; then
             echo "backend=true" >> "$GITHUB_OUTPUT"
