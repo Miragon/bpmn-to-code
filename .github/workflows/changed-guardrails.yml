@@ -30,6 +30,7 @@ jobs:
             '.editorconfig' \
             'lefthook.yml' \
             'bpmn-to-code-architecture-tests/' \
+            'bpmn-to-code-*/api/*' \
             'tools/.bpmnlintrc*' \
             '.claude/settings.json' \
             '.github/workflows/build-*.yml' \

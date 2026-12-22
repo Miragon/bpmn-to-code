@@ -1,0 +1,1468 @@
+public final class io/miragon/bpmn/domain/BpmnFileResult {
+	public static final field Companion Lio/miragon/bpmn/domain/BpmnFileResult$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/BpmnFileResult;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/BpmnFileResult;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/BpmnFileResult;
+	public final fun describe ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProcessId ()Ljava/lang/String;
+	public final fun getSourceFile ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/BpmnFileResult$Companion {
+	public final fun summaryOf (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/BpmnReadException : io/miragon/bpmn/domain/RejectedModelException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/miragon/bpmn/domain/BpmnResource {
+	public fun <init> (Ljava/lang/String;[B)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()[B
+	public final fun copy (Ljava/lang/String;[B)Lio/miragon/bpmn/domain/BpmnResource;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/BpmnResource;Ljava/lang/String;[BILjava/lang/Object;)Lio/miragon/bpmn/domain/BpmnResource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()[B
+	public final fun getFileName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/GeneratedApiFile {
+	public static final field Companion Lio/miragon/bpmn/domain/GeneratedApiFile$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;)Lio/miragon/bpmn/domain/GeneratedApiFile;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/GeneratedApiFile;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/GeneratedApiFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getLanguage ()Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public final fun getPackagePath ()Ljava/lang/String;
+	public final fun getProcessId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/GeneratedApiFile$Companion {
+	public final fun packageDirectoryOf (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/NamedEventUsage {
+	public fun <init> (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventDirection;)V
+	public final fun component1 ()Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/miragon/bpmn/domain/shared/EventDirection;
+	public final fun copy (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventDirection;)Lio/miragon/bpmn/domain/NamedEventUsage;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/NamedEventUsage;Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventDirection;ILjava/lang/Object;)Lio/miragon/bpmn/domain/NamedEventUsage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lio/miragon/bpmn/domain/shared/EventDirection;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNode ()Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/ProcessApiNames {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/ProcessApiNames;
+	public final fun apiTypeName (Lio/miragon/bpmn/domain/ProcessModel;)Ljava/lang/String;
+	public final fun elementName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getHOLDER_NAMES ()Ljava/util/Set;
+	public final fun getRESERVED_ACCESSOR_NAMES ()Ljava/util/Set;
+	public final fun getRESERVED_TYPE_NAMES ()Ljava/util/Set;
+	public final fun isReserved (Ljava/lang/String;)Z
+}
+
+public final class io/miragon/bpmn/domain/ProcessApiNamingException : io/miragon/bpmn/domain/RejectedModelException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class io/miragon/bpmn/domain/ProcessApiRequest {
+	public fun <init> (Ljava/util/List;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/ProcessEngine;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun copy (Ljava/util/List;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/ProcessEngine;)Lio/miragon/bpmn/domain/ProcessApiRequest;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/ProcessApiRequest;Ljava/util/List;Lio/miragon/bpmn/domain/shared/OutputLanguage;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/ProcessEngine;ILjava/lang/Object;)Lio/miragon/bpmn/domain/ProcessApiRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEngine ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun getModels ()Ljava/util/List;
+	public final fun getOutputLanguage ()Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public final fun getPackagePath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/ProcessModel {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/RootElements;ZLio/miragon/bpmn/domain/shared/ProcessEngine;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/RootElements;ZLio/miragon/bpmn/domain/shared/ProcessEngine;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lio/miragon/bpmn/domain/shared/RootElements;
+	public final fun component6 ()Z
+	public final fun component7 ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/RootElements;ZLio/miragon/bpmn/domain/shared/ProcessEngine;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lio/miragon/bpmn/domain/ProcessModel;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/ProcessModel;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/RootElements;ZLio/miragon/bpmn/domain/shared/ProcessEngine;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/ProcessModel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun errorUsages ()Ljava/util/List;
+	public final fun getAllFlowNodes ()Ljava/util/List;
+	public final fun getApiName ()Ljava/lang/String;
+	public final fun getCallActivities ()Ljava/util/List;
+	public final fun getDefinitions ()Lio/miragon/bpmn/domain/shared/RootElements;
+	public final fun getDetectedEngine ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getFlowNodes ()Ljava/util/List;
+	public final fun getGraph ()Lio/miragon/bpmn/domain/shared/ProcessGraph;
+	public final fun getHistoryTimeToLive ()Ljava/lang/String;
+	public final fun getProcessId ()Ljava/lang/String;
+	public final fun getProcessName ()Ljava/lang/String;
+	public final fun getSequenceFlows ()Ljava/util/List;
+	public final fun getServiceTasks ()Ljava/util/List;
+	public final fun getTimers ()Ljava/util/List;
+	public final fun getVariables ()Ljava/util/List;
+	public final fun getVariantName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isExecutable ()Z
+	public final fun messageUsages ()Ljava/util/List;
+	public final fun normalized ()Lio/miragon/bpmn/domain/ProcessModel;
+	public final fun referencedDefinitionIds ()Ljava/util/Set;
+	public final fun signalUsages ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/miragon/bpmn/domain/RejectedModelException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/miragon/bpmn/domain/SharedDefinitions {
+	public static final field Companion Lio/miragon/bpmn/domain/SharedDefinitions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lio/miragon/bpmn/domain/SharedDefinitions;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/SharedDefinitions;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/SharedDefinitions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getEscalations ()Ljava/util/List;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getProcessVariables ()Ljava/util/List;
+	public final fun getServiceTasks ()Ljava/util/List;
+	public final fun getSignals ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/SharedDefinitions$Companion {
+	public final fun from (Ljava/util/List;)Lio/miragon/bpmn/domain/SharedDefinitions;
+}
+
+public final class io/miragon/bpmn/domain/SourcedProcessModel {
+	public static final field Companion Lio/miragon/bpmn/domain/SourcedProcessModel$Companion;
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/ProcessModel;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/miragon/bpmn/domain/ProcessModel;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/ProcessModel;)Lio/miragon/bpmn/domain/SourcedProcessModel;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/SourcedProcessModel;Ljava/lang/String;Lio/miragon/bpmn/domain/ProcessModel;ILjava/lang/Object;)Lio/miragon/bpmn/domain/SourcedProcessModel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getModel ()Lio/miragon/bpmn/domain/ProcessModel;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/SourcedProcessModel$Companion {
+	public final fun executableOnly (Ljava/util/List;)Ljava/util/List;
+	public final fun requireDistinctApiNames (Ljava/util/List;)V
+}
+
+public final class io/miragon/bpmn/domain/service/BpmnValidationService {
+	public fun <init> ()V
+	public fun <init> (Lio/miragon/bpmn/domain/validation/model/ValidationConfig;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/miragon/bpmn/domain/validation/model/ValidationConfig;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun processApiSources (Ljava/util/List;Lio/miragon/bpmn/domain/shared/ProcessEngine;)Ljava/util/List;
+	public final fun validate (Ljava/util/List;Lio/miragon/bpmn/domain/shared/ProcessEngine;)Lio/miragon/bpmn/domain/validation/ValidationResult;
+}
+
+public final class io/miragon/bpmn/domain/shared/CallActivityDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;)Lio/miragon/bpmn/domain/shared/CallActivityDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/CallActivityDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/CallActivityDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCalledElement ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputMappings ()Ljava/util/List;
+	public final fun getMappings ()Ljava/util/List;
+	public final fun getOutputMappings ()Ljava/util/List;
+	public final fun getPropagateAllInputVariables ()Ljava/lang/Boolean;
+	public final fun getPropagateAllOutputVariables ()Ljava/lang/Boolean;
+	public final fun hasCalledElement ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/CallActivityDefinition$Mapping {
+	public fun <init> (Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/CallActivityDefinition$Mapping;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/CallActivityDefinition$Mapping;Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/CallActivityDefinition$Mapping;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getSourceExpression ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EngineExtension {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun containsElement (Ljava/lang/String;)Z
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EngineExtension;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EngineExtension;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EngineExtension;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public abstract fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Compensation : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Boolean;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Compensation;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Compensation;Ljava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Compensation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivityRef ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public final fun getWaitForCompletion ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Conditional : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Conditional;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Conditional;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Conditional;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Error : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Error;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Error;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getErrorName ()Ljava/lang/String;
+	public final fun getErrorRef ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Escalation : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Escalation;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Escalation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Escalation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEscalationCode ()Ljava/lang/String;
+	public final fun getEscalationName ()Ljava/lang/String;
+	public final fun getEscalationRef ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Link : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Link;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Link;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Link;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLinkName ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Message : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> (Lio/miragon/bpmn/domain/shared/MessageReference;)V
+	public final fun component1 ()Lio/miragon/bpmn/domain/shared/MessageReference;
+	public final fun copy (Lio/miragon/bpmn/domain/shared/MessageReference;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Message;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Message;Lio/miragon/bpmn/domain/shared/MessageReference;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Message;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReference ()Lio/miragon/bpmn/domain/shared/MessageReference;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Signal : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Signal;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Signal;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Signal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSignalName ()Ljava/lang/String;
+	public final fun getSignalRef ()Ljava/lang/String;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Terminate : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Terminate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Timer : io/miragon/bpmn/domain/shared/EventDefinitionInstance {
+	public fun <init> ()V
+	public fun <init> (Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/miragon/bpmn/domain/shared/TimerType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Timer;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Timer;Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Timer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public final fun getTimerType ()Lio/miragon/bpmn/domain/shared/TimerType;
+	public fun getType ()Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDefinitionInstance$Type : java/lang/Enum {
+	public static final field COMPENSATION Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field CONDITIONAL Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field ERROR Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field ESCALATION Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field LINK Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field MESSAGE Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field SIGNAL Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field TERMINATE Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static final field TIMER Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/EventDefinitionInstance$Type;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventDirection : java/lang/Enum {
+	public static final field CATCH Lio/miragon/bpmn/domain/shared/EventDirection;
+	public static final field THROW Lio/miragon/bpmn/domain/shared/EventDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventDirection;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/EventDirection;
+}
+
+public final class io/miragon/bpmn/domain/shared/EventShape : java/lang/Enum {
+	public static final field BOUNDARY_EVENT Lio/miragon/bpmn/domain/shared/EventShape;
+	public static final field END_EVENT Lio/miragon/bpmn/domain/shared/EventShape;
+	public static final field INTERMEDIATE_CATCH_EVENT Lio/miragon/bpmn/domain/shared/EventShape;
+	public static final field INTERMEDIATE_THROW_EVENT Lio/miragon/bpmn/domain/shared/EventShape;
+	public static final field START_EVENT Lio/miragon/bpmn/domain/shared/EventShape;
+	public final fun getDirection ()Lio/miragon/bpmn/domain/shared/EventDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/EventShape;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/EventShape;
+}
+
+public final class io/miragon/bpmn/domain/shared/Feel {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/shared/Feel;
+	public final fun isExpression (Ljava/lang/String;)Z
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/FlowNodeDefinition {
+	public abstract fun getDisplayName ()Ljava/lang/String;
+	public abstract fun getEngineAttributes ()Ljava/util/Map;
+	public abstract fun getExtensions ()Ljava/util/List;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getIncoming ()Ljava/util/List;
+	public abstract fun getOutgoing ()Ljava/util/List;
+	public abstract fun getVariables ()Ljava/util/List;
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity : io/miragon/bpmn/domain/shared/FlowNodeDefinition {
+	public abstract fun getBoundaryEventRefs ()Ljava/util/List;
+	public abstract fun getDefaultFlow ()Ljava/lang/String;
+	public abstract fun getIoMapping ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public abstract fun getMultiInstance ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public abstract fun isForCompensation ()Z
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$CallActivity : io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/CallActivityDefinition;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/CallActivityDefinition;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Ljava/util/List;
+	public final fun component13 ()Ljava/util/Map;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/CallActivityDefinition;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public final fun component7 ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/CallActivityDefinition;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$CallActivity;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$CallActivity;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/CallActivityDefinition;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$CallActivity;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBoundaryEventRefs ()Ljava/util/List;
+	public fun getDefaultFlow ()Ljava/lang/String;
+	public final fun getDefinition ()Lio/miragon/bpmn/domain/shared/CallActivityDefinition;
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public fun getExtensions ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public fun getIncoming ()Ljava/util/List;
+	public fun getIoMapping ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public fun getMultiInstance ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public fun getOutgoing ()Ljava/util/List;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun isForCompensation ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$SubProcess : io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/SubProcessKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/SubProcessKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/util/List;
+	public final fun component15 ()Ljava/util/Map;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public final fun component9 ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/SubProcessKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$SubProcess;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$SubProcess;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/SubProcessKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$SubProcess;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBoundaryEventRefs ()Ljava/util/List;
+	public fun getDefaultFlow ()Ljava/lang/String;
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public fun getExtensions ()Ljava/util/List;
+	public final fun getFlowNodes ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public fun getIncoming ()Ljava/util/List;
+	public fun getIoMapping ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun getKind ()Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public fun getMultiInstance ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public fun getOutgoing ()Ljava/util/List;
+	public final fun getSequenceFlows ()Ljava/util/List;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun isForCompensation ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$Task : io/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/MessageReference;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/MessageReference;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/util/List;
+	public final fun component15 ()Ljava/util/Map;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/TaskKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public final fun component7 ()Lio/miragon/bpmn/domain/shared/MessageReference;
+	public final fun component8 ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public final fun component9 ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/MessageReference;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$Task;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$Task;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/MessageReference;Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Activity$Task;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBoundaryEventRefs ()Ljava/util/List;
+	public fun getDefaultFlow ()Ljava/lang/String;
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public fun getExtensions ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public final fun getImplementation ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public fun getIncoming ()Ljava/util/List;
+	public fun getIoMapping ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun getKind ()Lio/miragon/bpmn/domain/shared/TaskKind;
+	public final fun getMessage ()Lio/miragon/bpmn/domain/shared/MessageReference;
+	public fun getMultiInstance ()Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public fun getOutgoing ()Ljava/util/List;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun isForCompensation ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Event : io/miragon/bpmn/domain/shared/FlowNodeDefinition {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventShape;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventShape;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public final fun component11 ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public final fun component12 ()Ljava/util/List;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/util/Map;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/EventShape;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventShape;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Event;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Event;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/EventShape;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Event;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttachedToRef ()Ljava/lang/String;
+	public final fun getCompensationHandlerRef ()Ljava/lang/String;
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public final fun getEventDefinitions ()Ljava/util/List;
+	public fun getExtensions ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public final fun getImplementation ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public fun getIncoming ()Ljava/util/List;
+	public final fun getInterrupting ()Ljava/lang/Boolean;
+	public final fun getIoMapping ()Lio/miragon/bpmn/domain/shared/IoMapping;
+	public fun getOutgoing ()Ljava/util/List;
+	public final fun getShape ()Lio/miragon/bpmn/domain/shared/EventShape;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun throwsCompensation ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Gateway : io/miragon/bpmn/domain/shared/FlowNodeDefinition {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/GatewayKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/GatewayKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/GatewayKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Gateway;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Gateway;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/GatewayKind;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Gateway;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultFlow ()Ljava/lang/String;
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public fun getExtensions ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public fun getIncoming ()Ljava/util/List;
+	public final fun getKind ()Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public fun getOutgoing ()Ljava/util/List;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowNodeDefinition$Unknown : io/miragon/bpmn/domain/shared/FlowNodeDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Unknown;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Unknown;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowNodeDefinition$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDisplayName ()Ljava/lang/String;
+	public fun getEngineAttributes ()Ljava/util/Map;
+	public fun getExtensions ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public fun getIncoming ()Ljava/util/List;
+	public fun getOutgoing ()Ljava/util/List;
+	public fun getVariables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/FlowScope {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lio/miragon/bpmn/domain/shared/FlowScope;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/FlowScope;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/FlowScope;
+	public final fun deduplicated ()Lio/miragon/bpmn/domain/shared/FlowScope;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFlowNodes ()Ljava/util/List;
+	public final fun getSequenceFlows ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun sorted ()Lio/miragon/bpmn/domain/shared/FlowScope;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/GatewayKind : java/lang/Enum {
+	public static final field COMPLEX Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static final field EVENT_BASED Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static final field EXCLUSIVE Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static final field INCLUSIVE Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static final field PARALLEL Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/GatewayKind;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/GatewayKind;
+}
+
+public final class io/miragon/bpmn/domain/shared/IoMapping {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lio/miragon/bpmn/domain/shared/IoMapping;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/IoMapping;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/IoMapping;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInputs ()Ljava/util/List;
+	public final fun getOutputs ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun toVariables ()Ljava/util/List;
+}
+
+public final class io/miragon/bpmn/domain/shared/IoMapping$Parameter {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/IoMapping$Parameter;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/IoMapping$Parameter;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/IoMapping$Parameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/MessageReference {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/MessageReference;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/MessageReference;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/MessageReference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessageName ()Ljava/lang/String;
+	public final fun getMessageRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/MultiInstanceDefinition {
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/MultiInstanceDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCardinality ()Ljava/lang/String;
+	public final fun getCompletionCondition ()Ljava/lang/String;
+	public final fun getInputCollection ()Ljava/lang/String;
+	public final fun getInputElement ()Ljava/lang/String;
+	public final fun getOutputCollection ()Ljava/lang/String;
+	public final fun getOutputElement ()Ljava/lang/String;
+	public final fun getSequential ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/OutputLanguage : java/lang/Enum {
+	public static final field CSHARP Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public static final field JAVA Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public static final field KOTLIN Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public static final field TYPESCRIPT Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/OutputLanguage;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/OutputLanguage;
+}
+
+public final class io/miragon/bpmn/domain/shared/ProcessEngine : java/lang/Enum {
+	public static final field CAMUNDA_7 Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public static final field OPERATON Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public static final field ZEEBE Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/ProcessEngine;
+}
+
+public final class io/miragon/bpmn/domain/shared/ProcessGraph {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun attachedElementsOf (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;)Ljava/util/List;
+	public final fun compensationHandlerOf (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;)Ljava/lang/String;
+	public final fun followingElementsOf (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;)Ljava/util/List;
+	public final fun getAllFlowNodes ()Ljava/util/List;
+	public final fun getAllSequenceFlows ()Ljava/util/List;
+	public final fun outgoingFlowsOf (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;)Ljava/util/List;
+	public final fun parentIdOf (Ljava/lang/String;)Ljava/lang/String;
+	public final fun previousElementsOf (Lio/miragon/bpmn/domain/shared/FlowNodeDefinition;)Ljava/util/List;
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/RootElementDefinition {
+	public abstract fun getId ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/RootElementDefinition$Error : io/miragon/bpmn/domain/shared/RootElementDefinition, io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Error;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/RootElementDefinition$Error;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Lkotlin/Pair;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/RootElementDefinition$Escalation : io/miragon/bpmn/domain/shared/RootElementDefinition, io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Escalation;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/RootElementDefinition$Escalation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Escalation;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Lkotlin/Pair;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/RootElementDefinition$Message : io/miragon/bpmn/domain/shared/RootElementDefinition, io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Message;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/RootElementDefinition$Message;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Message;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCorrelationKey ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/RootElementDefinition$Signal : io/miragon/bpmn/domain/shared/RootElementDefinition, io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Signal;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/RootElementDefinition$Signal;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/RootElementDefinition$Signal;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/String;
+	public final fun hasName ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/RootElements {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lio/miragon/bpmn/domain/shared/RootElements;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/RootElements;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/RootElements;
+	public final fun deduplicated ()Lio/miragon/bpmn/domain/shared/RootElements;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getEscalations ()Ljava/util/List;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getSignals ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun sorted ()Lio/miragon/bpmn/domain/shared/RootElements;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/SequenceFlowDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)Lio/miragon/bpmn/domain/shared/SequenceFlowDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/SequenceFlowDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/SequenceFlowDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConditionExpression ()Ljava/lang/String;
+	public final fun getConditionLanguage ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/List;
+	public final fun getFlowName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSourceRef ()Ljava/lang/String;
+	public final fun getTargetRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDefault ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/ServiceTaskDefinition : io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;)Lio/miragon/bpmn/domain/shared/ServiceTaskDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/ServiceTaskDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TaskImplementation;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/ServiceTaskDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getImplementation ()Lio/miragon/bpmn/domain/shared/TaskImplementation;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/String;
+	public final fun hasImplementation ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/SubProcessKind : java/lang/Enum {
+	public static final field EVENT Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public static final field PLAIN Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public static final field TRANSACTION Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/SubProcessKind;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/SubProcessKind;
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/TaskImplementation {
+	public abstract fun getReference ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$Connector : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$Connector;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$Connector;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$Connector;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJobType ()Ljava/lang/String;
+	public fun getReference ()Ljava/lang/String;
+	public final fun getRetries ()Ljava/lang/String;
+	public final fun getTemplateId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$DelegateExpression : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$DelegateExpression;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$DelegateExpression;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$DelegateExpression;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$Expression : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$Expression;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$Expression;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$Expression;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$ExternalTask : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$ExternalTask;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$ExternalTask;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$ExternalTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getReference ()Ljava/lang/String;
+	public final fun getTopic ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$JavaClass : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$JavaClass;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$JavaClass;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$JavaClass;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClassName ()Ljava/lang/String;
+	public fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$JobWorker : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskImplementation$JobWorker;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TaskImplementation$JobWorker;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TaskImplementation$JobWorker;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJobType ()Ljava/lang/String;
+	public fun getReference ()Ljava/lang/String;
+	public final fun getRetries ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskImplementation$Unspecified : io/miragon/bpmn/domain/shared/TaskImplementation {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/shared/TaskImplementation$Unspecified;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TaskKind : java/lang/Enum {
+	public static final field BUSINESS_RULE Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field MANUAL Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field NONE Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field RECEIVE Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field SCRIPT Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field SEND Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field SERVICE Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static final field USER Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TaskKind;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/TaskKind;
+}
+
+public final class io/miragon/bpmn/domain/shared/TimerDefinition {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/TimerType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TimerDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/TimerDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/TimerType;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/TimerDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getType ()Lio/miragon/bpmn/domain/shared/TimerType;
+	public final fun hasTimerType ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/TimerType : java/lang/Enum {
+	public static final field CYCLE Lio/miragon/bpmn/domain/shared/TimerType;
+	public static final field DATE Lio/miragon/bpmn/domain/shared/TimerType;
+	public static final field DURATION Lio/miragon/bpmn/domain/shared/TimerType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/TimerType;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/TimerType;
+}
+
+public final class io/miragon/bpmn/domain/shared/VariableDefinition : io/miragon/bpmn/domain/shared/VariableMapping {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/VariableDefinition;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/shared/VariableDefinition;Ljava/lang/String;Lio/miragon/bpmn/domain/shared/VariableDirection;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/shared/VariableDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/String;
+	public final fun getValueExpression ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/shared/VariableDirection : java/lang/Enum {
+	public static final field INPUT Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public static final field OUTPUT Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/shared/VariableDirection;
+	public static fun values ()[Lio/miragon/bpmn/domain/shared/VariableDirection;
+}
+
+public abstract interface class io/miragon/bpmn/domain/shared/VariableMapping {
+	public abstract fun getName ()Ljava/lang/String;
+	public fun getRawName ()Ljava/lang/String;
+	public abstract fun getValue ()Ljava/lang/Object;
+}
+
+public final class io/miragon/bpmn/domain/shared/VariableMapping$DefaultImpls {
+	public static fun getRawName (Lio/miragon/bpmn/domain/shared/VariableMapping;)Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/utils/StringUtils {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/utils/StringUtils;
+	public final fun removeExpressionSyntax (Ljava/lang/String;)Ljava/lang/String;
+	public final fun toCamelCase (Ljava/lang/String;)Ljava/lang/String;
+	public final fun toUpperSnakeCase (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/BpmnValidationException : io/miragon/bpmn/domain/RejectedModelException {
+	public static final field Companion Lio/miragon/bpmn/domain/validation/BpmnValidationException$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun getViolations ()Ljava/util/List;
+}
+
+public final class io/miragon/bpmn/domain/validation/BpmnValidationException$Companion {
+}
+
+public final class io/miragon/bpmn/domain/validation/BuiltInRules {
+	public static final field INSTANCE Lio/miragon/bpmn/domain/validation/BuiltInRules;
+	public final fun defaults ()Ljava/util/List;
+	public final fun getCOLLISION_DETECTION ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getEMPTY_PROCESS ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getENGINE_MISMATCH ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_CALLED_ELEMENT ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_ELEMENT_ID ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_ERROR_DEFINITION ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_MESSAGE_NAME ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_PROCESS_ID ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_SERVICE_TASK_IMPLEMENTATION ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_SIGNAL_NAME ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getMISSING_TIMER_DEFINITION ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getRESERVED_ELEMENT_NAME ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun getSHARED_DEFINITION_COLLISION ()Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public final fun getUNREFERENCED_ROOT_ELEMENT ()Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public final fun mandatory ()Ljava/util/List;
+}
+
+public abstract interface class io/miragon/bpmn/domain/validation/CrossModelValidationRule : io/miragon/bpmn/domain/validation/ValidationRule {
+	public abstract fun validate (Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;)Ljava/util/List;
+}
+
+public final class io/miragon/bpmn/domain/validation/CrossModelValidationRule$DefaultImpls {
+	public static fun getMandatory (Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;)Z
+	public static fun violation (Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public abstract interface class io/miragon/bpmn/domain/validation/SingleModelValidationRule : io/miragon/bpmn/domain/validation/ValidationRule {
+	public abstract fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+}
+
+public final class io/miragon/bpmn/domain/validation/SingleModelValidationRule$DefaultImpls {
+	public static fun getMandatory (Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;)Z
+	public static fun violation (Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/ValidationResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/miragon/bpmn/domain/validation/ValidationResult;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/validation/ValidationResult;Ljava/util/List;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/ValidationResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun failures (Z)Ljava/util/List;
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getFailureSummary ()Ljava/lang/String;
+	public final fun getHasErrors ()Z
+	public final fun getViolations ()Ljava/util/List;
+	public final fun getWarnings ()Ljava/util/List;
+	public final fun hasFailures (Z)Z
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/miragon/bpmn/domain/validation/ValidationRule {
+	public abstract fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public abstract fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+	public static synthetic fun violation$default (Lio/miragon/bpmn/domain/validation/ValidationRule;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/ValidationRule$DefaultImpls {
+	public static fun getMandatory (Lio/miragon/bpmn/domain/validation/ValidationRule;)Z
+	public static fun violation (Lio/miragon/bpmn/domain/validation/ValidationRule;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+	public static synthetic fun violation$default (Lio/miragon/bpmn/domain/validation/ValidationRule;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/model/CrossModelValidationContext {
+	public fun <init> (Ljava/util/List;Lio/miragon/bpmn/domain/shared/ProcessEngine;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun copy (Ljava/util/List;Lio/miragon/bpmn/domain/shared/ProcessEngine;)Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;Ljava/util/List;Lio/miragon/bpmn/domain/shared/ProcessEngine;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun findProcess (Ljava/lang/String;)Lio/miragon/bpmn/domain/ProcessModel;
+	public final fun getEngine ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun getModels ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun resolveCalledModel (Lio/miragon/bpmn/domain/shared/CallActivityDefinition;)Lio/miragon/bpmn/domain/ProcessModel;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/model/Severity : java/lang/Enum {
+	public static final field ERROR Lio/miragon/bpmn/domain/validation/model/Severity;
+	public static final field WARN Lio/miragon/bpmn/domain/validation/model/Severity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/miragon/bpmn/domain/validation/model/Severity;
+	public static fun values ()[Lio/miragon/bpmn/domain/validation/model/Severity;
+}
+
+public final class io/miragon/bpmn/domain/validation/model/SingleModelValidationContext {
+	public fun <init> (Lio/miragon/bpmn/domain/ProcessModel;Lio/miragon/bpmn/domain/shared/ProcessEngine;)V
+	public final fun component1 ()Lio/miragon/bpmn/domain/ProcessModel;
+	public final fun component2 ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun copy (Lio/miragon/bpmn/domain/ProcessModel;Lio/miragon/bpmn/domain/shared/ProcessEngine;)Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;Lio/miragon/bpmn/domain/ProcessModel;Lio/miragon/bpmn/domain/shared/ProcessEngine;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEngine ()Lio/miragon/bpmn/domain/shared/ProcessEngine;
+	public final fun getModel ()Lio/miragon/bpmn/domain/ProcessModel;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/model/ValidationConfig {
+	public fun <init> ()V
+	public fun <init> (ZLjava/util/Set;)V
+	public synthetic fun <init> (ZLjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/Set;
+	public final fun copy (ZLjava/util/Set;)Lio/miragon/bpmn/domain/validation/model/ValidationConfig;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/validation/model/ValidationConfig;ZLjava/util/Set;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/ValidationConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisabledRules ()Ljava/util/Set;
+	public final fun getFailOnWarning ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/model/ValidationViolation {
+	public fun <init> (Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+	public static synthetic fun copy$default (Lio/miragon/bpmn/domain/validation/model/ValidationViolation;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+	public final fun describe ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElementId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getProcessId ()Ljava/lang/String;
+	public final fun getRuleId ()Ljava/lang/String;
+	public final fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/CallActivityTargetExistsRule : io/miragon/bpmn/domain/validation/CrossModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/CollisionDetectionRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/EmptyProcessRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/EngineMismatchRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/HistoryTimeToLiveRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingCalledElementRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingElementIdRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingErrorDefinitionRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingMessageNameRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingProcessIdRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingServiceTaskImplementationRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingSignalNameRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/MissingTimerDefinitionRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/NoScriptRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/ReservedElementNameRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/SharedDefinitionCollisionRule : io/miragon/bpmn/domain/validation/CrossModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/TimerCronSyntaxRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/TimerIso8601SyntaxRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/UncaughtMessageThrowRule : io/miragon/bpmn/domain/validation/rules/UnmatchedEventUsageRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/UncaughtSignalThrowRule : io/miragon/bpmn/domain/validation/rules/UnmatchedEventUsageRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+}
+
+public abstract class io/miragon/bpmn/domain/validation/rules/UnmatchedEventUsageRule : io/miragon/bpmn/domain/validation/CrossModelValidationRule {
+	public fun <init> (Lio/miragon/bpmn/domain/shared/EventDirection;)V
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	protected abstract fun message (Lio/miragon/bpmn/domain/NamedEventUsage;)Ljava/lang/String;
+	protected abstract fun usagesOf (Lio/miragon/bpmn/domain/ProcessModel;)Ljava/util/List;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/CrossModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/UnpublishedSignalCatchRule : io/miragon/bpmn/domain/validation/rules/UnmatchedEventUsageRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+}
+
+public final class io/miragon/bpmn/domain/validation/rules/UnreferencedRootElementRule : io/miragon/bpmn/domain/validation/SingleModelValidationRule {
+	public fun <init> ()V
+	public fun getId ()Ljava/lang/String;
+	public fun getMandatory ()Z
+	public fun getSeverity ()Lio/miragon/bpmn/domain/validation/model/Severity;
+	public fun validate (Lio/miragon/bpmn/domain/validation/model/SingleModelValidationContext;)Ljava/util/List;
+	public fun violation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/miragon/bpmn/domain/validation/model/Severity;)Lio/miragon/bpmn/domain/validation/model/ValidationViolation;
+}
+
