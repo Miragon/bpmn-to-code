@@ -11,7 +11,7 @@ bpmn-to-code generates type-safe APIs from BPMN process models and validates tho
 - `bpmn-to-code-cli`: command-line tool over core, shipped as zip with a bundled Java runtime on the GitHub release and via Homebrew
 - `bpmn-to-code-runtime`: types the generated Kotlin and Java code refers to
 - `bpmn-to-code-testing`: test library for BPMN validation rules
-- `bpmn-to-code-architecture-tests`: Konsist tests for layers, imports and naming
+- `bpmn-to-code-architecture-tests`: ArchUnit tests for layers, module boundaries and naming
 - `bpmn-to-code-benchmark`: hand-run generator benchmark
 - `bpmn-to-code-skills`: Claude Code plugin shipped to users (not a Gradle module)
 - `shared/bpmn`: MiraVelo BPMN models all modules test against
