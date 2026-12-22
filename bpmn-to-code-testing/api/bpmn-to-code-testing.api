@@ -1,0 +1,64 @@
+public final class io/miragon/bpmn/testing/BpmnRules {
+	public static final field CALL_ACTIVITY_TARGET_EXISTS Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public static final field COLLISION_DETECTION Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field EMPTY_PROCESS Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field ENGINE_MISMATCH Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field HISTORY_TIME_TO_LIVE Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field INSTANCE Lio/miragon/bpmn/testing/BpmnRules;
+	public static final field MISSING_CALLED_ELEMENT Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_ELEMENT_ID Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_ERROR_DEFINITION Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_MESSAGE_NAME Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_PROCESS_ID Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_SERVICE_TASK_IMPLEMENTATION Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_SIGNAL_NAME Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field MISSING_TIMER_DEFINITION Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field NO_SCRIPT Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field RESERVED_ELEMENT_NAME Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field SHARED_DEFINITION_COLLISION Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public static final field TIMER_CRON_SYNTAX Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field TIMER_ISO8601_SYNTAX Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final field UNCAUGHT_MESSAGE_THROW Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public static final field UNCAUGHT_SIGNAL_THROW Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public static final field UNPUBLISHED_SIGNAL_CATCH Lio/miragon/bpmn/domain/validation/CrossModelValidationRule;
+	public static final field UNREFERENCED_ROOT_ELEMENT Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+	public static final fun all ()Ljava/util/List;
+	public static final fun historyTimeToLive (I)Lio/miragon/bpmn/domain/validation/SingleModelValidationRule;
+}
+
+public final class io/miragon/bpmn/testing/BpmnValidationAssert : org/assertj/core/api/AbstractAssert {
+	public static final field Companion Lio/miragon/bpmn/testing/BpmnValidationAssert$Companion;
+	public fun <init> (Lio/miragon/bpmn/domain/validation/ValidationResult;)V
+	public final fun assertHasViolations ()Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertNoErrors ()Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertNoViolations ()Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertNoViolations (Ljava/lang/String;)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertNoWarnings ()Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public static final fun assertThat (Lio/miragon/bpmn/domain/validation/ValidationResult;)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertViolation (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public static synthetic fun assertViolation$default (Lio/miragon/bpmn/testing/BpmnValidationAssert;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun assertViolationCount (I)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun result ()Lio/miragon/bpmn/domain/validation/ValidationResult;
+}
+
+public final class io/miragon/bpmn/testing/BpmnValidationAssert$Companion {
+	public final fun assertThat (Lio/miragon/bpmn/domain/validation/ValidationResult;)Lio/miragon/bpmn/testing/BpmnValidationAssert;
+}
+
+public final class io/miragon/bpmn/testing/BpmnValidator {
+	public static final field Companion Lio/miragon/bpmn/testing/BpmnValidator$Companion;
+	public final fun disableRules ([Ljava/lang/String;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public final fun engine (Lio/miragon/bpmn/domain/shared/ProcessEngine;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public final fun failOnWarning ()Lio/miragon/bpmn/testing/BpmnValidator;
+	public static final fun fromClasspath (Ljava/lang/String;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public static final fun fromDirectory (Ljava/nio/file/Path;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public final fun validate ()Lio/miragon/bpmn/testing/BpmnValidationAssert;
+	public final fun withRules (Ljava/util/List;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public final fun withRules ([Lio/miragon/bpmn/domain/validation/ValidationRule;)Lio/miragon/bpmn/testing/BpmnValidator;
+}
+
+public final class io/miragon/bpmn/testing/BpmnValidator$Companion {
+	public final fun fromClasspath (Ljava/lang/String;)Lio/miragon/bpmn/testing/BpmnValidator;
+	public final fun fromDirectory (Ljava/nio/file/Path;)Lio/miragon/bpmn/testing/BpmnValidator;
+}
+

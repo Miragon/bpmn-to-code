@@ -1,0 +1,34 @@
+public abstract class io/miragon/bpmn/adapter/AbstractBpmnTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	protected final fun absolutePathOf (Lorg/gradle/api/provider/Property;)Ljava/lang/String;
+	public abstract fun getBaseDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFilePattern ()Lorg/gradle/api/provider/Property;
+	protected abstract fun getLayout ()Lorg/gradle/api/file/ProjectLayout;
+	public abstract fun getProcessEngine ()Lorg/gradle/api/provider/Property;
+}
+
+public final class io/miragon/bpmn/adapter/BpmnModelGeneratorPlugin : org/gradle/api/Plugin {
+	public static final field Companion Lio/miragon/bpmn/adapter/BpmnModelGeneratorPlugin$Companion;
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class io/miragon/bpmn/adapter/BpmnModelGeneratorPlugin$Companion {
+}
+
+public abstract class io/miragon/bpmn/adapter/GenerateBpmnModelsTask : io/miragon/bpmn/adapter/AbstractBpmnTask {
+	public fun <init> ()V
+	public final fun execute ()V
+	public abstract fun getOutputFolderPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPackagePath ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class io/miragon/bpmn/adapter/ValidateBpmnModelsTask : io/miragon/bpmn/adapter/AbstractBpmnTask {
+	public fun <init> ()V
+	public final fun execute ()V
+	public abstract fun getDisabledRules ()Lorg/gradle/api/provider/SetProperty;
+	public abstract fun getFailOnWarning ()Lorg/gradle/api/provider/Property;
+}
+

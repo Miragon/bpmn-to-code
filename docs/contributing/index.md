@@ -31,6 +31,7 @@ Optional: a JDK 25 for `./gradlew :bpmn-to-code-cli:cliArchive`, which links the
 | ktlint | `./gradlew lintKotlin` | Formatting and imports, configured in `.editorconfig`. Lines target 120 characters; the hard line-length rule is off. |
 | detekt | `./gradlew detektMain detektTest` | detekt 2 (alpha, the first line that reads Kotlin 2.4 and newer) on its default rules, changed in `config/detekt/detekt.yml`. A method stays within complexity 10, 40 lines, 7 parameters and 3 nested blocks. Plain `detekt` runs without type resolution and can pass where CI fails. |
 | Architecture | `./gradlew :bpmn-to-code-architecture-tests:test` | ArchUnit tests for the layers and outbound adapters of core, what other modules may use of it, naming per layer, and coding rules such as one top-level type per file. See [Architecture](./architecture#layers-of-core). |
+| Public API | `./gradlew checkKotlinAbi` | The public API of the runtime, the testing library, the Gradle plugin and core's `domain` matches the dump in `<module>/api`. After an intended change run `./gradlew updateKotlinAbi` and commit the dump; a removed or changed line breaks users. |
 | Coverage | `./gradlew :<module>:test :<module>:jacocoTestCoverageVerification` | At least 75 % line coverage **per class**. CI verifies core, web, testing and runtime; each module's build file lists the classes it leaves out. |
 | Mutation testing | `./gradlew :<module>:pitest --no-configuration-cache` | [PIT](https://pitest.org/) mutation score of at least 80 for core, 90 for web, 95 for runtime and testing. |
 | BPMN lint | `npm --prefix tools run lint:bpmn` | bpmnlint over the shared models, see [`tools/README.md`](https://github.com/Miragon/bpmn-to-code/blob/main/tools/README.md). |
@@ -44,6 +45,7 @@ There is no baseline for ktlint or detekt, and detekt rejects a `@Suppress` for 
 | `compileKotlin` | yes | yes | |
 | ktlint, detekt | yes | yes | |
 | All tests (incl. architecture tests) | | yes | |
+| Public API | | yes, as part of `build` | |
 | C# and TypeScript tests in `packages/` | | yes, in `build-packages.yml` | |
 | Coverage rule | core only, see below | core, web, testing, runtime | |
 | PIT | | | core, runtime, web, testing |
@@ -52,7 +54,7 @@ There is no baseline for ktlint or detekt, and detekt rejects a `@Suppress` for 
 
 The hook only runs when the push contains `.kt` or `.kts` files, and the Gradle jobs in CI only run when a module or the build setup changed. The hook does **not** run the tests: its coverage step checks whatever test results are already in `build/`, so run the tests yourself before pushing. `git push --no-verify` skips the hook; CI still enforces everything.
 
-`Changed Guardrails` marks every changed file that decides what the build rejects, such as the detekt config or an architecture test. It never fails; say in the pull request why the guardrail changes. Claude Code asks before it edits one of these files (`.claude/settings.json`).
+`Changed Guardrails` marks every changed file that decides what the build rejects, such as the detekt config, an architecture test or an API dump. It never fails; say in the pull request why the guardrail changes. Claude Code asks before it edits one of these files (`.claude/settings.json`).
 
 PIT is too slow for a pull request. It runs every night and on demand (`gh workflow run mutation-testing.yml`) and fails when a module drops below its threshold.
 

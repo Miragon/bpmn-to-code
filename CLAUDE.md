@@ -29,6 +29,7 @@ Read before changing structure: [`docs/contributing/architecture.md`](docs/contr
 ./gradlew :bpmn-to-code-architecture-tests:test   # after moving code between packages or modules
 ./gradlew formatKotlin lintKotlin                 # ktlint fix, then check
 ./gradlew detektMain detektTest                   # detekt with type resolution
+./gradlew updateKotlinAbi                         # rewrite the public API dumps after an intended API change
 ./gradlew :bpmn-to-code-core:test -Dgolden.update=true   # rewrite golden files after an intended output change
 ```
 

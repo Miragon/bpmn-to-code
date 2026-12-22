@@ -5,6 +5,7 @@ import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -17,6 +18,9 @@ plugins {
 
 val pitestCoreVersion = libs.versions.pitestCore.get()
 val pitestJunit5Version = libs.versions.pitestJunit5.get()
+
+// What users compile against. The dump under `<module>/api` changes only together with that API.
+val modulesWithPublicApi = setOf("bpmn-to-code-core", "bpmn-to-code-gradle", "bpmn-to-code-runtime", "bpmn-to-code-testing")
 
 allprojects {
     repositories {
@@ -53,6 +57,20 @@ subprojects {
     plugins.withId("org.jetbrains.kotlin.jvm") {
         configure<KotlinJvmProjectExtension> {
             coreLibrariesVersion = "2.4.21"
+        }
+    }
+
+    val moduleName = name
+    if (moduleName in modulesWithPublicApi) {
+        plugins.withId("org.jetbrains.kotlin.jvm") {
+            configure<KotlinJvmProjectExtension> {
+                @OptIn(ExperimentalAbiValidation::class)
+                abiValidation {
+                    // users see core only through its domain, which custom validation rules are written against
+                    if (moduleName == "bpmn-to-code-core") filters.include.byNames.add("io.miragon.bpmn.domain.**")
+                }
+            }
+            tasks.matching { it.name == "check" }.configureEach { dependsOn("checkKotlinAbi") }
         }
     }
 
