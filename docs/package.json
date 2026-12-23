@@ -21,7 +21,7 @@
     "vitepress-plugin-mermaid": "2.0.17"
   },
   "overrides": {
-    "vite": "6.4.5",
+    "vite": "6.4.6",
     "vitepress-plugin-mermaid": {
       "mermaid": "$mermaid"
     }
