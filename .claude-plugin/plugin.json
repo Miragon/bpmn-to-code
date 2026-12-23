@@ -1,6 +1,0 @@
-{
-  "name": "bpmn-to-code",
-  "description": "Agent skills for developing and maintaining bpmn-to-code",
-  "version": "2.0.1",
-  "author": { "name": "emaarco" }
-}
