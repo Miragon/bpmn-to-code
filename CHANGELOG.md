@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 New entries are appended automatically by [release-please](https://github.com/googleapis/release-please).
 
+## [7.3.1](https://github.com/Miragon/bpmn-to-code/compare/v7.3.0...v7.3.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **build:** keep published jars readable for Kotlin 2.3 consumers ([#330](https://github.com/Miragon/bpmn-to-code/issues/330)) ([0c537ee](https://github.com/Miragon/bpmn-to-code/commit/0c537ee704bff4d513e6aa244170a405101020fa))
+* **deps:** bump es-toolkit ([aa1eec1](https://github.com/Miragon/bpmn-to-code/commit/aa1eec1e827e4e85197282e593c60f3f42f604c6))
+* **deps:** bump es-toolkit from 1.52.0 to 1.54.0 in /docs in the npm-security group across 1 directory ([#344](https://github.com/Miragon/bpmn-to-code/issues/344)) ([aa1eec1](https://github.com/Miragon/bpmn-to-code/commit/aa1eec1e827e4e85197282e593c60f3f42f604c6))
+* **deps:** bump gradle-wrapper ([3af0be7](https://github.com/Miragon/bpmn-to-code/commit/3af0be7efbf6613ef35fd7552da25558894a78c4))
+* **deps:** bump gradle-wrapper from 9.9.3 to 9.9.4 in the gradle-minor-patch group ([#343](https://github.com/Miragon/bpmn-to-code/issues/343)) ([3af0be7](https://github.com/Miragon/bpmn-to-code/commit/3af0be7efbf6613ef35fd7552da25558894a78c4))
+* **deps:** bump the gradle-minor-patch group with 3 updates ([#328](https://github.com/Miragon/bpmn-to-code/issues/328)) ([bf53433](https://github.com/Miragon/bpmn-to-code/commit/bf534335ba3594e62ace8d52f879f4bf80b013a8))
+* **deps:** bump vite override to 6.4.6 (GHSA critical) ([#345](https://github.com/Miragon/bpmn-to-code/issues/345)) ([a31bd3a](https://github.com/Miragon/bpmn-to-code/commit/a31bd3a631136db153985fcde9c1c0fd2b986c2c))
+* resolve open code-scanning alerts ([#331](https://github.com/Miragon/bpmn-to-code/issues/331)) ([d7240d0](https://github.com/Miragon/bpmn-to-code/commit/d7240d0345dda6e02bcc6abd0b4b1d1c9c8ba506))
+* **web:** treat file names as text and split the script into modules ([#339](https://github.com/Miragon/bpmn-to-code/issues/339)) ([c1e78cb](https://github.com/Miragon/bpmn-to-code/commit/c1e78cbaeeaf2d9f570000c3127ac8e731f6949e))
+
 ## [7.3.0](https://github.com/Miragon/bpmn-to-code/compare/v7.2.1...v7.3.0) (2026-12-11)
 
 
