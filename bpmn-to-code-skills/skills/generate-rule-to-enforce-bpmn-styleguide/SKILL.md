@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./gradlew *), Bash(mvn *), Ba
 
 # Skill: generate-rule-to-enforce-bpmn-styleguide
 
-Turn one rule of `BPMN_STYLE_GUIDE.md` into a Kotlin rule for `bpmn-to-code-testing`. The class template and what a rule can read are in [resources/rule-template.md](resources/rule-template.md).
+Turn one rule of `BPMN_STYLE_GUIDE.md` into a Kotlin rule for `bpmn-to-code-testing`. The class template and what a rule can read are in [references/rule-template.md](references/rule-template.md).
 
 ## IMPORTANT
 

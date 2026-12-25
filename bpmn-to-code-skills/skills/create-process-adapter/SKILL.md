@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./gradlew *), Bash(mvn *), Ba
 
 # Skill: create-process-adapter
 
-Write one outbound call to the engine. The application talks to a port in its own language (domain types, business verbs). The adapter turns that into the engine command. The engine-specific command shape lives in `resources/`.
+Write one outbound call to the engine. The application talks to a port in its own language (domain types, business verbs). The adapter turns that into the engine command. The engine-specific command shape lives in `references/`.
 
 ## IMPORTANT
 
@@ -48,7 +48,7 @@ Pick the style by the first match in the build files:
 | `…bpm-spring-boot-starter…` of Camunda 7, CIB seven, Operaton or Fluxnova | `c7-delegate` |
 | `io.camunda:camunda-spring-boot-starter` / `spring-boot-starter-camunda-sdk` | `zeebe` |
 
-Language: Kotlin if the existing adapters are `.kt`, else Java. Then read `resources/<style>-<kotlin|java>.md`, for example [resources/process-engine-api-kotlin.md](resources/process-engine-api-kotlin.md).
+Language: Kotlin if the existing adapters are `.kt`, else Java. Then read `references/<style>-<kotlin|java>.md`, for example [references/process-engine-api-kotlin.md](references/process-engine-api-kotlin.md).
 
 ## Step 3: Choose the port
 

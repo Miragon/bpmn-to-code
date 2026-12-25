@@ -11,7 +11,7 @@ The plugin in `bpmn-to-code-skills/` began as a setup aid: one skill per build t
 - Automating a process is a plan that calls the skills once per element.
 - There is no orchestrating skill.
 
-**Engine knowledge lives in resources, one file per style and language.** The SKILL.md is engine-neutral: it detects the style from the build and the existing code, then reads `resources/<style>-<kotlin|java>.md`. The styles:
+**Engine knowledge lives in references, one file per style and language.** The SKILL.md is engine-neutral: it detects the style from the build and the existing code, then reads `references/<style>-<kotlin|java>.md`. The styles:
 
 | Style | Engines |
 |---|---|
@@ -37,7 +37,7 @@ The engines of the Camunda 7 family differ only in their import root, so they sh
 
 ## Consequences
 
-- A change to the generated API, the runtime or the testing library may need a change to the resources. `bpmn-to-code-validate-docs` lists the shipped skills, but no test compiles the snippets.
+- A change to the generated API, the runtime or the testing library may need a change to the references. `bpmn-to-code-validate-docs` lists the shipped skills, but no test compiles the snippets.
 - Supporting a new engine style means writing one resource file per skill and language.
 - Skill fixes reach users with the next release, not with the next commit.
 - Users who installed bpmn-cli from another marketplace get its skill twice and have to disable one.

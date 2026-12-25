@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./gradlew *), Bash(mvn *), Ba
 
 # Skill: test-worker
 
-Test one inbound adapter in isolation. Mock the use case and the engine objects, and run no engine. The engine-specific test shape lives in `resources/`.
+Test one inbound adapter in isolation. Mock the use case and the engine objects, and run no engine. The engine-specific test shape lives in `references/`.
 
 ## IMPORTANT
 
@@ -32,7 +32,7 @@ Pick the style from the handler's annotations and imports:
 | `JavaDelegate` | `c7-delegate` |
 | `@JobWorker` | `zeebe` |
 
-Then read `resources/<style>-<kotlin|java>.md`, for example [resources/c7-delegate-kotlin.md](resources/c7-delegate-kotlin.md).
+Then read `references/<style>-<kotlin|java>.md`, for example [references/c7-delegate-kotlin.md](references/c7-delegate-kotlin.md).
 
 ## Step 3: Cover these cases
 
