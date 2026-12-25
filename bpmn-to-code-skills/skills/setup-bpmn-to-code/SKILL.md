@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./gradlew *), Bash(mvn *), Ba
 
 # Skill: setup-bpmn-to-code
 
-Configure bpmn-to-code once per project. The build-tool specifics live in `resources/`; read only the one that matches.
+Configure bpmn-to-code once per project. The build-tool specifics live in `references/`; read only the one that matches.
 
 ## IMPORTANT
 
@@ -23,10 +23,10 @@ Configure bpmn-to-code once per project. The build-tool specifics live in `resou
 
    | Found | Resource |
    |---|---|
-   | `build.gradle.kts` or `build.gradle` | [resources/gradle.md](resources/gradle.md) |
-   | `pom.xml` | [resources/maven.md](resources/maven.md) |
-   | a `*.csproj` | [resources/dotnet.md](resources/dotnet.md) |
-   | neither, or a `package.json` | [resources/cli.md](resources/cli.md) |
+   | `build.gradle.kts` or `build.gradle` | [references/gradle.md](references/gradle.md) |
+   | `pom.xml` | [references/maven.md](references/maven.md) |
+   | a `*.csproj` | [references/dotnet.md](references/dotnet.md) |
+   | neither, or a `package.json` | [references/cli.md](references/cli.md) |
 
    In a multi-module build, ask which module holds the BPMN files and set it up there.
 
@@ -52,7 +52,7 @@ Ask only for what Step 1 could not settle, with the detected value as the defaul
 - **Where the generated code goes:**
   - **committed in the source folder** (`src/main/<lang>`, for .NET a folder like `Generated/`): visible in reviews, needs a CI drift check.
   - **in the build directory** (for .NET `obj/`): never committed, always fresh.
-- Whether to add the **model validation test** with `bpmn-to-code-testing` (recommended). For .NET, offer the `BpmnToCodeValidate` target from [resources/dotnet.md](resources/dotnet.md) instead.
+- Whether to add the **model validation test** with `bpmn-to-code-testing` (recommended). For .NET, offer the `BpmnToCodeValidate` target from [references/dotnet.md](references/dotnet.md) instead.
 - With committed code and GitHub Actions: whether to add the **CI drift check** (recommended).
 
 ## Step 3: Look up the version
@@ -67,7 +67,7 @@ Read the matching resource and build the draft from it:
 2. the runtime dependency where the resource says it is needed
 3. the hook into the build
 4. the testing dependency and the test, if wanted
-5. the drift check from [resources/github-actions.md](resources/github-actions.md), if wanted
+5. the drift check from [references/github-actions.md](references/github-actions.md), if wanted
 
 Show the draft and ask: *"Apply these changes? (yes / edit / cancel)"*. Then apply them.
 

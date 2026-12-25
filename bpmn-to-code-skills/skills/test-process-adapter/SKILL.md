@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(./gradlew *), Bash(mvn *), Ba
 
 # Skill: test-process-adapter
 
-Test one outbound call in isolation. Mock or stub the engine client and run no engine. The engine-specific test shape lives in `resources/`.
+Test one outbound call in isolation. Mock or stub the engine client and run no engine. The engine-specific test shape lives in `references/`.
 
 ## IMPORTANT
 
@@ -35,7 +35,7 @@ Pick the style from the adapter's dependencies:
 | `RuntimeService` / `TaskService` | `c7-delegate` |
 | `CamundaClient` / `ZeebeClient` | `zeebe` |
 
-Then read `resources/<style>-<kotlin|java>.md`, for example [resources/zeebe-kotlin.md](resources/zeebe-kotlin.md).
+Then read `references/<style>-<kotlin|java>.md`, for example [references/zeebe-kotlin.md](references/zeebe-kotlin.md).
 
 ## Step 3: Cover these cases
 

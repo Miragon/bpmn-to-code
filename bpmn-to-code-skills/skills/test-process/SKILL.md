@@ -12,7 +12,7 @@ Test one scenario of a process end to end on a test engine:
 - the workers and the process adapter are real
 - the use cases are mocked
 
-Assert the walked path with `ProcessPath` from `bpmn-to-code-runtime`. The engine-specific harness lives in `resources/`.
+Assert the walked path with `ProcessPath` from `bpmn-to-code-runtime`. The engine-specific harness lives in `references/`.
 
 ## IMPORTANT
 
@@ -45,7 +45,7 @@ Pick the style by the first match in the build files:
 | `…bpm-spring-boot-starter…` of Camunda 7, CIB seven, Operaton or Fluxnova | `c7-delegate` |
 | `io.camunda:camunda-spring-boot-starter` | `zeebe` |
 
-Then read `resources/<style>-<kotlin|java>.md`, for example [resources/zeebe-kotlin.md](resources/zeebe-kotlin.md). If the project already has process tests, reuse their base class and helpers instead of the resource's.
+Then read `references/<style>-<kotlin|java>.md`, for example [references/zeebe-kotlin.md](references/zeebe-kotlin.md). If the project already has process tests, reuse their base class and helpers instead of the resource's.
 
 ## Step 3: Write the path
 

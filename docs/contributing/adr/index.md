@@ -18,4 +18,4 @@ Every record has the same sections: Context, Decision, Consequences, Rejected al
 10. [Compatibility and stability policy](010-compatibility-policy.md): the public contracts, what may break when, and the JDK floor.
 11. [Web application](011-web-application.md): a stateless entry point with a static frontend, and its operating constraints.
 12. [Command-line tool](012-command-line-tool.md): an entry point outside build tools, configured by flags only.
-13. [Agent skills](013-agent-skills.md): one skill per task, engine knowledge in resources per style and language, bpmn-cli as a plugin dependency.
+13. [Agent skills](013-agent-skills.md): one skill per task, engine knowledge in references per style and language, bpmn-cli as a plugin dependency.
