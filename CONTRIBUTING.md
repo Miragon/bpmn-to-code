@@ -11,7 +11,7 @@ The contributor guide lives on the docs site:
 - [Benchmarking the generator](https://miragon.github.io/bpmn-to-code/contributing/benchmark)
 - [Architecture decisions](https://miragon.github.io/bpmn-to-code/contributing/adr/)
 
-The sources of these pages are in [`docs/contributing/`](docs/contributing/). Instructions for coding agents are in [`CLAUDE.md`](CLAUDE.md).
+The sources of these pages are in [`docs/contributing/`](docs/contributing/). Instructions for coding agents are in [`AGENTS.md`](AGENTS.md).
 
 ## Quick start
 
