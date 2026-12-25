@@ -146,6 +146,6 @@ Maintainers with the `miragon-brand` Claude Code plugin get these rules checked 
 
 ## Agent tooling
 
-- `CLAUDE.md` (`AGENTS.md` is a symlink to it) holds the instructions for coding agents; `.claude/rules/` holds the Kotlin style rules.
+- `AGENTS.md` (imported by `CLAUDE.md`) holds the instructions for coding agents; `.claude/rules/` holds the Kotlin style rules.
 - `.claude/skills/` holds the skills for working **on** this repository: `create-unit-test` and `bpmn-to-code-validate-docs`. Add one as `.claude/skills/<name>/SKILL.md` with `name` and `description` frontmatter.
 - `bpmn-to-code-skills/` is a product: the Claude Code plugin shipped to users of bpmn-to-code, documented under [Agent Skills](/skills/). Changes there are user-facing.
