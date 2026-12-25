@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'bpmn-to-code-skills/**'
+      - '.claude/skills/**'
       - '.claude-plugin/marketplace.json'
       - '.github/workflows/validate-skills.yml'
 
@@ -24,4 +25,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
 
       - name: Validate the marketplace and its plugins
-        uses: Miragon/actions/validate-plugins@55d8928074c014e92dc1446023b7e00a6da3e7e5 # v1.1.0
+        uses: Miragon/actions/validate-plugins@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+
+      - name: Validate the skills
+        uses: Miragon/actions/validate-skills@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+        if: ${{ !cancelled() }}
