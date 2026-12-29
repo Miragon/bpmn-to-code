@@ -10,6 +10,7 @@ group = "io.miragon"
 version = property("projectVersion").toString()
 
 val deps: Configuration by configurations.creating
+val mavenDistribution: Configuration by configurations.creating
 
 repositories {
     mavenCentral()
@@ -28,15 +29,33 @@ dependencies {
     api(libs.slf4jApi)
     api(libs.kotlinLogging)
     compileOnly(project(":bpmn-to-code-core"))
+    compileOnly(libs.mavenCore)
     implementation(libs.mavenPluginApi)
     implementation(libs.mavenPluginAnnotations)
     testImplementation(project(":bpmn-to-code-core"))
+    testImplementation(libs.mavenCore)
     testImplementation(libs.bundles.testing)
     testRuntimeOnly(libs.junitPlatformLauncher)
+    mavenDistribution(
+        variantOf(libs.mavenDistribution) {
+            classifier("bin")
+            artifactType("zip")
+        },
+    )
+}
+
+val mavenHome = layout.buildDirectory.dir("maven-distribution")
+
+val unpackMaven by tasks.registering(Sync::class) {
+    from({ mavenDistribution.map { zipTree(it) } })
+    into(mavenHome)
 }
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+    dependsOn(unpackMaven, "publishToMavenLocal")
+    systemProperty("pluginVersion", version.toString())
+    systemProperty("mavenHome", mavenHome.get().dir("apache-maven-${libs.versions.maven.get()}").asFile.path)
 }
 
 mavenPlugin {

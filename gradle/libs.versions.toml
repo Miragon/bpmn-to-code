@@ -24,10 +24,12 @@ pitestCore = "1.19.4"
 pitestJunit5 = "1.2.3"
 jmh = "1.37"
 clikt = "5.2.1"
+maven = "3.10.3"
 
 [libraries]
 # Plugin dependencies
-mavenPluginApi = { module = "org.apache.maven:maven-plugin-api", version = "3.10.3" }
+mavenPluginApi = { module = "org.apache.maven:maven-plugin-api", version.ref = "maven" }
+mavenCore = { module = "org.apache.maven:maven-core", version.ref = "maven" }
 mavenPluginAnnotations = { module = "org.apache.maven.plugin-tools:maven-plugin-annotations", version = "3.16.0" }
 # Production dependencies
 freemarker = { module = "org.freemarker:freemarker", version.ref = "freemarker" }
@@ -58,6 +60,7 @@ kotlinMetadata = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.
 junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jUnit" }
 assertj = { module = "org.assertj:assertj-core", version.ref = "assertJ" }
 junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatformLauncher" }
+mavenDistribution = { module = "org.apache.maven:apache-maven", version.ref = "maven" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 
 # Benchmark dependencies

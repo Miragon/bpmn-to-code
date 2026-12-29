@@ -9,6 +9,7 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -46,7 +47,7 @@ public class BpmnValidateMojo extends AbstractBpmnMojo {
 	 * Executes BPMN validation
 	 */
 	@Override
-	public void execute() throws MojoFailureException {
+	protected void run() throws MojoFailureException {
 		getLog().warn("[EXPERIMENTAL] The 'validate-bpmn' goal is experimental and may change in future releases.");
 		ValidateBpmnFilesystemPlugin plugin = new ValidateBpmnFilesystemPlugin();
 		ProcessEngine engine = processEngine();
@@ -55,5 +56,10 @@ public class BpmnValidateMojo extends AbstractBpmnMojo {
 		String filePattern = filePattern();
 		failingOnRejectedModels(() -> plugin.execute(baseDir, filePattern, engine, config));
 		getLog().info("BPMN validation passed");
+	}
+
+	@Override
+	protected List<String> requiredParameters() {
+		return List.of("baseDir", "filePattern", "processEngine");
 	}
 }

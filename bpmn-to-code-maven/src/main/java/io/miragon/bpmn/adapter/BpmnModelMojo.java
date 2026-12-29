@@ -51,7 +51,7 @@ public class BpmnModelMojo extends AbstractBpmnMojo {
 	 * Executes the BPMN API generation process
 	 */
 	@Override
-	public void execute() throws MojoFailureException {
+	protected void run() throws MojoFailureException {
 		CreateProcessApiFilesystemPlugin plugin = new CreateProcessApiFilesystemPlugin();
 		OutputLanguage language = EnumParameter.parse("outputLanguage", outputLanguage, OutputLanguage.class);
 		ProcessEngine engine = processEngine();
@@ -67,5 +67,9 @@ public class BpmnModelMojo extends AbstractBpmnMojo {
 		}
 		getLog().info(BpmnFileResult.Companion.summaryOf(results));
 	}
-	
+
+	@Override
+	protected List<String> requiredParameters() {
+		return List.of("baseDir", "filePattern", "processEngine", "outputFolderPath", "packagePath", "outputLanguage");
+	}
 }
