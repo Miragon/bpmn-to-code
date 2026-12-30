@@ -4,16 +4,30 @@ import io.miragon.bpmn.domain.RejectedModelException;
 import io.miragon.bpmn.domain.shared.ProcessEngine;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.function.Supplier;
 import org.apache.maven.plugin.AbstractMojo;
+import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.project.MavenProject;
 
 /**
  * The parameters every BPMN goal needs: where the models are and which engine they target.
  * Every parameter is required, as in Gradle; relative paths resolve against the project directory.
  */
 public abstract class AbstractBpmnMojo extends AbstractMojo {
+
+	private static final String PLUGIN_KEY = "io.miragon:bpmn-to-code-maven";
+
+	@Parameter(defaultValue = "${project}", readonly = true)
+	private MavenProject project;
+
+	@Parameter(defaultValue = "${reactorProjects}", readonly = true)
+	private List<MavenProject> selectedModules = List.of();
+
+	@Parameter(defaultValue = "${mojoExecution}", readonly = true)
+	private MojoExecution execution;
 
 	@Parameter(defaultValue = "${project.basedir}", readonly = true)
 	private File projectDirectory;
@@ -36,6 +50,41 @@ public abstract class AbstractBpmnMojo extends AbstractMojo {
 	 */
 	@Parameter(property = "processEngine")
 	private String processEngine;
+
+	@Override
+	public final void execute() throws MojoFailureException {
+		if (isDirectCall()) {
+			warnAboutSkippedModules();
+			run();
+		} else {
+			run();
+		}
+	}
+
+	protected abstract void run() throws MojoFailureException;
+
+	private boolean isDirectCall() {
+		return execution != null && execution.getSource() == MojoExecution.Source.CLI;
+	}
+
+	/**
+	 * Maven runs a goal that works without a POM once per direct call, in the first module, and skips the others.
+	 */
+	private void warnAboutSkippedModules() {
+		List<String> skippedModules = namesOfSkippedModules();
+		if (!skippedModules.isEmpty()) {
+			getLog().warn("This direct call runs only in '" + project.getArtifactId() + "'. Not processed: "
+					+ String.join(", ", skippedModules)
+					+ ". Call the goal once per module with -pl <module>, or bind it to the generate-sources phase.");
+		}
+	}
+
+	private List<String> namesOfSkippedModules() {
+		return selectedModules.stream()
+				.filter(module -> !module.equals(project) && module.getPlugin(PLUGIN_KEY) != null)
+				.map(MavenProject::getArtifactId)
+				.toList();
+	}
 
 	protected String baseDir() throws MojoFailureException {
 		return projectPath("baseDir", baseDir);

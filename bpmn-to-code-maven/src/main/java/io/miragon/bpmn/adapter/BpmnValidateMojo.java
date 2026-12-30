@@ -46,7 +46,7 @@ public class BpmnValidateMojo extends AbstractBpmnMojo {
 	 * Executes BPMN validation
 	 */
 	@Override
-	public void execute() throws MojoFailureException {
+	protected void run() throws MojoFailureException {
 		getLog().warn("[EXPERIMENTAL] The 'validate-bpmn' goal is experimental and may change in future releases.");
 		ValidateBpmnFilesystemPlugin plugin = new ValidateBpmnFilesystemPlugin();
 		ProcessEngine engine = processEngine();

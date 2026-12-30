@@ -66,7 +66,18 @@ mvn bpmn-to-code:generate-bpmn-api
 
 The [generated files](/guide/generated-api) appear below `outputFolderPath`, in the directory of `packagePath`. Generation first runs the [built-in validation rules](/validate/) and fails on any error.
 
-## The three goals
+### Several modules {#several-modules}
+
+An execution bound to a phase runs in every module. A direct call runs **once**, in the first selected module, because the goals also work without a POM. If that skips modules that have the plugin, the build still succeeds and a warning names them. Call the goal once per module instead:
+
+```bash
+mvn -pl leasing bpmn-to-code:generate-bpmn-api
+mvn -pl rental bpmn-to-code:generate-bpmn-api
+```
+
+From the root, one call can also cover the whole build when every required parameter is given by `-D`, for example with `-DfilePattern="*/src/main/resources/*.bpmn"`. The warning then still appears if the modules have the plugin themselves.
+
+## The goals
 
 | Goal | Purpose |
 |------|---------|

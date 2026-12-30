@@ -110,7 +110,7 @@ npm ci --prefix packages/npm/bpmn-to-code-runtime
 npm test --prefix packages/npm/bpmn-to-code-runtime
 ```
 
-**Other layers.** The Gradle module runs smoke tests with Gradle TestKit, the Maven module executes its mojos directly, and the web module tests its routes with the Ktor test host. Unit test conventions are in the `create-unit-test` skill under `.claude/skills/`.
+**Other layers.** The Gradle module runs smoke tests with Gradle TestKit, the Maven module executes its mojos directly and runs a downloaded Maven on multi-module builds, and the web module tests its routes with the Ktor test host. Unit test conventions are in the `create-unit-test` skill under `.claude/skills/`.
 
 ## Pull requests
 
