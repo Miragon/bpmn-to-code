@@ -18,80 +18,35 @@ class MavenMultiModuleSmokeTest {
     lateinit var projectDir: File
 
     private val pluginVersion: String = System.getProperty("pluginVersion")
-    private val pluginCoordinates = "io.miragon:bpmn-to-code-maven:$pluginVersion"
 
     @ParameterizedTest
     @ValueSource(strings = ["generate-bpmn-api", "validate-bpmn"])
-    fun `direct call fails before it skips a configured module`(goal: String) {
+    fun `direct call runs in the first module and warns about the skipped one`(goal: String) {
         writeParentPom("leasing", "rental")
         writeServiceModule("leasing")
         writeServiceModule("rental")
 
         val build = runMaven("-pl", "leasing,rental", "bpmn-to-code:$goal")
 
-        assertThat(build.exitCode).describedAs(build.output).isNotZero()
-        assertThat(build.output)
-            .contains("runs only in 'leasing' and would skip these modules that declare bpmn-to-code-maven: rental.")
-            .contains("Call the goal once per module with -pl <module>, or bind it to the generate-sources phase.")
-        assertThat(generatedApi("leasing")).doesNotExist()
+        assertThat(build.exitCode).describedAs(build.output).isZero()
+        assertThat(build.output).contains(
+            "[WARNING] This direct call runs only in 'leasing'. Not processed: rental. " +
+                "Call the goal once per module with -pl <module>, or bind it to the generate-sources phase.",
+        )
+        assertThat(generatedApi("rental")).doesNotExist()
     }
 
     @Test
-    fun `direct call fails when the modules inherit the plugin from a parent that does not run`() {
-        writeParentPom("leasing", "rental", build = pluginDeclaration("inherited"))
-        writeModulePom(name = "leasing")
-        writeModulePom(name = "rental")
-
-        val build = runMaven("-pl", "leasing,rental", "bpmn-to-code:generate-bpmn-api")
-
-        assertThat(build.exitCode).describedAs(build.output).isNotZero()
-        assertThat(build.output).contains("runs only in 'leasing' and would skip these modules that declare bpmn-to-code-maven: rental.")
-    }
-
-    @Test
-    fun `direct call from a root that only manages the plugin names every module declaring it`() {
-        writeParentPom("common", "leasing", "rental", build = "<pluginManagement>${pluginDeclaration("managed")}</pluginManagement>")
-        writeModulePom(name = "common")
+    fun `warning names only modules that have the plugin`() {
+        writeParentPom("leasing", "common", "rental")
         writeServiceModule("leasing")
+        writeModulePom(name = "common")
         writeServiceModule("rental")
 
-        val build = runMaven("bpmn-to-code:generate-bpmn-api")
-
-        assertThat(build.exitCode).describedAs(build.output).isNotZero()
-        assertThat(build.output).contains("runs only in 'root' and would skip these modules that declare bpmn-to-code-maven: leasing, rental.")
-    }
-
-    @Test
-    fun `direct call runs in a root whose modules only inherit its plugin`() {
-        writeParentPom("leasing", "rental", build = pluginDeclaration("root"))
-        writeModulePom(name = "leasing")
-        writeModulePom(name = "rental")
-        copyBpmn(module = ".", bpmn = "zeebe/bike-leasing.bpmn")
-
-        val build = runMaven("bpmn-to-code:generate-bpmn-api")
+        val build = runMaven("-pl", "leasing,common,rental", "bpmn-to-code:validate-bpmn")
 
         assertThat(build.exitCode).describedAs(build.output).isZero()
-        assertThat(File(projectDir, "target/generated/com/example/root/BikeLeasingProcessApi.java")).exists()
-    }
-
-    @Test
-    fun `direct call from the root with all parameters on the command line covers the whole build`() {
-        writeParentPom("leasing", "rental")
-        writeServiceModule("leasing")
-        writeServiceModule(name = "rental", bpmn = "zeebe/cancel-bike-order.bpmn")
-
-        val build = runMaven(
-            "$pluginCoordinates:generate-bpmn-api",
-            "-DbaseDir=.",
-            "-DfilePattern=*/src/main/resources/*.bpmn",
-            "-DprocessEngine=ZEEBE",
-            "-DoutputFolderPath=target/generated",
-            "-DpackagePath=com.example",
-            "-DoutputLanguage=JAVA",
-        )
-
-        assertThat(build.exitCode).describedAs(build.output).isZero()
-        assertThat(build.output).contains("BPMN models generated successfully (2 models)")
+        assertThat(build.output).contains("This direct call runs only in 'leasing'. Not processed: rental.")
     }
 
     @Test
@@ -103,23 +58,24 @@ class MavenMultiModuleSmokeTest {
         val build = runMaven("-pl", "rental", "bpmn-to-code:generate-bpmn-api")
 
         assertThat(build.exitCode).describedAs(build.output).isZero()
+        assertThat(build.output).doesNotContain(SKIP_WARNING)
         assertThat(generatedApi("rental")).exists()
         assertThat(generatedApi("leasing")).doesNotExist()
     }
 
     @Test
     fun `direct call runs in a folder without a POM`() {
-        copyBpmn(module = ".", bpmn = "zeebe/bike-leasing.bpmn")
+        copyBpmn(module = ".")
 
         val build = runMaven(
-            "$pluginCoordinates:validate-bpmn",
+            "io.miragon:bpmn-to-code-maven:$pluginVersion:validate-bpmn",
             "-DbaseDir=.",
             "-DfilePattern=src/main/resources/*.bpmn",
             "-DprocessEngine=ZEEBE",
         )
 
         assertThat(build.exitCode).describedAs(build.output).isZero()
-        assertThat(build.output).contains("BPMN validation passed")
+        assertThat(build.output).contains("BPMN validation passed").doesNotContain(SKIP_WARNING)
     }
 
     @Test
@@ -131,13 +87,14 @@ class MavenMultiModuleSmokeTest {
         val build = runMaven("generate-sources")
 
         assertThat(build.exitCode).describedAs(build.output).isZero()
+        assertThat(build.output).doesNotContain(SKIP_WARNING)
         assertThat(generatedApi("leasing")).exists()
         assertThat(generatedApi("rental")).exists()
     }
 
     private fun generatedApi(module: String) = File(projectDir, "$module/target/generated/com/example/$module/BikeLeasingProcessApi.java")
 
-    private fun writeParentPom(vararg modules: String, build: String = "") {
+    private fun writeParentPom(vararg modules: String) {
         File(projectDir, "pom.xml").writeText(
             """
             <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -147,15 +104,14 @@ class MavenMultiModuleSmokeTest {
                 <version>1</version>
                 <packaging>pom</packaging>
                 <modules>${modules.joinToString("") { "<module>$it</module>" }}</modules>
-                <build>$build</build>
             </project>
             """.trimIndent(),
         )
     }
 
-    private fun writeServiceModule(name: String, bpmn: String = "zeebe/bike-leasing.bpmn") {
+    private fun writeServiceModule(name: String) {
         writeModulePom(name = name, build = pluginDeclaration(name))
-        copyBpmn(module = name, bpmn = bpmn)
+        copyBpmn(module = name)
     }
 
     private fun writeModulePom(name: String, build: String = "") {
@@ -203,8 +159,8 @@ class MavenMultiModuleSmokeTest {
             <processEngine>ZEEBE</processEngine>
         """.trimIndent()
 
-    private fun copyBpmn(module: String, bpmn: String) {
-        val stream = requireNotNull(javaClass.classLoader.getResourceAsStream("bpmn/$bpmn"))
+    private fun copyBpmn(module: String) {
+        val stream = requireNotNull(javaClass.classLoader.getResourceAsStream("bpmn/zeebe/bike-leasing.bpmn"))
         val destination = File(projectDir, "$module/src/main/resources/bike-leasing.bpmn").apply { parentFile.mkdirs() }
         stream.use { destination.writeBytes(it.readBytes()) }
     }
@@ -225,4 +181,8 @@ class MavenMultiModuleSmokeTest {
     }
 
     private data class MavenBuild(val exitCode: Int, val output: String)
+
+    private companion object {
+        const val SKIP_WARNING = "This direct call runs only in"
+    }
 }

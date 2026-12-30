@@ -67,9 +67,4 @@ public class BpmnModelMojo extends AbstractBpmnMojo {
 		}
 		getLog().info(BpmnFileResult.Companion.summaryOf(results));
 	}
-
-	@Override
-	protected List<String> requiredParameters() {
-		return List.of("baseDir", "filePattern", "processEngine", "outputFolderPath", "packagePath", "outputLanguage");
-	}
 }
