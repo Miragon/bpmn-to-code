@@ -55,8 +55,10 @@ public abstract class AbstractBpmnMojo extends AbstractMojo {
 	public final void execute() throws MojoFailureException {
 		if (isDirectCall()) {
 			warnAboutSkippedModules();
+			run();
+		} else {
+			run();
 		}
-		run();
 	}
 
 	protected abstract void run() throws MojoFailureException;
@@ -69,15 +71,19 @@ public abstract class AbstractBpmnMojo extends AbstractMojo {
 	 * Maven runs a goal that works without a POM once per direct call, in the first module, and skips the others.
 	 */
 	private void warnAboutSkippedModules() {
-		List<String> skippedModules = selectedModules.stream()
-				.filter(module -> !module.equals(project) && module.getPlugin(PLUGIN_KEY) != null)
-				.map(MavenProject::getArtifactId)
-				.toList();
+		List<String> skippedModules = namesOfSkippedModules();
 		if (!skippedModules.isEmpty()) {
 			getLog().warn("This direct call runs only in '" + project.getArtifactId() + "'. Not processed: "
 					+ String.join(", ", skippedModules)
 					+ ". Call the goal once per module with -pl <module>, or bind it to the generate-sources phase.");
 		}
+	}
+
+	private List<String> namesOfSkippedModules() {
+		return selectedModules.stream()
+				.filter(module -> !module.equals(project) && module.getPlugin(PLUGIN_KEY) != null)
+				.map(MavenProject::getArtifactId)
+				.toList();
 	}
 
 	protected String baseDir() throws MojoFailureException {
