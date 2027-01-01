@@ -13,8 +13,8 @@
   },
   "devDependencies": {
     "bpmnlint": "12.2.0",
-    "knip": "6.50.0",
-    "oxlint": "1.97.0",
+    "knip": "6.58.0",
+    "oxlint": "1.99.0",
     "publint": "0.3.25"
   }
 }
